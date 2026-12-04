@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_pp55" model="account.report">
+        <field name="name">PP 55 - Final Income Tax 0.5%</field>
+        <field name="custom_handler_model_id" ref="model_l10n_id_pp55_report_handler"/>
+        <field name="default_opening_date_filter">this_year</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="column_ids">
+            <record id="report_pp55_col_turnover" model="account.report.column">
+                <field name="name">Gross Turnover</field>
+                <field name="expression_label">turnover</field>
+                <field name="figure_type">monetary</field>
+                <field name="sequence" eval="10"/>
+            </record>
+            <record id="report_pp55_col_due" model="account.report.column">
+                <field name="name">Tax Due 0.5%</field>
+                <field name="expression_label">due</field>
+                <field name="figure_type">monetary</field>
+                <field name="sequence" eval="20"/>
+            </record>
+            <record id="report_pp55_col_withheld" model="account.report.column">
+                <field name="name">Withheld by Customers</field>
+                <field name="expression_label">withheld</field>
+                <field name="figure_type">monetary</field>
+                <field name="sequence" eval="30"/>
+            </record>
+            <record id="report_pp55_col_to_pay" model="account.report.column">
+                <field name="name">To Pay Yourself</field>
+                <field name="expression_label">to_pay</field>
+                <field name="figure_type">monetary</field>
+                <field name="sequence" eval="40"/>
+            </record>
+            <record id="report_pp55_col_booked" model="account.report.column">
+                <field name="name">Expensed in Books</field>
+                <field name="expression_label">booked</field>
+                <field name="figure_type">monetary</field>
+                <field name="sequence" eval="50"/>
+            </record>
+            <record id="report_pp55_col_difference" model="account.report.column">
+                <field name="name">Difference</field>
+                <field name="expression_label">difference</field>
+                <field name="figure_type">monetary</field>
+                <field name="sequence" eval="60"/>
+            </record>
+            <record id="report_pp55_col_bill" model="account.report.column">
+                <field name="name">Bill</field>
+                <field name="expression_label">bill</field>
+                <field name="figure_type">string</field>
+                <field name="sequence" eval="70"/>
+            </record>
+            <record id="report_pp55_col_payment" model="account.report.column">
+                <field name="name">Payment</field>
+                <field name="expression_label">payment</field>
+                <field name="figure_type">string</field>
+                <field name="sequence" eval="80"/>
+            </record>
+        </field>
+    </record>
+
+    <record id="action_pp55_report" model="ir.actions.client">
+        <field name="name">PP 55</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_pp55')}"/>
+    </record>
+    <menuitem id="menu_income_tax" name="Income Tax" parent="menu_indonesia" sequence="5"/>
+    <menuitem id="menu_pp55" name="PP 55 (0.5% Final)" parent="menu_income_tax" sequence="0" action="action_pp55_report"/>
+</odoo>

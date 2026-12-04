@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tax_form_ebukti" model="ir.ui.view">
+        <field name="name">l10n_id.coretax.account.tax.form</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="e-Bukti" name="l10n_id_ebukti">
+                    <group>
+                        <group>
+                            <field name="l10n_id_ebukti"/>
+                            <field name="l10n_id_ebukti_type" invisible="not l10n_id_ebukti" required="l10n_id_ebukti"/>
+                            <field name="l10n_id_ebukti_object_id" options="{'no_create': True}"
+                                   placeholder="Optional: the product or vendor code is used first"
+                                   invisible="not l10n_id_ebukti or l10n_id_ebukti_type not in ('bppu', 'bpnr', 'bp21')"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="status" invisible="not l10n_id_ebukti or l10n_id_ebukti_type != 'bppu'">
+                        We withhold this from the vendor's payment and issue the bukti potong to the vendor.
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not l10n_id_ebukti or l10n_id_ebukti_type != 'bpnr'">
+                        We withhold this from a non-resident vendor and issue the bukti potong.
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not l10n_id_ebukti or l10n_id_ebukti_type != 'bp21'">
+                        We withhold this from an individual who is not our employee and issue the bukti potong.
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not l10n_id_ebukti or l10n_id_ebukti_type != 'vat_in'">
+                        PPN Input: the vendor issues the Faktur Pajak to us. We do not create it; we only record its number.
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not l10n_id_ebukti or l10n_id_ebukti_type != 'vat_out'">
+                        PPN Output: we issue the Faktur Pajak to the customer.
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not l10n_id_ebukti or l10n_id_ebukti_type != 'received'">
+                        The customer withholds this from our payment and issues the bukti potong to us. We only record its number.
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not l10n_id_ebukti or l10n_id_ebukti_type != 'self_paid'">
+                        No other party withholds this: we calculate and pay it ourselves.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

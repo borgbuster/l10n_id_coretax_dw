@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One form serves assets and asset models, so the fields sit above the notebook. -->
+    <record id="view_account_asset_form_l9" model="ir.ui.view">
+        <field name="name">l10n_id.coretax.account.asset.form</field>
+        <field name="model">account.asset</field>
+        <field name="inherit_id" ref="account_asset.view_account_asset_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//notebook" position="before">
+                <field name="country_code" invisible="1"/>
+                <group name="l10n_id_l9" invisible="country_code != 'ID'">
+                    <group string="Coretax L9">
+                        <field name="l10n_id_fiscal_group"/>
+                        <field name="l10n_id_coretax_asset_code"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_asset_list_l9" model="ir.ui.view">
+        <field name="name">l10n_id.coretax.account.asset.list</field>
+        <field name="model">account.asset</field>
+        <field name="inherit_id" ref="account_asset.view_account_asset_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="l10n_id_fiscal_group" optional="hide"/>
+                <field name="l10n_id_coretax_asset_code" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_l9_export_form" model="ir.ui.view">
+        <field name="name">l10n_id.l9.export.form</field>
+        <field name="model">l10n_id.l9.export</field>
+        <field name="arch" type="xml">
+            <form string="Coretax L9 Export">
+                <group>
+                    <group>
+                        <field name="year" options="{'format': false}"/>
+                    </group>
+                </group>
+                <field name="asset_ids">
+                    <list>
+                        <field name="name"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="acquisition_date"/>
+                        <field name="original_value"/>
+                        <field name="l10n_id_fiscal_group"/>
+                        <field name="l10n_id_coretax_asset_code"/>
+                        <field name="currency_id" column_invisible="True"/>
+                    </list>
+                </field>
+                <div class="alert alert-info" role="status">
+                    Leave the list empty to export every asset of the selected companies. Fiscal depreciation is straight line and the month of acquisition counts in full. An asset disposed of during the year is still calculated for the whole year: check it. Intangible assets (amortisation) are not exported.
+                </div>
+                <footer>
+                    <button name="action_export" type="object" string="Export XML" class="btn-primary"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l9_export" model="ir.actions.act_window">
+        <field name="name">Export Coretax L9 XML</field>
+        <field name="res_model">l10n_id.l9.export</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="account_asset.model_account_asset"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[Command.link(ref('account.group_account_user'))]"/>
+    </record>
+
+    <menuitem id="menu_coretax_l9" name="Coretax L9 - Depreciation XML" parent="menu_coretax" sequence="5"
+              action="action_l9_export" groups="account.group_account_user"/>
+</odoo>

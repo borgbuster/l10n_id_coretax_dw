@@ -1,0 +1,2705 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_coretax_l1_pl" model="account.report">
+        <field name="name">Coretax L1 - Income Statement</field>
+        <field name="sequence" eval="0"/>
+        <field name="active" eval="True"/>
+        <field name="use_sections" eval="False"/>
+        <field name="only_tax_exigible" eval="False"/>
+        <field name="availability_condition">always</field>
+        <field name="load_more_limit" eval="0"/>
+        <field name="search_bar" eval="False"/>
+        <field name="prefix_groups_threshold" eval="4000"/>
+        <field name="allow_foreign_vat" eval="False"/>
+        <field name="default_opening_date_filter">previous_year</field>
+        <field name="currency_translation">cta</field>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">by_default</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_analytic" eval="False"/>
+        <field name="filter_hierarchy">optional</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="filter_aml_ir_filters" eval="False"/>
+        <field name="filter_budgets" eval="False"/>
+        <field name="filter_analytic_groupby" eval="False"/>
+        <field name="column_ids">
+            <record id="report_coretax_l1_pl_col_balance" model="account.report.column">
+                <field name="name">Commercial Value</field>
+                <field name="expression_label">balance</field>
+                <field name="sequence" eval="0"/>
+                <field name="figure_type">monetary</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="report_coretax_l1_pl_line_n128" model="account.report.line">
+                <field name="name">Sales</field>
+                <field name="sequence" eval="10"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4002" model="account.report.line">
+                <field name="name">4002  Domestic Sales</field>
+                <field name="code">CT4002</field>
+                <field name="sequence" eval="20"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4002_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-4002</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4003" model="account.report.line">
+                <field name="name">4003  Export Sales</field>
+                <field name="code">CT4003</field>
+                <field name="sequence" eval="30"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4003_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-4003</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4004" model="account.report.line">
+                <field name="name">4004  Gross Sales</field>
+                <field name="code">CT4004</field>
+                <field name="sequence" eval="40"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4004_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT4002.balance + CT4003.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_n132" model="account.report.line">
+                <field name="name">Less:</field>
+                <field name="sequence" eval="50"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4011" model="account.report.line">
+                <field name="name">4011  Sales Returns</field>
+                <field name="code">CT4011</field>
+                <field name="sequence" eval="60"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4011_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">4011</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4012" model="account.report.line">
+                <field name="name">4012  Sales Discounts</field>
+                <field name="code">CT4012</field>
+                <field name="sequence" eval="70"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4012_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">4012</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4013" model="account.report.line">
+                <field name="name">4013  Sales Adjustments</field>
+                <field name="code">CT4013</field>
+                <field name="sequence" eval="80"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4013_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">4013</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4020" model="account.report.line">
+                <field name="name">4020  Net Sales</field>
+                <field name="code">CT4020</field>
+                <field name="sequence" eval="90"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4020_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT4004.balance - CT4011.balance - CT4012.balance - CT4013.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_n137" model="account.report.line">
+                <field name="name">Cost of Goods Sold</field>
+                <field name="sequence" eval="100"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5001" model="account.report.line">
+                <field name="name">5001  Purchases</field>
+                <field name="code">CT5001</field>
+                <field name="sequence" eval="110"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5001_expr_cogs" model="account.report.expression">
+                        <field name="label">cogs</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5001</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                    <record id="report_coretax_l1_pl_line_ct5001_expr_awal" model="account.report.expression">
+                        <field name="label">awal</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1401</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">to_beginning_of_period</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                    <record id="report_coretax_l1_pl_line_ct5001_expr_akhir" model="account.report.expression">
+                        <field name="label">akhir</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1401</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                    <record id="report_coretax_l1_pl_line_ct5001_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT5001.cogs + CT5001.akhir - CT5001.awal</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5003" model="account.report.line">
+                <field name="name">5003  Freight</field>
+                <field name="code">CT5003</field>
+                <field name="sequence" eval="120"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5003_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5003</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5007" model="account.report.line">
+                <field name="name">5007  Other Operating Costs (COGS)</field>
+                <field name="code">CT5007</field>
+                <field name="sequence" eval="130"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5007_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5007</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5008" model="account.report.line">
+                <field name="name">5008  Opening Inventory</field>
+                <field name="code">CT5008</field>
+                <field name="sequence" eval="140"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5008_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1401</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">to_beginning_of_period</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5009" model="account.report.line">
+                <field name="name">5009  Less: Closing Inventory</field>
+                <field name="code">CT5009</field>
+                <field name="sequence" eval="150"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5009_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1401</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5020" model="account.report.line">
+                <field name="name">5020  Total Cost of Goods Sold</field>
+                <field name="code">CT5020</field>
+                <field name="sequence" eval="160"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5020_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT5001.balance + CT5003.balance + CT5007.balance + CT5008.balance - CT5009.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4300" model="account.report.line">
+                <field name="name">4300  Gross Profit</field>
+                <field name="code">CT4300</field>
+                <field name="sequence" eval="170"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4300_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT4020.balance - CT5020.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4199" model="account.report.line">
+                <field name="name">4199  Other Operating Income</field>
+                <field name="code">CT4199</field>
+                <field name="sequence" eval="180"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4199_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-4199</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_n146" model="account.report.line">
+                <field name="name">Operating Expenses</field>
+                <field name="sequence" eval="190"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5311" model="account.report.line">
+                <field name="name">5311  Salaries, Allowances, Bonuses, Fees, THR, etc.</field>
+                <field name="code">CT5311</field>
+                <field name="sequence" eval="200"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5311_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5311</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5312" model="account.report.line">
+                <field name="name">5312  Other Employee Benefits</field>
+                <field name="code">CT5312</field>
+                <field name="sequence" eval="210"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5312_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5312</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5313" model="account.report.line">
+                <field name="name">5313  Transport</field>
+                <field name="code">CT5313</field>
+                <field name="sequence" eval="220"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5313_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5313</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5314" model="account.report.line">
+                <field name="name">5314  Depreciation and Amortisation</field>
+                <field name="code">CT5314</field>
+                <field name="sequence" eval="230"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5314_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5314</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5315" model="account.report.line">
+                <field name="name">5315  Rent</field>
+                <field name="code">CT5315</field>
+                <field name="sequence" eval="240"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5315_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5315</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5316" model="account.report.line">
+                <field name="name">5316  Interest</field>
+                <field name="code">CT5316</field>
+                <field name="sequence" eval="250"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5316_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5316</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5317" model="account.report.line">
+                <field name="name">5317  Services</field>
+                <field name="code">CT5317</field>
+                <field name="sequence" eval="260"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5317_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5317</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5318" model="account.report.line">
+                <field name="name">5318  Impairment</field>
+                <field name="code">CT5318</field>
+                <field name="sequence" eval="270"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5318_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5318</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5319" model="account.report.line">
+                <field name="name">5319  Royalties</field>
+                <field name="code">CT5319</field>
+                <field name="sequence" eval="280"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5319_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5319</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5320" model="account.report.line">
+                <field name="name">5320  Marketing and Promotion</field>
+                <field name="code">CT5320</field>
+                <field name="sequence" eval="290"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5320_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5320</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5321" model="account.report.line">
+                <field name="name">5321  Entertainment</field>
+                <field name="code">CT5321</field>
+                <field name="sequence" eval="300"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5321_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5321</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5322" model="account.report.line">
+                <field name="name">5322  General and Administrative</field>
+                <field name="code">CT5322</field>
+                <field name="sequence" eval="310"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5322_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5322</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5399" model="account.report.line">
+                <field name="name">5399  Other Operating Expenses</field>
+                <field name="code">CT5399</field>
+                <field name="sequence" eval="320"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5399_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5399</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5400" model="account.report.line">
+                <field name="name">5400  Total Operating Expenses</field>
+                <field name="code">CT5400</field>
+                <field name="sequence" eval="330"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5400_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT5311.balance + CT5312.balance + CT5313.balance + CT5314.balance + CT5315.balance + CT5316.balance + CT5317.balance + CT5318.balance + CT5319.balance + CT5320.balance + CT5321.balance + CT5322.balance + CT5399.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4500" model="account.report.line">
+                <field name="name">4500  Operating Profit (Loss)</field>
+                <field name="code">CT4500</field>
+                <field name="sequence" eval="340"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4500_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT4300.balance + CT4199.balance - CT5400.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_n162" model="account.report.line">
+                <field name="name">Non-Operating Income</field>
+                <field name="sequence" eval="350"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4501" model="account.report.line">
+                <field name="name">4501  Foreign Exchange Gain</field>
+                <field name="code">CT4501</field>
+                <field name="sequence" eval="360"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4501_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-4501</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4503" model="account.report.line">
+                <field name="name">4503  Gain on Sale of Non-Inventory Assets</field>
+                <field name="code">CT4503</field>
+                <field name="sequence" eval="370"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4503_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-4503</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4511" model="account.report.line">
+                <field name="name">4511  Interest Income</field>
+                <field name="code">CT4511</field>
+                <field name="sequence" eval="380"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4511_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-4511</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4599" model="account.report.line">
+                <field name="name">4599  Other Non-Operating Income</field>
+                <field name="code">CT4599</field>
+                <field name="sequence" eval="390"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4599_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-4599</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4600" model="account.report.line">
+                <field name="name">4600  Total Non-Operating Income</field>
+                <field name="code">CT4600</field>
+                <field name="sequence" eval="400"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4600_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT4501.balance + CT4503.balance + CT4511.balance + CT4599.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_n168" model="account.report.line">
+                <field name="name">Non-Operating Expenses</field>
+                <field name="sequence" eval="410"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5405" model="account.report.line">
+                <field name="name">5405  Loss on Sale of Non-Inventory Assets</field>
+                <field name="code">CT5405</field>
+                <field name="sequence" eval="420"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5405_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5405</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5409" model="account.report.line">
+                <field name="name">5409  Donations</field>
+                <field name="code">CT5409</field>
+                <field name="sequence" eval="430"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5409_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5409</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5421" model="account.report.line">
+                <field name="name">5421  Foreign Exchange Loss</field>
+                <field name="code">CT5421</field>
+                <field name="sequence" eval="440"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5421_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5421</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5499" model="account.report.line">
+                <field name="name">5499  Other Non-Operating Expenses</field>
+                <field name="code">CT5499</field>
+                <field name="sequence" eval="450"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5499_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5499</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct5500" model="account.report.line">
+                <field name="name">5500  Total Non-Operating Expenses</field>
+                <field name="code">CT5500</field>
+                <field name="sequence" eval="460"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct5500_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT5405.balance + CT5409.balance + CT5421.balance + CT5499.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4700" model="account.report.line">
+                <field name="name">4700  Non-Operating Profit (Loss)</field>
+                <field name="code">CT4700</field>
+                <field name="sequence" eval="470"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4700_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT4600.balance - CT5500.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_pl_line_ct4800" model="account.report.line">
+                <field name="name">4800  Profit (Loss) Before Tax</field>
+                <field name="code">CT4800</field>
+                <field name="sequence" eval="480"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_pl_line_ct4800_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT4500.balance + CT4700.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+        </field>
+    </record>
+    <record id="report_coretax_l1_bs" model="account.report">
+        <field name="name">Coretax L1 - Balance Sheet</field>
+        <field name="sequence" eval="0"/>
+        <field name="active" eval="True"/>
+        <field name="use_sections" eval="False"/>
+        <field name="only_tax_exigible" eval="False"/>
+        <field name="availability_condition">always</field>
+        <field name="load_more_limit" eval="0"/>
+        <field name="search_bar" eval="False"/>
+        <field name="prefix_groups_threshold" eval="4000"/>
+        <field name="allow_foreign_vat" eval="False"/>
+        <field name="default_opening_date_filter">previous_year</field>
+        <field name="currency_translation">cta</field>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">by_default</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_analytic" eval="False"/>
+        <field name="filter_hierarchy">optional</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="filter_aml_ir_filters" eval="False"/>
+        <field name="filter_budgets" eval="False"/>
+        <field name="filter_analytic_groupby" eval="False"/>
+        <field name="column_ids">
+            <record id="report_coretax_l1_bs_col_balance" model="account.report.column">
+                <field name="name">Amount</field>
+                <field name="expression_label">balance</field>
+                <field name="sequence" eval="0"/>
+                <field name="figure_type">monetary</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="report_coretax_l1_bs_line_n176" model="account.report.line">
+                <field name="name">ASSETS</field>
+                <field name="sequence" eval="10"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1101" model="account.report.line">
+                <field name="name">1101  Cash and Cash Equivalents</field>
+                <field name="code">CT1101</field>
+                <field name="sequence" eval="20"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1101_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1101</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1122" model="account.report.line">
+                <field name="name">1122  Trade Receivables - Third Parties</field>
+                <field name="code">CT1122</field>
+                <field name="sequence" eval="30"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1122_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1122</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1123" model="account.report.line">
+                <field name="name">1123  Trade Receivables - Related Parties</field>
+                <field name="code">CT1123</field>
+                <field name="sequence" eval="40"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1123_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1123</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1124" model="account.report.line">
+                <field name="name">1124  Other Receivables - Third Parties</field>
+                <field name="code">CT1124</field>
+                <field name="sequence" eval="50"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1124_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1124</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1125" model="account.report.line">
+                <field name="name">1125  Other Receivables - Related Parties</field>
+                <field name="code">CT1125</field>
+                <field name="sequence" eval="60"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1125_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1125</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1131" model="account.report.line">
+                <field name="name">1131  Impairment Allowance - Current Assets</field>
+                <field name="code">CT1131</field>
+                <field name="sequence" eval="70"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1131_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-1131</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1181" model="account.report.line">
+                <field name="name">1181  Contract Assets</field>
+                <field name="code">CT1181</field>
+                <field name="sequence" eval="80"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1181_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1181</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1200" model="account.report.line">
+                <field name="name">1200  Investments</field>
+                <field name="code">CT1200</field>
+                <field name="sequence" eval="90"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1200_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1200</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1401" model="account.report.line">
+                <field name="name">1401  Inventories</field>
+                <field name="code">CT1401</field>
+                <field name="sequence" eval="100"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1401_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1401</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1421" model="account.report.line">
+                <field name="name">1421  Prepaid Expenses</field>
+                <field name="code">CT1421</field>
+                <field name="sequence" eval="110"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1421_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1421</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1423" model="account.report.line">
+                <field name="name">1423  Prepaid Taxes</field>
+                <field name="code">CT1423</field>
+                <field name="sequence" eval="120"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1423_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1423</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1405" model="account.report.line">
+                <field name="name">1405  Assets Held for Sale</field>
+                <field name="code">CT1405</field>
+                <field name="sequence" eval="130"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1405_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1405</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1422" model="account.report.line">
+                <field name="name">1422  Accrued Income</field>
+                <field name="code">CT1422</field>
+                <field name="sequence" eval="140"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1422_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1422</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1499" model="account.report.line">
+                <field name="name">1499  Other Current Assets</field>
+                <field name="code">CT1499</field>
+                <field name="sequence" eval="150"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1499_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1499</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1501" model="account.report.line">
+                <field name="name">1501  Long-Term Receivables</field>
+                <field name="code">CT1501</field>
+                <field name="sequence" eval="160"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1501_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1501</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1520" model="account.report.line">
+                <field name="name">1520  Investment Property</field>
+                <field name="code">CT1520</field>
+                <field name="sequence" eval="170"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1520_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1520</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1523" model="account.report.line">
+                <field name="name">1523  Land and Buildings</field>
+                <field name="code">CT1523</field>
+                <field name="sequence" eval="180"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1523_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1523</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1524" model="account.report.line">
+                <field name="name">1524  Less: Accumulated Depreciation - Land and Buildings</field>
+                <field name="code">CT1524</field>
+                <field name="sequence" eval="190"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1524_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-1524</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1529" model="account.report.line">
+                <field name="name">1529  Other Fixed Assets</field>
+                <field name="code">CT1529</field>
+                <field name="sequence" eval="200"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1529_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1529</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1530" model="account.report.line">
+                <field name="name">1530  Less: Accumulated Depreciation - Other Fixed Assets</field>
+                <field name="code">CT1530</field>
+                <field name="sequence" eval="210"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1530_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-1530</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1531" model="account.report.line">
+                <field name="name">1531  Biological Assets</field>
+                <field name="code">CT1531</field>
+                <field name="sequence" eval="220"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1531_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1531</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1533" model="account.report.line">
+                <field name="name">1533  Right-of-Use Assets</field>
+                <field name="code">CT1533</field>
+                <field name="sequence" eval="230"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1533_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1533</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1534" model="account.report.line">
+                <field name="name">1534  Less: Accumulated Depreciation - Right-of-Use Assets</field>
+                <field name="code">CT1534</field>
+                <field name="sequence" eval="240"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1534_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-1534</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1551" model="account.report.line">
+                <field name="name">1551  Investments in Associates, Joint Ventures and Subsidiaries</field>
+                <field name="code">CT1551</field>
+                <field name="sequence" eval="250"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1551_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1551</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1599" model="account.report.line">
+                <field name="name">1599  Other Long-Term Investments</field>
+                <field name="code">CT1599</field>
+                <field name="sequence" eval="260"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1599_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1599</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1600" model="account.report.line">
+                <field name="name">1600  Intangible Assets</field>
+                <field name="code">CT1600</field>
+                <field name="sequence" eval="270"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1600_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1600</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1601" model="account.report.line">
+                <field name="name">1601  Less: Accumulated Amortisation - Intangible Assets</field>
+                <field name="code">CT1601</field>
+                <field name="sequence" eval="280"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1601_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-1601</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1611" model="account.report.line">
+                <field name="name">1611  Deferred Tax Assets</field>
+                <field name="code">CT1611</field>
+                <field name="sequence" eval="290"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1611_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1611</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1651" model="account.report.line">
+                <field name="name">1651  Tax Refund Claims</field>
+                <field name="code">CT1651</field>
+                <field name="sequence" eval="300"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1651_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1651</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1658" model="account.report.line">
+                <field name="name">1658  Impairment Allowance - Non-Current Assets</field>
+                <field name="code">CT1658</field>
+                <field name="sequence" eval="310"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1658_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-1658</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1698" model="account.report.line">
+                <field name="name">1698  Other Non-Current Assets</field>
+                <field name="code">CT1698</field>
+                <field name="sequence" eval="320"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1698_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">1698</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct1700" model="account.report.line">
+                <field name="name">1700  Total Assets</field>
+                <field name="code">CT1700</field>
+                <field name="sequence" eval="330"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct1700_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT1101.balance + CT1122.balance + CT1123.balance + CT1124.balance + CT1125.balance + CT1181.balance + CT1200.balance + CT1401.balance + CT1421.balance + CT1423.balance + CT1405.balance + CT1422.balance + CT1499.balance + CT1501.balance + CT1520.balance + CT1523.balance + CT1529.balance + CT1531.balance + CT1533.balance + CT1551.balance + CT1599.balance + CT1600.balance + CT1611.balance + CT1651.balance + CT1698.balance - CT1131.balance - CT1524.balance - CT1530.balance - CT1534.balance - CT1601.balance - CT1658.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_n209" model="account.report.line">
+                <field name="name">LIABILITIES</field>
+                <field name="sequence" eval="340"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2102" model="account.report.line">
+                <field name="name">2102  Trade Payables - Third Parties</field>
+                <field name="code">CT2102</field>
+                <field name="sequence" eval="350"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2102_expr_codes" model="account.report.expression">
+                        <field name="label">codes</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2102</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                    <record id="report_coretax_l1_bs_line_ct2102_expr_rel" model="account.report.expression">
+                        <field name="label">rel</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id', 'in', [28]), ('partner_id.category_id', 'in', [6])]</field>
+                        <field name="subformula">-sum</field>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                    <record id="report_coretax_l1_bs_line_ct2102_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT2102.codes - CT2102.rel</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2103" model="account.report.line">
+                <field name="name">2103  Trade Payables - Related Parties</field>
+                <field name="code">CT2103</field>
+                <field name="sequence" eval="360"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2103_expr_codes" model="account.report.expression">
+                        <field name="label">codes</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2103</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                    <record id="report_coretax_l1_bs_line_ct2103_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT2103.codes + CT2102.rel</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2111" model="account.report.line">
+                <field name="name">2111  Interest Payable</field>
+                <field name="code">CT2111</field>
+                <field name="sequence" eval="370"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2111_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2111</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2186" model="account.report.line">
+                <field name="name">2186  Contract Liabilities</field>
+                <field name="code">CT2186</field>
+                <field name="sequence" eval="380"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2186_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2186</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2187" model="account.report.line">
+                <field name="name">2187  Short-Term Lease Liabilities</field>
+                <field name="code">CT2187</field>
+                <field name="sequence" eval="390"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2187_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2187</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2191" model="account.report.line">
+                <field name="name">2191  Taxes Payable</field>
+                <field name="code">CT2191</field>
+                <field name="sequence" eval="400"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2191_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2191</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2192" model="account.report.line">
+                <field name="name">2192  Dividends Payable</field>
+                <field name="code">CT2192</field>
+                <field name="sequence" eval="410"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2192_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2192</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2195" model="account.report.line">
+                <field name="name">2195  Accrued Expenses</field>
+                <field name="code">CT2195</field>
+                <field name="sequence" eval="420"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2195_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2195</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2201" model="account.report.line">
+                <field name="name">2201  Short-Term Bank Loans</field>
+                <field name="code">CT2201</field>
+                <field name="sequence" eval="430"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2201_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2201</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2202" model="account.report.line">
+                <field name="name">2202  Current Portion of Long-Term Debt</field>
+                <field name="code">CT2202</field>
+                <field name="sequence" eval="440"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2202_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2202</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2203" model="account.report.line">
+                <field name="name">2203  Unearned Revenue</field>
+                <field name="code">CT2203</field>
+                <field name="sequence" eval="450"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2203_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2203</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2228" model="account.report.line">
+                <field name="name">2228  Other Current Liabilities</field>
+                <field name="code">CT2228</field>
+                <field name="sequence" eval="460"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2228_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2228</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2301" model="account.report.line">
+                <field name="name">2301  Long-Term Bank Loans</field>
+                <field name="code">CT2301</field>
+                <field name="sequence" eval="470"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2301_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2301</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2303" model="account.report.line">
+                <field name="name">2303  Long-Term Debt - Third Parties</field>
+                <field name="code">CT2303</field>
+                <field name="sequence" eval="480"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2303_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2303</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2304" model="account.report.line">
+                <field name="name">2304  Long-Term Debt - Related Parties</field>
+                <field name="code">CT2304</field>
+                <field name="sequence" eval="490"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2304_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2304</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2312" model="account.report.line">
+                <field name="name">2312  Long-Term Lease Liabilities</field>
+                <field name="code">CT2312</field>
+                <field name="sequence" eval="500"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2312_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2312</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2322" model="account.report.line">
+                <field name="name">2322  Employee Benefit Liabilities</field>
+                <field name="code">CT2322</field>
+                <field name="sequence" eval="510"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2322_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2322</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2321" model="account.report.line">
+                <field name="name">2321  Deferred Tax Liabilities</field>
+                <field name="code">CT2321</field>
+                <field name="sequence" eval="520"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2321_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2321</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2998" model="account.report.line">
+                <field name="name">2998  Other Non-Current Liabilities</field>
+                <field name="code">CT2998</field>
+                <field name="sequence" eval="530"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2998_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2998</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct2999" model="account.report.line">
+                <field name="name">2999  Total Liabilities</field>
+                <field name="code">CT2999</field>
+                <field name="sequence" eval="540"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct2999_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT2102.balance + CT2103.balance + CT2111.balance + CT2186.balance + CT2187.balance + CT2191.balance + CT2192.balance + CT2195.balance + CT2201.balance + CT2202.balance + CT2203.balance + CT2228.balance + CT2301.balance + CT2303.balance + CT2304.balance + CT2312.balance + CT2322.balance + CT2321.balance + CT2998.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_n230" model="account.report.line">
+                <field name="name">EQUITY</field>
+                <field name="sequence" eval="550"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct3102" model="account.report.line">
+                <field name="name">3102  Share Capital</field>
+                <field name="code">CT3102</field>
+                <field name="sequence" eval="560"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct3102_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-3102</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct3120" model="account.report.line">
+                <field name="name">3120  Additional Paid-In Capital</field>
+                <field name="code">CT3120</field>
+                <field name="sequence" eval="570"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct3120_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-3120</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct3200" model="account.report.line">
+                <field name="name">3200  Retained Earnings</field>
+                <field name="code">CT3200</field>
+                <field name="sequence" eval="580"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct3200_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-3200 - 4 - 5</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct3297" model="account.report.line">
+                <field name="name">3297  Other Comprehensive Income</field>
+                <field name="code">CT3297</field>
+                <field name="sequence" eval="590"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct3297_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-3297</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct3298" model="account.report.line">
+                <field name="name">3298  Other Equity</field>
+                <field name="code">CT3298</field>
+                <field name="sequence" eval="600"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct3298_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-3298</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct3299" model="account.report.line">
+                <field name="name">3299  Total Equity</field>
+                <field name="code">CT3299</field>
+                <field name="sequence" eval="610"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct3299_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT3102.balance + CT3120.balance + CT3200.balance + CT3297.balance + CT3298.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_ct3300" model="account.report.line">
+                <field name="name">3300  Total Liabilities and Equity</field>
+                <field name="code">CT3300</field>
+                <field name="sequence" eval="620"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_ct3300_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT2999.balance + CT3299.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l1_bs_line_n238" model="account.report.line">
+                <field name="name">Difference (must be 0)</field>
+                <field name="sequence" eval="630"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l1_bs_line_n238_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">CT1700.balance - CT3300.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+        </field>
+    </record>
+    <record id="report_coretax_l5" model="account.report">
+        <field name="name">Coretax L5 - Turnover &amp; Final Tax</field>
+        <field name="sequence" eval="0"/>
+        <field name="active" eval="True"/>
+        <field name="use_sections" eval="False"/>
+        <field name="only_tax_exigible" eval="False"/>
+        <field name="availability_condition">always</field>
+        <field name="load_more_limit" eval="0"/>
+        <field name="search_bar" eval="False"/>
+        <field name="prefix_groups_threshold" eval="4000"/>
+        <field name="allow_foreign_vat" eval="False"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="currency_translation">cta</field>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">optional</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_analytic" eval="False"/>
+        <field name="filter_hierarchy">optional</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="filter_aml_ir_filters" eval="False"/>
+        <field name="filter_budgets" eval="False"/>
+        <field name="filter_analytic_groupby" eval="False"/>
+        <field name="column_ids">
+            <record id="report_coretax_l5_col_balance" model="account.report.column">
+                <field name="name">Amount</field>
+                <field name="expression_label">balance</field>
+                <field name="sequence" eval="0"/>
+                <field name="figure_type">monetary</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="report_coretax_l5_line_l5h1" model="account.report.line">
+                <field name="name">A. GROSS TURNOVER (Attachment 5)</field>
+                <field name="code">L5H1</field>
+                <field name="sequence" eval="10"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l5_line_l5ns" model="account.report.line">
+                <field name="name">Net Sales</field>
+                <field name="code">L5NS</field>
+                <field name="sequence" eval="20"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l5_line_l5ns_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-4002 - 4003 - 4011 - 4012 - 4013</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l5_line_l5oo" model="account.report.line">
+                <field name="name">Other Operating Income</field>
+                <field name="code">L5OO</field>
+                <field name="sequence" eval="30"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l5_line_l5oo_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-4199</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l5_line_l5to" model="account.report.line">
+                <field name="name">Total Gross Turnover</field>
+                <field name="code">L5TO</field>
+                <field name="sequence" eval="40"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l5_line_l5to_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">L5NS.balance + L5OO.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l5_line_l5h2" model="account.report.line">
+                <field name="name">B. FINAL INCOME TAX 0.5% (PP 55)</field>
+                <field name="code">L5H2</field>
+                <field name="sequence" eval="50"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l5_line_l5tx" model="account.report.line">
+                <field name="name">Final Tax Due (0.5% x Turnover)</field>
+                <field name="code">L5TX</field>
+                <field name="sequence" eval="60"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l5_line_l5tx_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">L5TO.balance * 0.005</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l5_line_l5wh" model="account.report.line">
+                <field name="name">Final Tax Withheld by Customers</field>
+                <field name="code">L5WH</field>
+                <field name="sequence" eval="70"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l5_line_l5wh_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">142302D</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l5_line_l5sp" model="account.report.line">
+                <field name="name">Final Tax Paid by the Company</field>
+                <field name="code">L5SP</field>
+                <field name="sequence" eval="80"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l5_line_l5sp_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">L5TX.balance - L5WH.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l5_line_l5bk" model="account.report.line">
+                <field name="name">Final Tax Expensed in the Books (532218)</field>
+                <field name="code">L5BK</field>
+                <field name="sequence" eval="90"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l5_line_l5bk_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">532218</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l5_line_l5df" model="account.report.line">
+                <field name="name">Books vs Tax Due Difference (must be 0)</field>
+                <field name="code">L5DF</field>
+                <field name="sequence" eval="100"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l5_line_l5df_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">L5BK.balance + L5WH.balance - L5TX.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l5_line_l4h" model="account.report.line">
+                <field name="name">Attachment 4 part A: tax object 28-423-99 = Total Gross Turnover and Final Tax Due above</field>
+                <field name="code">L4H</field>
+                <field name="sequence" eval="110"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+        </field>
+    </record>
+    <record id="report_coretax_l11b" model="account.report">
+        <field name="name">Coretax L11-B - EBITDA &amp; Debt to Equity</field>
+        <field name="sequence" eval="0"/>
+        <field name="active" eval="True"/>
+        <field name="use_sections" eval="False"/>
+        <field name="only_tax_exigible" eval="False"/>
+        <field name="availability_condition">always</field>
+        <field name="load_more_limit" eval="0"/>
+        <field name="search_bar" eval="False"/>
+        <field name="prefix_groups_threshold" eval="4000"/>
+        <field name="allow_foreign_vat" eval="False"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="currency_translation">cta</field>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">optional</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_analytic" eval="False"/>
+        <field name="filter_hierarchy">optional</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="filter_aml_ir_filters" eval="False"/>
+        <field name="filter_budgets" eval="False"/>
+        <field name="filter_analytic_groupby" eval="False"/>
+        <field name="column_ids">
+            <record id="report_coretax_l11b_col_balance" model="account.report.column">
+                <field name="name">Amount</field>
+                <field name="expression_label">balance</field>
+                <field name="sequence" eval="0"/>
+                <field name="figure_type">monetary</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="report_coretax_l11b_line_xh1" model="account.report.line">
+                <field name="name">I. EBITDA</field>
+                <field name="code">XH1</field>
+                <field name="sequence" eval="10"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l11b_line_xni" model="account.report.line">
+                <field name="name">1. Commercial Net Income</field>
+                <field name="code">XNI</field>
+                <field name="sequence" eval="20"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l11b_line_xni_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-4 - 5</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l11b_line_xdp" model="account.report.line">
+                <field name="name">2. Depreciation and Amortisation</field>
+                <field name="code">XDP</field>
+                <field name="sequence" eval="30"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l11b_line_xdp_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5314</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l11b_line_xtx" model="account.report.line">
+                <field name="name">3. Income Tax Expense</field>
+                <field name="code">XTX</field>
+                <field name="sequence" eval="40"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l11b_line_xtx_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">532218</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l11b_line_xin" model="account.report.line">
+                <field name="name">4. Borrowing Costs</field>
+                <field name="code">XIN</field>
+                <field name="sequence" eval="50"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l11b_line_xin_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">5316</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l11b_line_xeb" model="account.report.line">
+                <field name="name">5. EBITDA</field>
+                <field name="code">XEB</field>
+                <field name="sequence" eval="60"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l11b_line_xeb_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">XNI.balance + XDP.balance + XTX.balance + XIN.balance</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l11b_line_xe25" model="account.report.line">
+                <field name="name">6. EBITDA (25%)</field>
+                <field name="code">XE25</field>
+                <field name="sequence" eval="70"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l11b_line_xe25_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">XEB.balance * 0.25</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l11b_line_xh2" model="account.report.line">
+                <field name="name">II. MONTH-END BALANCES (DER)</field>
+                <field name="code">XH2</field>
+                <field name="sequence" eval="80"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_coretax_l11b_line_xdb" model="account.report.line">
+                <field name="name">Interest-Bearing Debt</field>
+                <field name="code">XDB</field>
+                <field name="sequence" eval="90"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l11b_line_xdb_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-2201 - 2202 - 2301 - 2303 - 2304</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l11b_line_xeq" model="account.report.line">
+                <field name="name">Equity</field>
+                <field name="code">XEQ</field>
+                <field name="sequence" eval="100"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l11b_line_xeq_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">account_codes</field>
+                        <field name="formula">-3 - 4 - 5</field>
+                        <field name="subformula" eval="False"/>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_coretax_l11b_line_xder" model="account.report.line">
+                <field name="name">Debt to Equity (this month)</field>
+                <field name="code">XDER</field>
+                <field name="sequence" eval="110"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+                <field name="expression_ids">
+                    <record id="report_coretax_l11b_line_xder_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">XDB.balance / XEQ.balance</field>
+                        <field name="subformula">ignore_zero_division</field>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+        </field>
+    </record>
+    <record id="report_coretax_l1_fs" model="account.report">
+        <field name="name">Coretax L1 - Laporan Keuangan (Laba Rugi dan Neraca)</field>
+        <field name="sequence" eval="0"/>
+        <field name="active" eval="True"/>
+        <field name="use_sections" eval="True"/>
+        <field name="only_tax_exigible" eval="False"/>
+        <field name="availability_condition">always</field>
+        <field name="load_more_limit" eval="0"/>
+        <field name="search_bar" eval="False"/>
+        <field name="prefix_groups_threshold" eval="4000"/>
+        <field name="allow_foreign_vat" eval="False"/>
+        <field name="default_opening_date_filter">previous_year</field>
+        <field name="currency_translation">cta</field>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">by_default</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_analytic" eval="False"/>
+        <field name="filter_hierarchy">optional</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="filter_aml_ir_filters" eval="False"/>
+        <field name="filter_budgets" eval="False"/>
+        <field name="filter_analytic_groupby" eval="False"/>
+        <field name="section_report_ids" eval="[Command.set([ref('report_coretax_l1_pl'), ref('report_coretax_l1_bs')])]"/>
+    </record>
+</odoo>

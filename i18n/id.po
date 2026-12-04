@@ -1,0 +1,2820 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_id_coretax_dw
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "%s cannot be restored: it has no confirmed payslip or already has a newer e-Payslip."
+msgstr "%s tidak dapat dipulihkan: tidak ada slip gaji terkonfirmasi atau sudah ada e-Slip Gaji yang lebih baru."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid "%s cannot be restored: its bill is not posted or already has a newer e-Bukti."
+msgstr "%s tidak dapat dipulihkan: tagihannya belum diposting atau sudah memiliki e-Bukti yang lebih baru."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/l9_asset.py:0
+msgid "%s has a building asset code, so its Fiscal Group must be Permanent or Non-permanent Building."
+msgstr "%s memakai kode harta bangunan, sehingga Kelompok Fiskalnya harus Bangunan Permanen atau Bangunan Tidak Permanen."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "%s has no confirmed payslip left."
+msgstr "%s tidak lagi memiliki slip gaji terkonfirmasi."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0 code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "%s is filed. Reopen it before changing it."
+msgstr "%s sudah dilaporkan. Buka kembali sebelum mengubahnya."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid "%s: no Coretax object code"
+msgstr "%s: belum ada kode objek Coretax"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "%s: no confirmed payslip"
+msgstr "%s: tidak ada slip gaji terkonfirmasi"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid "%s: no tax base"
+msgstr "%s: belum ada dasar pengenaan pajak"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid "%s: no valid NPWP/NIK (15 or 16 digits)"
+msgstr "%s: tidak ada NPWP/NIK yang valid (15 atau 16 digit)"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_report.py:0
+msgid "%s: turnover by date"
+msgstr "%s: omset per tanggal"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0401
+msgid "0401 Bicycle"
+msgstr "0401 Sepeda"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0402
+msgid "0402 Motorcycle"
+msgstr "0402 Sepeda Motor"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0403
+msgid "0403 Passenger Car"
+msgstr "0403 Mobil Penumpang"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0404
+msgid "0404 Bus"
+msgstr "0404 Bus"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0405
+msgid "0405 Road Freight Vehicle"
+msgstr "0405 Kendaraan Angkutan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0406
+msgid "0406 Special Purpose Vehicle"
+msgstr "0406 Kendaraan Khusus"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0407
+msgid "0407 Train"
+msgstr "0407 Kereta"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0408
+msgid "0408 Aeroplane"
+msgstr "0408 Pesawat Terbang"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0409
+msgid "0409 Ship"
+msgstr "0409 Kapal Laut"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0410
+msgid "0410 Machine"
+msgstr "0410 Mesin"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0411
+msgid "0411 Cart or Trolley"
+msgstr "0411 Gerobak atau Troli"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0412
+msgid "0412 Cruise Ship"
+msgstr "0412 Kapal Pesiar"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0413
+msgid "0413 Equipment"
+msgstr "0413 Peralatan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0499
+msgid "0499 Other Movable Assets"
+msgstr "0499 Aset Bergerak Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0502
+msgid "0502 Residential Building"
+msgstr "0502 Bangunan untuk Tempat Tinggal"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0503
+msgid "0503 Business Building"
+msgstr "0503 Bangunan untuk Usaha"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0504
+msgid "0504 Building for Lease"
+msgstr "0504 Bangunan yang Disewakan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0505
+msgid "0505 Apartment"
+msgstr "0505 Apartemen"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0599
+msgid "0599 Other Immovable Assets"
+msgstr "0599 Aset Tidak Bergerak Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0707
+msgid "0707 Special Sports Equipment"
+msgstr "0707 Peralatan Olahraga Khusus"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0708
+msgid "0708 Electronic Devices"
+msgstr "0708 Peralatan Elektronik"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0709
+msgid "0709 Household Goods and Furniture"
+msgstr "0709 Perabot Rumah Tangga"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0710
+msgid "0710 Office Equipment"
+msgstr "0710 Peralatan Kantor"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0711
+msgid "0711 Jet Ski"
+msgstr "0711 Jet Ski"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_coretax_asset_code__0799
+msgid "0799 Other Assets"
+msgstr "0799 Aset Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xni
+msgid "1. Commercial Net Income"
+msgstr "1. Penghasilan Neto Komersial"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1101
+msgid "1101  Cash and Cash Equivalents"
+msgstr "1101  Kas dan Setara Kas"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1122
+msgid "1122  Trade Receivables - Third Parties"
+msgstr "1122  Piutang Usaha - Pihak Ketiga"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1123
+msgid "1123  Trade Receivables - Related Parties"
+msgstr "1123  Piutang Usaha - Pihak yang Mempunyai Hubungan Istimewa"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1124
+msgid "1124  Other Receivables - Third Parties"
+msgstr "1124  Piutang Lainnya - Pihak Ketiga"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1125
+msgid "1125  Other Receivables - Related Parties"
+msgstr "1125  Piutang Lainnya - Pihak yang Mempunyai Hubungan Istimewa"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1131
+msgid "1131  Impairment Allowance - Current Assets"
+msgstr "1131  Cadangan Kerugian Penurunan Nilai - Aset Lancar"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1181
+msgid "1181  Contract Assets"
+msgstr "1181  Aset Kontrak"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1200
+msgid "1200  Investments"
+msgstr "1200  Investasi"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1401
+msgid "1401  Inventories"
+msgstr "1401  Persediaan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1405
+msgid "1405  Assets Held for Sale"
+msgstr "1405  Aset yang Dimiliki Untuk Dijual"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1421
+msgid "1421  Prepaid Expenses"
+msgstr "1421  Biaya Dibayar di Muka"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1422
+msgid "1422  Accrued Income"
+msgstr "1422  Pendapatan Diterima di Muka"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1423
+msgid "1423  Prepaid Taxes"
+msgstr "1423  Pajak Dibayar di Muka"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1499
+msgid "1499  Other Current Assets"
+msgstr "1499  Aset Lancar Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1501
+msgid "1501  Long-Term Receivables"
+msgstr "1501  Piutang Jangka Panjang"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1520
+msgid "1520  Investment Property"
+msgstr "1520  Properti Investasi"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1523
+msgid "1523  Land and Buildings"
+msgstr "1523  Tanah dan Bangunan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1524
+msgid "1524  Less: Accumulated Depreciation - Land and Buildings"
+msgstr "1524  Dikurangi: Akumulasi Penyusutan - Tanah dan Bangunan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1529
+msgid "1529  Other Fixed Assets"
+msgstr "1529  Aset Tetap Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1530
+msgid "1530  Less: Accumulated Depreciation - Other Fixed Assets"
+msgstr "1530  Dikurangi: Akumulasi Penyusutan - Aset Tetap Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1531
+msgid "1531  Biological Assets"
+msgstr "1531  Aset Biologis"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1533
+msgid "1533  Right-of-Use Assets"
+msgstr "1533  Aset Hak Guna"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1534
+msgid "1534  Less: Accumulated Depreciation - Right-of-Use Assets"
+msgstr "1534  Dikurangi: Akumulasi Penyusutan - Aset Hak Guna"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1551
+msgid "1551  Investments in Associates, Joint Ventures and Subsidiaries"
+msgstr "1551  Investasi pada Perusahaan Asosiasi, Ventura Bersama dan Anak Perusahaan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1599
+msgid "1599  Other Long-Term Investments"
+msgstr "1599  Investasi Jangka Panjang Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1600
+msgid "1600  Intangible Assets"
+msgstr "1600  Aset Tak Berwujud"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1601
+msgid "1601  Less: Accumulated Amortisation - Intangible Assets"
+msgstr "1601  Dikurangi: Akumulasi Amortisasi - Aset Tak Berwujud"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1611
+msgid "1611  Deferred Tax Assets"
+msgstr "1611  Aktiva Pajak Tangguhan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1651
+msgid "1651  Tax Refund Claims"
+msgstr "1651  Klaim atas Pengembalian Pajak"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1658
+msgid "1658  Impairment Allowance - Non-Current Assets"
+msgstr "1658  Cadangan Kerugian Penurunan Nilai - Aset Tidak Lancar"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1698
+msgid "1698  Other Non-Current Assets"
+msgstr "1698  Aset Tidak Lancar Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct1700
+msgid "1700  Total Assets"
+msgstr "1700  Jumlah Aset"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xdp
+msgid "2. Depreciation and Amortisation"
+msgstr "2. Beban Penyusutan dan Amortisasi"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2102
+msgid "2102  Trade Payables - Third Parties"
+msgstr "2102  Utang Usaha - Pihak Ketiga"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2103
+msgid "2103  Trade Payables - Related Parties"
+msgstr "2103  Utang Usaha - Pihak yang Mempunyai Hubungan Istimewa"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2111
+msgid "2111  Interest Payable"
+msgstr "2111  Utang Bunga"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2186
+msgid "2186  Contract Liabilities"
+msgstr "2186  Liabilitas Kontrak"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2187
+msgid "2187  Short-Term Lease Liabilities"
+msgstr "2187  Liabilitas Sewa Jangka Pendek"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2191
+msgid "2191  Taxes Payable"
+msgstr "2191  Utang Pajak"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2192
+msgid "2192  Dividends Payable"
+msgstr "2192  Utang Dividen"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2195
+msgid "2195  Accrued Expenses"
+msgstr "2195  Beban yang Masih Harus Dibayar"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2201
+msgid "2201  Short-Term Bank Loans"
+msgstr "2201  Utang Bank Jangka Pendek"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2202
+msgid "2202  Current Portion of Long-Term Debt"
+msgstr "2202  Utang Jangka Panjang yang Jatuh Tempo dalam Satu Tahun"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2203
+msgid "2203  Unearned Revenue"
+msgstr "2203  Pendapatan Diterima di Muka"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2228
+msgid "2228  Other Current Liabilities"
+msgstr "2228  Liabilitas Jangka Pendek Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2301
+msgid "2301  Long-Term Bank Loans"
+msgstr "2301  Utang Bank Jangka Panjang"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2303
+msgid "2303  Long-Term Debt - Third Parties"
+msgstr "2303  Utang Jangka Panjang - Pihak Ketiga"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2304
+msgid "2304  Long-Term Debt - Related Parties"
+msgstr "2304  Utang Jangka Panjang - Pihak yang Mempunyai Hubungan Istimewa"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2312
+msgid "2312  Long-Term Lease Liabilities"
+msgstr "2312  Liabilitas Sewa Jangka Panjang"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2321
+msgid "2321  Deferred Tax Liabilities"
+msgstr "2321  Liabilitas Pajak Tangguhan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2322
+msgid "2322  Employee Benefit Liabilities"
+msgstr "2322  Liabilitas Imbalan Kerja"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2998
+msgid "2998  Other Non-Current Liabilities"
+msgstr "2998  Liabilitas Jangka Panjang Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct2999
+msgid "2999  Total Liabilities"
+msgstr "2999  Jumlah Liabilitas"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xtx
+msgid "3. Income Tax Expense"
+msgstr "3. Beban Pajak Penghasilan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct3102
+msgid "3102  Share Capital"
+msgstr "3102  Modal Saham"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct3120
+msgid "3120  Additional Paid-In Capital"
+msgstr "3120  Tambahan Modal Disetor"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct3200
+msgid "3200  Retained Earnings"
+msgstr "3200  Laba Ditahan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct3297
+msgid "3297  Other Comprehensive Income"
+msgstr "3297  Pendapatan Komprehensif Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct3298
+msgid "3298  Other Equity"
+msgstr "3298  Ekuitas Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct3299
+msgid "3299  Total Equity"
+msgstr "3299  Jumlah Ekuitas"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_ct3300
+msgid "3300  Total Liabilities and Equity"
+msgstr "3300  Jumlah Liabilitas dan Ekuitas"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xin
+msgid "4. Borrowing Costs"
+msgstr "4. Beban Biaya Pinjaman"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4002
+msgid "4002  Domestic Sales"
+msgstr "4002  Penjualan Domestik"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4003
+msgid "4003  Export Sales"
+msgstr "4003  Penjualan Ekspor"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4004
+msgid "4004  Gross Sales"
+msgstr "4004  Penjualan Bruto"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4011
+msgid "4011  Sales Returns"
+msgstr "4011  Retur"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4012
+msgid "4012  Sales Discounts"
+msgstr "4012  Potongan Penjualan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4013
+msgid "4013  Sales Adjustments"
+msgstr "4013  Penyesuaian Penjualan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4020
+msgid "4020  Net Sales"
+msgstr "4020  Penjualan Bersih"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4199
+msgid "4199  Other Operating Income"
+msgstr "4199  Pendapatan Usaha Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4300
+msgid "4300  Gross Profit"
+msgstr "4300  Laba Kotor"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4500
+msgid "4500  Operating Profit (Loss)"
+msgstr "4500  Laba (Rugi) Usaha"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4501
+msgid "4501  Foreign Exchange Gain"
+msgstr "4501  Keuntungan Selisih Kurs"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4503
+msgid "4503  Gain on Sale of Non-Inventory Assets"
+msgstr "4503  Keuntungan Penjualan Aset selain Persediaan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4511
+msgid "4511  Interest Income"
+msgstr "4511  Pendapatan Bunga"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4599
+msgid "4599  Other Non-Operating Income"
+msgstr "4599  Pendapatan Non Usaha Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4600
+msgid "4600  Total Non-Operating Income"
+msgstr "4600  Jumlah Pendapatan Non Usaha"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4700
+msgid "4700  Non-Operating Profit (Loss)"
+msgstr "4700  Laba (Rugi) Non Usaha"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct4800
+msgid "4800  Profit (Loss) Before Tax"
+msgstr "4800  Laba (Rugi) Sebelum Pajak"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xeb
+msgid "5. EBITDA"
+msgstr "5. EBITDA"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5001
+msgid "5001  Purchases"
+msgstr "5001  Pembelian"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5003
+msgid "5003  Freight"
+msgstr "5003  Beban Pengangkutan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5007
+msgid "5007  Other Operating Costs (COGS)"
+msgstr "5007  Beban Operasional Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5008
+msgid "5008  Opening Inventory"
+msgstr "5008  Persediaan - Awal"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5009
+msgid "5009  Less: Closing Inventory"
+msgstr "5009  Dikurangi: Persediaan - Akhir"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5020
+msgid "5020  Total Cost of Goods Sold"
+msgstr "5020  Jumlah HPP"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5311
+msgid "5311  Salaries, Allowances, Bonuses, Fees, THR, etc."
+msgstr "5311  Gaji, Tunjangan, Bonus, Honorarium, THR, dsb"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5312
+msgid "5312  Other Employee Benefits"
+msgstr "5312  Beban Imbalan Kerja Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5313
+msgid "5313  Transport"
+msgstr "5313  Beban Transportasi"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5314
+msgid "5314  Depreciation and Amortisation"
+msgstr "5314  Beban Penyusutan dan Amortisasi"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5315
+msgid "5315  Rent"
+msgstr "5315  Beban Sewa"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5316
+msgid "5316  Interest"
+msgstr "5316  Beban Bunga"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5317
+msgid "5317  Services"
+msgstr "5317  Beban Sehubungan dengan Jasa"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5318
+msgid "5318  Impairment"
+msgstr "5318  Beban Penurunan Nilai"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5319
+msgid "5319  Royalties"
+msgstr "5319  Beban Royalti"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5320
+msgid "5320  Marketing and Promotion"
+msgstr "5320  Beban Pemasaran atau Promosi"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5321
+msgid "5321  Entertainment"
+msgstr "5321  Beban Entertainment"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5322
+msgid "5322  General and Administrative"
+msgstr "5322  Beban Umum dan Administrasi"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5399
+msgid "5399  Other Operating Expenses"
+msgstr "5399  Beban Usaha Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5400
+msgid "5400  Total Operating Expenses"
+msgstr "5400  Jumlah Beban Usaha"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5405
+msgid "5405  Loss on Sale of Non-Inventory Assets"
+msgstr "5405  Kerugian Penjualan Aset selain Persediaan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5409
+msgid "5409  Donations"
+msgstr "5409  Sumbangan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5421
+msgid "5421  Foreign Exchange Loss"
+msgstr "5421  Kerugian Selisih Kurs"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5499
+msgid "5499  Other Non-Operating Expenses"
+msgstr "5499  Beban Non Usaha Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_ct5500
+msgid "5500  Total Non-Operating Expenses"
+msgstr "5500  Jumlah Beban Non Usaha"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xe25
+msgid "6. EBITDA (25%)"
+msgstr "6. EBITDA (25%)"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_hr_payslip_form_epayslip
+msgid "<span class=\"o_stat_text\">e-Payslip</span>"
+msgstr "<span class=\"o_stat_text\">e-Slip Gaji</span>"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.constraint,message:l10n_id_coretax_dw.constraint_l10n_id_bapenda_tax_code_unique
+msgid "A Bapenda return code can only be used once."
+msgstr "Kode pelaporan Bapenda hanya boleh dipakai sekali."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid "A filed e-Bukti cannot be deleted."
+msgstr "e-Bukti yang sudah dilaporkan tidak dapat dihapus."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "A filed e-Payslip cannot be deleted."
+msgstr "e-Slip Gaji yang sudah dilaporkan tidak dapat dihapus."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_epayslip__needs_amendment
+msgid "A payslip of this period was confirmed after filing and is not in the filed figures."
+msgstr "Ada slip gaji masa ini yang dikonfirmasi setelah pelaporan dan belum masuk angka yang dilaporkan."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form
+msgid "A payslip of this period was confirmed after filing. File an amendment in Coretax, or reopen this e-Payslip to rebuild it."
+msgstr "Ada slip gaji masa ini yang dikonfirmasi setelah pelaporan. Laporkan pembetulan di Coretax, atau buka kembali e-Slip Gaji ini untuk menyusun ulang."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l5_line_l5h1
+msgid "A. GROSS TURNOVER (Attachment 5)"
+msgstr "A. PEREDARAN BRUTO (Lampiran 5)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_n176
+msgid "ASSETS"
+msgstr "ASET"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__message_needaction model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__bapenda_tax_id
+msgid "Activity"
+msgstr "Kegiatan Usaha"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_coretax_l11b_col_balance model:account.report.column,name:l10n_id_coretax_dw.report_coretax_l1_bs_col_balance model:account.report.column,name:l10n_id_coretax_dw.report_coretax_l5_col_balance model:account.report.column,name:l10n_id_coretax_dw.report_pph_21_25_col_balance model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_form
+msgid "Amount"
+msgstr "Nilai"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_epayslip__withholding_status__annualized
+msgid "Annualised"
+msgstr "Disetahunkan"
+
+#. module: l10n_id_coretax_dw
+#: model:l10n_id.bapenda.tax,name:l10n_id_coretax_dw.bapenda_tax_entertainment
+msgid "Arts and Entertainment"
+msgstr "Kesenian dan Hiburan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_account_asset__l10n_id_coretax_asset_code
+msgid "Asset code of Coretax Lampiran 9. Taken from the asset model."
+msgstr "Kode harta pada Lampiran 9 Coretax. Diambil dari model aset."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_account_asset
+msgid "Asset/Revenue Recognition"
+msgstr "Pengakuan Aset/Pendapatan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_l9_export__asset_ids
+msgid "Assets"
+msgstr "Aset"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l5_line_l4h
+msgid "Attachment 4 part A: tax object 28-423-99 = Total Gross Turnover and Final Tax Due above"
+msgstr "Lampiran 4 Bagian A: kode objek 28-423-99 = Jumlah Peredaran Bruto dan PPh Final Terutang di atas"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__message_attachment_count model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l5_line_l5h2
+msgid "B. FINAL INCOME TAX 0.5% (PP 55)"
+msgstr "B. PPh FINAL 0,5% (PP 55)"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "BPA1"
+msgstr "BPA1"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_epayslip__form__bpa1
+msgid "BPA1 (end of year or contract)"
+msgstr "BPA1 (akhir tahun atau akhir kontrak)"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "BPMP"
+msgstr "BPMP"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_epayslip__form__bpmp
+msgid "BPMP (monthly)"
+msgstr "BPMP (bulanan)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_epayslip__amount
+msgid "BPMP: gross x TER. BPA1: PPh 21 on the last payslip of the year."
+msgstr "BPMP: bruto x TER. BPA1: PPh 21 pada slip gaji terakhir tahun itu."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__l10n_id_bapenda_line_ids model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_bapenda_line_ids
+msgid "Bapenda Activities"
+msgstr "Kegiatan Bapenda"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_bapenda_line
+msgid "Bapenda Activity of a Company"
+msgstr "Kegiatan Bapenda Perusahaan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_bapenda_tax model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_tax__l10n_id_bapenda_tax_id
+msgid "Bapenda Return"
+msgstr "Pelaporan Bapenda"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__natura
+msgid "Benefits in Kind"
+msgstr "Natura"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pp55_col_bill model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__move_id
+msgid "Bill"
+msgstr "Tagihan"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_move.py:0
+msgid "Bill %(bill)s is locked: its e-Bukti is filed in Coretax (%(numbers)s). An Account manager must reopen the e-Bukti (after cancelling it in Coretax) before the bill can change."
+msgstr "Tagihan %(bill)s terkunci: e-Bukti-nya sudah dilaporkan di Coretax (%(numbers)s). Manajer Akuntansi harus membuka kembali e-Bukti (setelah dibatalkan di Coretax) sebelum tagihan dapat diubah."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__line_ids model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_form
+msgid "Bill Lines"
+msgstr "Baris Tagihan"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Bill Vendor"
+msgstr "Pemasok Tagihan"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Booked without a bill"
+msgstr "Dibukukan tanpa tagihan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l5_line_l5df
+msgid "Books vs Tax Due Difference (must be 0)"
+msgstr "Selisih Buku vs Terutang (harus 0)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__dtp_amount
+msgid "Borne by Government"
+msgstr "Ditanggung Pemerintah"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_epayslip__tax_certificate__dtp
+msgid "Borne by the government (DTP)"
+msgstr "Ditanggung pemerintah (DTP)"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form
+msgid "Built from the confirmed payslips of the year. Changes you type here are replaced when the payslips of this month change or on Refresh from Payslips."
+msgstr "Disusun dari slip gaji terkonfirmasi tahun ini. Isian manual di sini akan diganti jika slip gaji bulan ini berubah atau saat Muat Ulang dari Slip Gaji."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form
+msgid "Cancel"
+msgstr "Batalkan"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_list
+msgid "Cancel e-Bukti"
+msgstr "Batalkan e-Bukti"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_list
+msgid "Cancel e-Payslip"
+msgstr "Batalkan e-Slip Gaji"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_ebukti__state__cancelled model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_epayslip__state__cancelled model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_coretax_import_form
+msgid "Choose the CSV exported from Coretax (Daftar Bukti Potong), then press Preview."
+msgstr "Pilih CSV hasil ekspor Coretax (Daftar Bukti Potong), lalu tekan Pratinjau."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_import.py:0
+msgid "Choose the CSV exported from Coretax first."
+msgstr "Pilih dulu CSV hasil ekspor Coretax."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/account_tax.py:0
+msgid "Choose the e-Bukti type of tax %s."
+msgstr "Pilih jenis e-Bukti untuk pajak %s."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_coretax_import_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_l9_export_form
+msgid "Close"
+msgstr "Tutup"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_tax__code model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__code
+msgid "Code"
+msgstr "Kode"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_import.py:0
+msgid "Column \"%s\" not found. This is not a Coretax Daftar Bukti Potong export."
+msgstr "Kolom \"%s\" tidak ditemukan. Ini bukan ekspor Daftar Bukti Potong Coretax."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_coretax_l1_pl_col_balance
+msgid "Commercial Value"
+msgstr "Nilai Komersial"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_res_company
+msgid "Companies"
+msgstr "Perusahaan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__company_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__company_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_res_config_settings
+msgid "Config Settings"
+msgstr "Pengaturan Konfigurasi"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "Confirmed after filing: %s"
+msgstr "Dikonfirmasi setelah pelaporan: %s"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_coretax
+msgid "Coretax Annual Return"
+msgstr "SPT Tahunan Coretax"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_asset__l10n_id_coretax_asset_code
+msgid "Coretax Asset Code"
+msgstr "Kode Harta Coretax"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_import__file
+msgid "Coretax CSV"
+msgstr "CSV Coretax"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "Coretax Form"
+msgstr "Formulir Coretax"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_ebukti_col_coretax_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__coretax_number model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__coretax_number
+msgid "Coretax ID"
+msgstr "ID Coretax"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_coretax_import
+msgid "Coretax Import"
+msgstr "Impor Coretax"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_coretax_l1_bs model:ir.actions.client,name:l10n_id_coretax_dw.action_coretax_l1_bs model:ir.ui.menu,name:l10n_id_coretax_dw.menu_coretax_l1_bs
+msgid "Coretax L1 - Balance Sheet"
+msgstr "Coretax L1 - Neraca"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.client,name:l10n_id_coretax_dw.action_coretax_l1_fs
+msgid "Coretax L1 - Financial Statements"
+msgstr "Coretax L1 - Laporan Keuangan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_coretax_l1_pl model:ir.actions.client,name:l10n_id_coretax_dw.action_coretax_l1_pl model:ir.ui.menu,name:l10n_id_coretax_dw.menu_coretax_l1_pl
+msgid "Coretax L1 - Income Statement"
+msgstr "Coretax L1 - Laba Rugi"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_coretax_l1_fs model:ir.ui.menu,name:l10n_id_coretax_dw.menu_coretax_l1_fs
+msgid "Coretax L1 - Laporan Keuangan (Laba Rugi dan Neraca)"
+msgstr "Coretax L1 - Laporan Keuangan (Laba Rugi dan Neraca)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_coretax_l11b model:ir.actions.client,name:l10n_id_coretax_dw.action_coretax_l11b model:ir.ui.menu,name:l10n_id_coretax_dw.menu_coretax_l11b
+msgid "Coretax L11-B - EBITDA & Debt to Equity"
+msgstr "Coretax L11-B - EBITDA & DER"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_coretax_l5 model:ir.actions.client,name:l10n_id_coretax_dw.action_coretax_l5 model:ir.ui.menu,name:l10n_id_coretax_dw.menu_coretax_l5
+msgid "Coretax L5 - Turnover & Final Tax"
+msgstr "Coretax L5 - Peredaran Bruto & PPh Final"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_account_asset_form_l9
+msgid "Coretax L9"
+msgstr "Coretax L9"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_coretax_l9
+msgid "Coretax L9 - Depreciation XML"
+msgstr "Coretax L9 - XML Penyusutan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_l9_export model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_l9_export_form
+msgid "Coretax L9 Export"
+msgstr "Ekspor Coretax L9"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_coretax_object model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_move_line__coretax_object_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_product_product__coretax_object_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_product_template__coretax_object_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_partner__coretax_object_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_users__coretax_object_id
+msgid "Coretax Object Code"
+msgstr "Kode Objek Coretax"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_import.py:0
+msgid "Coretax import"
+msgstr "Impor Coretax"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_n137
+msgid "Cost of Goods Sold"
+msgstr "Harga Pokok Penjualan (HPP)"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Create PP 55 Bill"
+msgstr "Buat Tagihan PP 55"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__create_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_tax__create_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_import__create_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__create_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__create_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__create_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_l9_export__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__create_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_tax__create_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_import__create_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__create_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__create_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__create_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_l9_export__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__currency_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Customer Withholding"
+msgstr "Dipotong Pelanggan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_ebukti_col_base model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__base model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_list
+msgid "DPP"
+msgstr "DPP"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_list
+msgid "DTP"
+msgstr "DTP"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_ebukti_col_date
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xder
+msgid "Debt to Equity (this month)"
+msgstr "Rasio Utang terhadap Modal (bulan ini)"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form
+msgid "Deductions and Earlier Tax"
+msgstr "Pengurang dan Pajak Sebelumnya"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_tax__l10n_id_ebukti_object_id
+msgid "Default Object Code"
+msgstr "Kode Objek Bawaan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_product_product__coretax_object_id model:ir.model.fields,help:l10n_id_coretax_dw.field_product_template__coretax_object_id
+msgid "Default withholding object code for this service on vendor bills."
+msgstr "Kode objek pemotongan bawaan untuk jasa ini pada tagihan pemasok."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pp55_col_difference
+msgid "Difference"
+msgstr "Selisih"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_n238
+msgid "Difference (must be 0)"
+msgstr "Selisih (harus 0)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_asset__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_move__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_move_line__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_tax__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_hr_payslip__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_tax__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_import__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti_report_handler__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_l9_export__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_pajak_bapenda_booked_report_handler__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_pajak_bapenda_report_handler__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_pp55_report_handler__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_pph21_report_handler__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_product_template__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__display_name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_ebukti_col_bill model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__reference
+msgid "Document Number"
+msgstr "Nomor Dokumen"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_account_tax__l10n_id_ebukti
+msgid "Documents using this tax need a Coretax e-Bukti."
+msgstr "Dokumen yang memakai pajak ini memerlukan e-Bukti Coretax."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Draft"
+msgstr "Draf"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Draft bill"
+msgstr "Tagihan draf"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_list
+msgid "Due"
+msgstr "Terutang"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_n230
+msgid "EQUITY"
+msgstr "EKUITAS"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.constraint,message:l10n_id_coretax_dw.constraint_l10n_id_bapenda_line_activity_unique
+msgid "Each activity is listed once per company, with one tax."
+msgstr "Setiap kegiatan hanya dicantumkan sekali per perusahaan, dengan satu pajak."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__old_tax_ids
+msgid "Earlier Taxes"
+msgstr "Pajak Sebelumnya"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__employee_id model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_tax__l10n_id_ebukti
+msgid "Enable e-Bukti"
+msgstr "Aktifkan e-Bukti"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0 code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "Enter the Coretax ID first: %s"
+msgstr "Isi dulu ID Coretax: %s"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pajak_bapenda_entertainment
+msgid "Entertainment Tax"
+msgstr "Pajak Hiburan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pajak_bapenda_entertainment_booked
+msgid "Entertainment Tax (As Booked)"
+msgstr "Pajak Hiburan (Sesuai Pembukuan)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xeq
+msgid "Equity"
+msgstr "Saldo Modal (Ekuitas)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pp55_col_booked
+msgid "Expensed in Books"
+msgstr "Dibebankan di Pembukuan"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "Export BPMP and BPA1 separately."
+msgstr "Ekspor BPMP dan BPA1 secara terpisah."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.act_window,name:l10n_id_coretax_dw.action_l9_export
+msgid "Export Coretax L9 XML"
+msgstr "Ekspor XML Coretax L9"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_list model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_list model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_l9_export_form
+msgid "Export XML"
+msgstr "Ekspor XML"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__tax_certificate
+msgid "Facility"
+msgstr "Fasilitas"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
+msgid "File a BPA1 for: %s"
+msgstr "Laporkan BPA1 untuk: %s"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_ebukti__state__filed model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_epayslip__state__filed model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "Filed"
+msgstr "Sudah Dilaporkan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_import__filename
+msgid "Filename"
+msgstr "Nama Berkas"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_form
+msgid "Filled by the Coretax import, or type it"
+msgstr "Diisi oleh impor Coretax, atau ketik sendiri"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Filter the report on a single month first, or use the menu on the month's line."
+msgstr "Saring laporan pada satu bulan dulu, atau gunakan menu pada baris bulan."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
+msgid "Filter the report on a single month first."
+msgstr "Saring dulu laporan ke satu bulan."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l5_line_l5tx
+msgid "Final Tax Due (0.5% x Turnover)"
+msgstr "PPh Final Terutang (0,5% x Peredaran Bruto)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l5_line_l5bk
+msgid "Final Tax Expensed in the Books (532218)"
+msgstr "PPh Final Dibebankan di Buku (532218)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l5_line_l5sp
+msgid "Final Tax Paid by the Company"
+msgstr "PPh Final Disetor Sendiri"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l5_line_l5wh
+msgid "Final Tax Withheld by Customers"
+msgstr "PPh Final Dipotong/Dipungut Pihak Lain"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__month_start
+msgid "First Month"
+msgstr "Bulan Awal"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_asset__l10n_id_fiscal_group
+msgid "Fiscal Group"
+msgstr "Kelompok Fiskal"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_account_asset__l10n_id_fiscal_group
+msgid "Fiscal depreciation group for the annual return (Lampiran 9). Taken from the asset model."
+msgstr "Kelompok penyusutan fiskal untuk SPT Tahunan (Lampiran 9). Diambil dari model aset."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid ""
+"Fix these before export:\n"
+"%s"
+msgstr ""
+"Perbaiki dulu sebelum ekspor:\n"
+"%s"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid ""
+"Fix these employees first, then export again:\n"
+"%s"
+msgstr ""
+"Perbaiki dulu data karyawan berikut, lalu ekspor lagi:\n"
+"%s"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__message_follower_ids model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__message_partner_ids model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_epayslip__withholding_status__fullyear
+msgid "Full year"
+msgstr "Setahun penuh"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.server,name:l10n_id_coretax_dw.action_generate_ebukti
+msgid "Generate e-Bukti"
+msgstr "Buat e-Bukti"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.server,name:l10n_id_coretax_dw.action_generate_epayslip
+msgid "Generate e-Payslip"
+msgstr "Buat e-Slip Gaji"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_list
+msgid "Gross"
+msgstr "Bruto"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__gross
+msgid "Gross Income"
+msgstr "Penghasilan Bruto"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pp55_col_turnover
+msgid "Gross Turnover"
+msgstr "Peredaran Bruto"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_fiscal_group__group_1
+msgid "Group 1 (4 years)"
+msgstr "Kelompok 1 (4 tahun)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_fiscal_group__group_2
+msgid "Group 2 (8 years)"
+msgstr "Kelompok 2 (8 tahun)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_fiscal_group__group_3
+msgid "Group 3 (16 years)"
+msgstr "Kelompok 3 (16 tahun)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_fiscal_group__group_4
+msgid "Group 4 (20 years)"
+msgstr "Kelompok 4 (20 tahun)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__has_message model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__has_message
+msgid "Has Message"
+msgstr "Memiliki Pesan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__honorarium
+msgid "Honorarium"
+msgstr "Honorarium"
+
+#. module: l10n_id_coretax_dw
+#: model:l10n_id.bapenda.tax,name:l10n_id_coretax_dw.bapenda_tax_hotel
+msgid "Hotel"
+msgstr "Perhotelan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pajak_bapenda_hotel
+msgid "Hotel Tax"
+msgstr "Pajak Hotel"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pajak_bapenda_hotel_booked
+msgid "Hotel Tax (As Booked)"
+msgstr "Pajak Hotel (Sesuai Pembukuan)"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "How this NPWP pays corporate income tax."
+msgstr "Cara NPWP ini membayar Pajak Penghasilan badan."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xh1
+msgid "I. EBITDA"
+msgstr "I. PERHITUNGAN EBITDA"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_asset__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_move__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_move_line__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_tax__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_hr_payslip__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_tax__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_import__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti_report_handler__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_l9_export__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_pajak_bapenda_booked_report_handler__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_pajak_bapenda_report_handler__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_pp55_report_handler__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_pph21_report_handler__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_product_template__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xh2
+msgid "II. MONTH-END BALANCES (DER)"
+msgstr "II. SALDO AKHIR BULAN (DER)"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
+msgid "Identification No has %s digits"
+msgstr "Nomor identitas berisi %s digit"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_ebukti__message_needaction model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_epayslip__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, ada pesan baru yang perlu Anda perhatikan."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_ebukti__message_has_error model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_ebukti__message_has_sms_error model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_epayslip__message_has_error model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_epayslip__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, ada pesan yang gagal terkirim."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_coretax_import_form
+msgid "Import"
+msgstr "Impor"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_list
+msgid "Import Coretax CSV"
+msgstr "Impor CSV Coretax"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.act_window,name:l10n_id_coretax_dw.action_coretax_import model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_coretax_import_form
+msgid "Import Coretax export"
+msgstr "Impor hasil ekspor Coretax"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "In payment, not yet on the bank"
+msgstr "Dalam pembayaran, belum muncul di bank"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_income_tax
+msgid "Income Tax"
+msgstr "Pajak Penghasilan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__l10n_id_income_tax_regime model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_income_tax_regime model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Income Tax Regime"
+msgstr "Skema Pajak Penghasilan"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form
+msgid "Income of the Year"
+msgstr "Penghasilan Setahun"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_indonesia
+msgid "Indonesia"
+msgstr "Indonesia"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Indonesian Taxes"
+msgstr "Pajak Indonesia"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__insurance
+msgid "Insurance Paid by Employer"
+msgstr "Premi Asuransi Dibayar Pemberi Kerja"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xdb
+msgid "Interest-Bearing Debt"
+msgstr "Saldo Utang Berbunga"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__message_is_follower model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_account_move
+msgid "Journal Entry"
+msgstr "Entri Jurnal"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_account_move_line
+msgid "Journal Item"
+msgstr "Item Jurnal"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_report.py:0
+msgid "Journal Items"
+msgstr "Item Jurnal"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_report.py:0
+msgid "Journal Items of This Date"
+msgstr "Item Jurnal Tanggal Ini"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Kas Negara (PP 55)"
+msgstr "Kas Negara (PP 55)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_tax__l10n_id_bapenda_line_ids
+msgid "L10N Id Bapenda Line"
+msgstr "Baris Kegiatan Bapenda"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_tax__l10n_id_bapenda_old_line_ids
+msgid "L10N Id Bapenda Old Line"
+msgstr "Baris Kegiatan Bapenda Sebelumnya"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_is_branch
+msgid "L10N Id Is Branch"
+msgstr "Adalah Cabang"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_bs_line_n209
+msgid "LIABILITIES"
+msgstr "LIABILITAS"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__write_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_tax__write_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_import__write_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__write_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__write_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__write_uid model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_l9_export__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__write_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_tax__write_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_import__write_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__write_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__write_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__write_date model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_l9_export__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_account_bank_statement_line__l10n_id_pp55_month model:ir.model.fields,help:l10n_id_coretax_dw.field_account_move__l10n_id_pp55_month
+msgid "Last day of the month whose PP 55 tax this bill pays."
+msgstr "Hari terakhir bulan yang PPh PP 55-nya dibayar oleh tagihan ini."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_epayslip__date
+msgid "Last day of the tax month."
+msgstr "Hari terakhir masa pajak."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_l9_export_form
+msgid "Leave the list empty to export every asset of the selected companies. Fiscal depreciation is straight line and the month of acquisition counts in full. An asset disposed of during the year is still calculated for the whole year: check it. Intangible assets (amortisation) are not exported."
+msgstr "Kosongkan daftar untuk mengekspor semua aset perusahaan yang dipilih. Penyusutan fiskal memakai metode garis lurus dan bulan perolehan dihitung penuh. Aset yang dilepas dalam tahun berjalan tetap dihitung untuk setahun penuh: harap diperiksa. Harta tak berwujud (amortisasi) tidak diekspor."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_n132
+msgid "Less:"
+msgstr "Dikurangi:"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form
+msgid "Mark as Filed"
+msgstr "Tandai Sudah Dilaporkan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_pp55
+msgid "Memo: final income tax 0.5% (PP 55) expensed"
+msgstr "Memo: beban PPh final 0,5% (PP 55)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__message_has_error model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__message_ids model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search
+msgid "Missing NPWP/NIK"
+msgstr "NPWP/NIK Kosong"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search
+msgid "Missing object code"
+msgstr "Kode Objek Kosong"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "More than one e-Payslip for the period: %s"
+msgstr "Lebih dari satu e-Slip Gaji untuk masa ini: %s"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_tax__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__needs_amendment
+msgid "Needs Amendment"
+msgstr "Perlu Pembetulan"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "Needs amendment"
+msgstr "Perlu pembetulan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_move_line__coretax_needs_object
+msgid "Needs an object code"
+msgstr "Memerlukan kode objek"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l5_line_l5ns
+msgid "Net Sales"
+msgstr "Penjualan Bersih"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
+msgid "No BPMP left to file in %s for the selected companies."
+msgstr "Tidak ada BPMP yang perlu dilaporkan pada %s untuk perusahaan terpilih."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/l9_asset.py:0
+msgid "No assets to export for tax year %s."
+msgstr "Tidak ada aset yang dapat diekspor untuk tahun pajak %s."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.actions.act_window,help:l10n_id_coretax_dw.action_epayslip
+msgid "No e-Payslip yet"
+msgstr "Belum ada e-Slip Gaji"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_epayslip__tax_certificate__n/a
+msgid "No facility"
+msgstr "Tanpa fasilitas"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_tax_form_ebukti
+msgid "No other party withholds this: we calculate and pay it ourselves."
+msgstr "Tidak ada pihak lain yang memotong pajak ini: kami menghitung dan menyetornya sendiri."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_report.py:0
+msgid "No selected company files %s: choose it under Pajak Bapenda in the Accounting settings"
+msgstr "Tidak ada perusahaan terpilih yang melaporkan %s: pilih di bagian Pajak Bapenda pada pengaturan Akuntansi"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "No selected company uses PP 55: set Income Tax Regime in the Accounting settings."
+msgstr "Tidak ada perusahaan terpilih yang memakai PP 55: atur Skema Pajak Penghasilan di pengaturan Akuntansi."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_n168
+msgid "Non-Operating Expenses"
+msgstr "Beban Non Usaha"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_n162
+msgid "Non-Operating Income"
+msgstr "Pendapatan Non Usaha"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_fiscal_group__non-permanent
+msgid "Non-permanent Building (10 years)"
+msgstr "Bangunan Tidak Permanen (10 tahun)"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid "None of the selected e-Bukti is filed."
+msgstr "Tidak ada e-Bukti terpilih yang sudah dilaporkan."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "None of the selected e-Payslips is filed."
+msgstr "Tidak ada e-Slip Gaji terpilih yang sudah dilaporkan."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Not billed"
+msgstr "Belum ditagihkan"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
+msgid "Not everything is in the XML"
+msgstr "Tidak semua masuk ke XML"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_ebukti__state__not_filed model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_epayslip__state__not_filed model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "Not filed"
+msgstr "Belum Dilaporkan"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Not paid"
+msgstr "Belum dibayar"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Nothing left to bill for %s."
+msgstr "Tidak ada lagi yang perlu ditagihkan untuk %s."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_move.py:0
+msgid "Nothing to create: select posted vendor bills that use a tax with e-Bukti enabled and have no e-Bukti yet."
+msgstr "Tidak ada yang dibuat: pilih tagihan pemasok yang sudah diposting, memakai pajak dengan e-Bukti aktif, dan belum memiliki e-Bukti."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__name model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__name model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "Number"
+msgstr "Nomor"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__message_needaction_counter model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__message_has_error_counter model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah Kesalahan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_ebukti__message_needaction_counter model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_epayslip__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Jumlah pesan yang perlu tindakan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_ebukti__message_has_error_counter model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_epayslip__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan yang gagal terkirim"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_ebukti_col_object model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__object_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__tax_object
+msgid "Object Code"
+msgstr "Kode Objek"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__name
+msgid "Object code (as shown)"
+msgstr "Kode objek (seperti ditampilkan)"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_list
+msgid "On payslips"
+msgstr "Pada slip gaji"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "One sales tax per activity. The report's columns follow the accounts booked with that tax."
+msgstr "Satu pajak penjualan per kegiatan. Kolom laporan mengikuti akun yang dibukukan dengan pajak tersebut."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "Only a Payroll manager can reopen a filed e-Payslip."
+msgstr "Hanya manajer Penggajian yang dapat membuka kembali e-Slip Gaji yang sudah dilaporkan."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid "Only an Account manager can reopen a filed e-Bukti."
+msgstr "Hanya Manajer Akuntansi yang dapat membuka kembali e-Bukti yang sudah dilaporkan."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "Only confirmed payslips of Indonesian companies get an e-Payslip."
+msgstr "Hanya slip gaji terkonfirmasi dari perusahaan Indonesia yang mendapat e-Slip Gaji."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Open PP 55 Bill"
+msgstr "Buka Tagihan PP 55"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti_report.py:0
+msgid "Open e-Bukti"
+msgstr "Buka e-Bukti"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti_report.py:0
+msgid "Open e-Payslip"
+msgstr "Buka e-Slip Gaji"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_n146
+msgid "Operating Expenses"
+msgstr "Beban Usaha"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Optional"
+msgstr "Opsional"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_tax_form_ebukti
+msgid "Optional: the product or vendor code is used first"
+msgstr "Opsional: kode produk atau pemasok dipakai lebih dulu"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__other_benefit
+msgid "Other Allowances and Overtime"
+msgstr "Tunjangan Lain dan Lembur"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l5_line_l5oo
+msgid "Other Operating Income"
+msgstr "Pendapatan Usaha Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_epayslip__tax_certificate__etc
+msgid "Other facility"
+msgstr "Fasilitas lain"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_booked_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_col_pb1
+msgid "PB1"
+msgstr "Pajak PB1"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_booked_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel_booked_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_booked_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_col_pb1
+msgid "PBJT"
+msgstr "PBJT"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.client,name:l10n_id_coretax_dw.action_pp55_report
+msgid "PP 55"
+msgstr "PP 55"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pp55
+msgid "PP 55 (0.5% Final)"
+msgstr "PP 55 (Final 0,5%)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_pp55
+msgid "PP 55 - Final Income Tax 0.5%"
+msgstr "PP 55 - PPh Final 0,5%"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "PP 55 Accounts and Bill"
+msgstr "Akun dan Tagihan PP 55"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__l10n_id_pp55_partner_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_pp55_partner_id
+msgid "PP 55 Bill Vendor"
+msgstr "Pemasok Tagihan PP 55"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "PP 55 Bills"
+msgstr "Tagihan PP 55"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_bank_statement_line__l10n_id_pp55_month model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_move__l10n_id_pp55_month
+msgid "PP 55 Month"
+msgstr "Bulan PP 55"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__l10n_id_pp55_payable_account_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_pp55_payable_account_id
+msgid "PP 55 Payable Account"
+msgstr "Akun Utang PP 55"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_pp55_report_handler
+msgid "PP 55 Report Handler"
+msgstr "Pengelola Laporan PP 55"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__l10n_id_pp55_expense_account_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_pp55_expense_account_id
+msgid "PP 55 Tax Expense Account"
+msgstr "Akun Beban Pajak PP 55"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__l10n_id_pp55_withheld_account_id model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_pp55_withheld_account_id
+msgid "PP 55 Withheld by Customers Account"
+msgstr "Akun PP 55 Dipotong Pelanggan"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "PP 55 final income tax %(month)s (0.5%% of %(turnover)s)"
+msgstr "PPh final PP 55 %(month)s (0,5%% dari %(turnover)s)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__res_company__l10n_id_income_tax_regime__pp55
+msgid "PP 55: 0.5% final tax on turnover"
+msgstr "PP 55: PPh final 0,5% dari peredaran bruto"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_tax_form_ebukti
+msgid "PPN Input: the vendor issues the Faktur Pajak to us. We do not create it; we only record its number."
+msgstr "PPN Masukan: pemasok menerbitkan Faktur Pajak kepada kami. Kami tidak membuatnya; kami hanya mencatat nomornya."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_tax_form_ebukti
+msgid "PPN Output: we issue the Faktur Pajak to the customer."
+msgstr "PPN Keluaran: kami menerbitkan Faktur Pajak kepada pelanggan."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_ebukti_col_amount model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__amount model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_list
+msgid "PPh"
+msgstr "PPh"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__amount model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_list
+msgid "PPh 21"
+msgstr "PPh 21"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_h21
+msgid "PPh 21 - Employees"
+msgstr "PPh 21 - Karyawan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.client,name:l10n_id_coretax_dw.action_pph_21_25 model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pph_21_25
+msgid "PPh 21 / 25"
+msgstr "PPh 21 / 25"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_pph_21_25
+msgid "PPh 21 / 25 - Monthly Summary"
+msgstr "PPh 21 / 25 - Ringkasan Bulanan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_pph21_report_handler
+msgid "PPh 21 / 25 Report Handler"
+msgstr "Pengelola Laporan PPh 21 / 25"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__income_tax_benefit
+msgid "PPh 21 Allowance"
+msgstr "Tunjangan PPh 21"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__due
+msgid "PPh 21 Due"
+msgstr "PPh 21 Terutang"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
+msgid "PPh 21 XML"
+msgstr "XML PPh 21"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_borne
+msgid "PPh 21 borne by the company (expense)"
+msgstr "PPh 21 ditanggung perusahaan (beban)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__prior_tax
+msgid "PPh 21 on Earlier BPMP"
+msgstr "PPh 21 pada BPMP Sebelumnya"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__slip_tax
+msgid "PPh 21 on Payslips"
+msgstr "PPh 21 pada Slip Gaji"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_paid
+msgid "PPh 21 paid to the state"
+msgstr "PPh 21 disetor ke kas negara"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_bal
+msgid "PPh 21 payable at period end"
+msgstr "Utang PPh 21 akhir periode"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_wh
+msgid "PPh 21 withheld"
+msgstr "PPh 21 dipotong"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_coretax_object__tax__pph23
+msgid "PPh 23"
+msgstr "PPh 23"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_h25
+msgid "PPh 25 / 29 - Corporate Income Tax"
+msgstr "PPh 25 / 29 - Pajak Penghasilan Badan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_i25
+msgid "PPh 25 instalments paid"
+msgstr "Angsuran PPh 25 disetor"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_p25
+msgid "PPh 25 payable at period end"
+msgstr "Utang PPh 25 akhir periode"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_pre
+msgid "PPh 25 prepaid balance (credit against PPh 29)"
+msgstr "Saldo PPh 25 dibayar di muka (kredit PPh 29)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_c28
+msgid "PPh 28A overpayment claim"
+msgstr "Klaim lebih bayar PPh 28A"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_p29
+msgid "PPh 29 payable at period end"
+msgstr "Utang PPh 29 akhir periode"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_coretax_object__tax__pph42
+msgid "PPh 4(2)"
+msgstr "PPh 4(2)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__res_company__l10n_id_income_tax_regime__pph25
+msgid "PPh Badan with PPh 25 instalments"
+msgstr "PPh Badan dengan angsuran PPh 25"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.act_window,name:l10n_id_coretax_dw.action_pph_unifikasi model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pph_unifikasi
+msgid "PPh Unifikasi"
+msgstr "PPh Unifikasi"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__tax_status
+msgid "PTKP Status"
+msgstr "Status PTKP"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Paid"
+msgstr "Lunas"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Paid %s"
+msgstr "Lunas %s"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__l10n_id_pajak_bapenda model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_pajak_bapenda model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Pajak Bapenda"
+msgstr "Pajak Bapenda"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_entertainment
+msgid "Pajak Bapenda - Entertainment"
+msgstr "Pajak Bapenda - Hiburan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_booked model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_entertainment_booked
+msgid "Pajak Bapenda - Entertainment (As Booked)"
+msgstr "Pajak Bapenda - Hiburan (Sesuai Pembukuan)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_hotel
+msgid "Pajak Bapenda - Hotel"
+msgstr "Pajak Bapenda - Perhotelan"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel_booked model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_hotel_booked
+msgid "Pajak Bapenda - Hotel (As Booked)"
+msgstr "Pajak Bapenda - Perhotelan (Sesuai Pembukuan)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda_parking model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_parking
+msgid "Pajak Bapenda - Parking"
+msgstr "Pajak Bapenda - Parkir"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_booked model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_parking_booked
+msgid "Pajak Bapenda - Parking (As Booked)"
+msgstr "Pajak Bapenda - Parkir (Sesuai Pembukuan)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda
+msgid "Pajak Bapenda - Restaurant"
+msgstr "Pajak Bapenda - Restoran"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda_booked model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_booked
+msgid "Pajak Bapenda - Restaurant (As Booked)"
+msgstr "Pajak Bapenda - Restoran (Sesuai Pembukuan)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_pajak_bapenda_booked_report_handler
+msgid "Pajak Bapenda As Booked Report Handler"
+msgstr "Pengolah Laporan Pajak Bapenda Sesuai Pembukuan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_pajak_bapenda_report_handler
+msgid "Pajak Bapenda Report Handler"
+msgstr "Pengelola Laporan Pajak Bapenda"
+
+#. module: l10n_id_coretax_dw
+#: model:l10n_id.bapenda.tax,name:l10n_id_coretax_dw.bapenda_tax_parking
+msgid "Parking"
+msgstr "Parkir"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pajak_bapenda_parking
+msgid "Parking Tax"
+msgstr "Pajak Parkir"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pajak_bapenda_parking_booked
+msgid "Parking Tax (As Booked)"
+msgstr "Pajak Parkir (Sesuai Pembukuan)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_epayslip__withholding_status__partialyear
+msgid "Part of the year"
+msgstr "Sebagian tahun"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Partly paid"
+msgstr "Dibayar sebagian"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_hr_payslip
+msgid "Pay Slip"
+msgstr "Slip Gaji"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Payable"
+msgstr "Utang"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__partner_id model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search
+msgid "Payee"
+msgstr "Penerima Penghasilan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__partner_nik
+msgid "Payee NIK"
+msgstr "NIK Penerima"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__partner_vat
+msgid "Payee NPWP"
+msgstr "NPWP Penerima"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pp55_col_payment
+msgid "Payment"
+msgstr "Pembayaran"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__slip_gross
+msgid "Payslip Gross"
+msgstr "Bruto Slip Gaji"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__slip_ids model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form
+msgid "Payslips"
+msgstr "Slip Gaji"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
+msgid "Payslips still in draft are not included: %s"
+msgstr "Slip gaji yang masih draf tidak disertakan: %s"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__pension
+msgid "Pension / JHT Paid by Employee"
+msgstr "Iuran Pensiun / JHT Dibayar Karyawan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_asset__l10n_id_fiscal_group__permanent
+msgid "Permanent Building (20 years)"
+msgstr "Bangunan Permanen (20 tahun)"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_coretax_import_form
+msgid "Preview"
+msgstr "Pratinjau"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_product_template
+msgid "Product"
+msgstr "Produk"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_tax__l10n_id_ebukti_type__vat_in model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_ebukti__ebukti_type__vat_in
+msgid "Purchases: PPN Input (Faktur Pajak Masukan)"
+msgstr "Pembelian: PPN Masukan (Faktur Pajak Masukan)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_tax__l10n_id_ebukti_type__bp21 model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_ebukti__ebukti_type__bp21
+msgid "Purchases: PPh 21 we withhold from a non-employee (BP21)"
+msgstr "Pembelian: PPh 21 yang kami potong dari bukan pegawai (BP21)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_tax__l10n_id_ebukti_type__bppu model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_ebukti__ebukti_type__bppu
+msgid "Purchases: PPh 23 / 4(2) we withhold (BPPU)"
+msgstr "Pembelian: PPh 23 / 4(2) yang kami potong (BPPU)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_tax__l10n_id_ebukti_type__bpnr model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_ebukti__ebukti_type__bpnr
+msgid "Purchases: PPh 26 we withhold from a non-resident (BPNR)"
+msgstr "Pembelian: PPh 26 yang kami potong dari wajib pajak luar negeri (BPNR)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__rate model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__rate
+msgid "Rate %"
+msgstr "Tarif %"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_list
+msgid "Refresh from Payslips"
+msgstr "Muat Ulang dari Slip Gaji"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_adj
+msgid "Refunds and adjustments"
+msgstr "Pengembalian dan penyesuaian"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_regional
+msgid "Regional Tax"
+msgstr "Pajak Daerah"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_list model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_list
+msgid "Reopen"
+msgstr "Buka Kembali"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid "Reopen a filed e-Bukti before cancelling it."
+msgstr "Buka kembali e-Bukti yang sudah dilaporkan sebelum membatalkannya."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "Reopen a filed e-Payslip before cancelling it."
+msgstr "Buka kembali e-Slip Gaji yang sudah dilaporkan sebelum membatalkannya."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_tax__menu_ids
+msgid "Report Menus"
+msgstr "Menu Laporan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_tax__report_ids
+msgid "Reports"
+msgstr "Laporan"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form
+msgid "Reset to Not Filed"
+msgstr "Kembalikan ke Belum Dilaporkan"
+
+#. module: l10n_id_coretax_dw
+#: model:l10n_id.bapenda.tax,name:l10n_id_coretax_dw.bapenda_tax_restaurant
+msgid "Restaurant (Food and Drink)"
+msgstr "Restoran (Makanan dan Minuman)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pajak_bapenda
+msgid "Restaurant Tax"
+msgstr "Pajak Restoran"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pajak_bapenda_booked
+msgid "Restaurant Tax (As Booked)"
+msgstr "Pajak Restoran (Sesuai Pembukuan)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_import__result
+msgid "Result"
+msgstr "Hasil"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__message_has_sms_error model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Kesalahan Pengiriman SMS"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__salary
+msgid "Salary"
+msgstr "Gaji"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_pph_21_25_line_cost
+msgid "Salary and employee costs booked (5311)"
+msgstr "Beban gaji dan karyawan tercatat (5311)"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_n128
+msgid "Sales"
+msgstr "Penjualan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__tax_id
+msgid "Sales Tax"
+msgstr "Pajak Penjualan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_tax__l10n_id_ebukti_type__vat_out model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_ebukti__ebukti_type__vat_out
+msgid "Sales: PPN Output (Faktur Pajak Keluaran)"
+msgstr "Penjualan: PPN Keluaran (Faktur Pajak Keluaran)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_tax__l10n_id_ebukti_type__received model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_ebukti__ebukti_type__received
+msgid "Sales: PPh the customer withholds from us"
+msgstr "Penjualan: PPh yang dipotong pelanggan dari kami"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Select %s with all its branches: PP 55 is paid per NPWP."
+msgstr "Pilih %s beserta semua cabangnya: PP 55 dibayar per NPWP."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid "Select PPh 23 / 4(2) e-Bukti that are not filed."
+msgstr "Pilih e-Bukti PPh 23 / 4(2) yang belum dilaporkan."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "Select e-Payslips that are not filed and have income."
+msgstr "Pilih e-Slip Gaji yang belum dilaporkan dan memiliki penghasilan."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Select the companies of one NPWP that uses PP 55."
+msgstr "Pilih perusahaan dari satu NPWP yang memakai PP 55."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_tax__l10n_id_ebukti_type__self_paid model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_ebukti__ebukti_type__self_paid
+msgid "Self-paid PPh (we pay it ourselves)"
+msgstr "PPh disetor sendiri (kami bayar sendiri)"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_ebukti__reference
+msgid "Sent to Coretax as the document number."
+msgstr "Dikirim ke Coretax sebagai nomor dokumen."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_tax__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_account_tax__l10n_id_bapenda_tax_id
+msgid "Set from the Pajak Bapenda activities in the Accounting settings."
+msgstr "Diisi dari kegiatan Pajak Bapenda pada pengaturan Akuntansi."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Set on the main company; branches follow it."
+msgstr "Diatur pada perusahaan induk; cabang mengikutinya."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_move.py:0
+msgid ""
+"Set the Coretax object code on these lines first:\n"
+"%s"
+msgstr ""
+"Isi kode objek Coretax pada baris berikut terlebih dahulu:\n"
+"%s"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/l9_asset.py:0
+msgid ""
+"Set the Fiscal Group and Coretax Asset Code on these assets or their asset models:\n"
+"%s"
+msgstr ""
+"Isi Kelompok Fiskal dan Kode Harta Coretax pada aset berikut atau pada model asetnya:\n"
+"%s"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0 code:addons/l10n_id_coretax_dw/models/res_company.py:0
+msgid "Set the PP 55 Tax Expense Account of %s."
+msgstr "Atur Akun Beban Pajak PP 55 untuk %s."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid "Set the Tax ID (NPWP) on the company or branch of the selected e-Bukti first."
+msgstr "Isi dulu NPWP pada perusahaan atau cabang dari e-Bukti terpilih."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "Set the company NPWP (Tax ID, 16 digits) first; select companies of one NPWP only."
+msgstr "Isi dulu NPWP perusahaan (16 digit); pilih hanya perusahaan dengan satu NPWP."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_ebukti_col_status model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__state model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__state model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "Status"
+msgstr "Status"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__rate
+msgid "TER %"
+msgstr "TER %"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__bonus_thr
+msgid "THR, Bonus and Tantiem"
+msgstr "THR, Bonus, dan Tantiem"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_account_tax model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__tax model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__tax_id
+msgid "Tax"
+msgstr "Pajak"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/bapenda.py:0
+msgid "Tax %(tax)s does not belong to %(company)s."
+msgstr "Pajak %(tax)s bukan milik %(company)s."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/bapenda.py:0
+msgid "Tax %(tax)s is already used for %(activity)s. Each activity needs its own tax."
+msgstr "Pajak %(tax)s sudah dipakai untuk %(activity)s. Setiap kegiatan memerlukan pajaknya sendiri."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/account_tax.py:0
+msgid "Tax %(tax)s is used on %(use)s, so it cannot have the e-Bukti type \"%(type)s\"."
+msgstr "Pajak %(tax)s digunakan untuk %(use)s, sehingga tidak dapat memakai jenis e-Bukti \"%(type)s\"."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/bapenda.py:0
+msgid "Tax %s is not a sales tax."
+msgstr "Pajak %s bukan pajak penjualan."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__date model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search
+msgid "Tax Date"
+msgstr "Tanggal Pajak"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti_report.py:0
+msgid "Tax Due"
+msgstr "Pajak Terutang"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pp55_col_due
+msgid "Tax Due 0.5%"
+msgstr "Pajak Terutang 0,5%"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Tax Expense"
+msgstr "Beban Pajak"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__date model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "Tax Period"
+msgstr "Masa Pajak"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_l9_export__year
+msgid "Tax Year"
+msgstr "Tahun Pajak"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_account_tax__l10n_id_ebukti_type
+msgid ""
+"Taxes on purchases: PPN Input, or PPh that we withhold from the vendor.\n"
+"Taxes on sales: PPN Output, or PPh that the customer withholds from us."
+msgstr ""
+"Pajak pembelian: PPN Masukan, atau PPh yang kami potong dari pemasok.\n"
+"Pajak penjualan: PPN Keluaran, atau PPh yang dipotong pelanggan dari kami."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_bapenda_line__old_tax_ids
+msgid "Taxes used before, for example at an older rate. Their sales stay in the report. Remove one that was chosen by mistake."
+msgstr "Pajak yang dipakai sebelumnya, misalnya dengan tarif lama. Penjualannya tetap ada di laporan. Hapus yang terpilih karena keliru."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/l9_asset.py:0
+msgid "The assets belong to more than one NPWP. Select one NPWP at a time."
+msgstr "Aset tersebut milik lebih dari satu NPWP. Pilih satu NPWP setiap kali."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_tax_form_ebukti
+msgid "The customer withholds this from our payment and issues the bukti potong to us. We only record its number."
+msgstr "Pelanggan memotong pajak ini dari pembayaran kepada kami dan menerbitkan bukti potong untuk kami. Kami hanya mencatat nomornya."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_import.py:0
+msgid "The file has no data rows."
+msgstr "Berkas tidak berisi baris data."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti.py:0
+msgid "The selected e-Bukti belong to more than one NPWP. Select one NPWP at a time."
+msgstr "e-Bukti terpilih milik lebih dari satu NPWP. Pilih satu NPWP saja."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "There is no PP 55 bill for this month."
+msgstr "Tidak ada tagihan PP 55 untuk bulan ini."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
+msgid "These payslips are on a filed e-Payslip (%s). Reopen it first."
+msgstr "Slip gaji ini ada pada e-Slip Gaji yang sudah dilaporkan (%s). Buka kembali terlebih dahulu."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.actions.act_window,help:l10n_id_coretax_dw.action_epayslip
+msgid "They appear when payslips are confirmed. For earlier payslips use Actions &gt; Generate e-Payslip on the payslip list."
+msgstr "Muncul saat slip gaji dikonfirmasi. Untuk slip gaji lama, gunakan Tindakan &gt; Buat e-Slip Gaji pada daftar slip gaji."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.constraint,message:l10n_id_coretax_dw.constraint_l10n_id_coretax_object_code_unique
+msgid "This Coretax object code already exists."
+msgstr "Kode objek Coretax ini sudah ada."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "This company files its turnover with the regional revenue office."
+msgstr "Perusahaan ini melaporkan omsetnya ke Badan Pendapatan Daerah."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pp55_col_to_pay
+msgid "To Pay Yourself"
+msgstr "Disetor Sendiri"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_report.py:0 code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l5_line_l5to
+msgid "Total Gross Turnover"
+msgstr "Jumlah Peredaran Bruto"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti_report.py:0
+msgid "Total Tax Due"
+msgstr "Total Pajak Terutang"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_booked_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_booked_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel_booked_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_booked_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_col_total
+msgid "Total Turnover"
+msgstr "Jumlah Omset"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Turnover is above 4.8 billion: check from which year PP 55 no longer applies."
+msgstr "Peredaran bruto di atas 4,8 miliar: periksa mulai tahun mana PP 55 tidak berlaku lagi."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Turnover is the Revenue of the Profit and Loss: every account of type Income."
+msgstr "Peredaran bruto adalah Pendapatan pada Laba Rugi: semua akun bertipe Pendapatan."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Turnover of %s so far (limit 4.8 billion)"
+msgstr "Peredaran bruto %s sejauh ini (batas 4,8 miliar)"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search
+msgid "Type"
+msgstr "Jenis"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form
+msgid "Type the number Coretax gave"
+msgstr "Ketik nomor dari Coretax"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_account_tax__l10n_id_ebukti_object_id
+msgid "Used on a bill line when neither the product nor the vendor has an object code."
+msgstr "Dipakai pada baris tagihan jika produk dan pemasok tidak memiliki kode objek."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Vendor's default"
+msgstr "Bawaan pemasok"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Wait until the month is over."
+msgstr "Tunggu sampai bulan tersebut berakhir."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_tax_form_ebukti
+msgid "We withhold this from a non-resident vendor and issue the bukti potong."
+msgstr "Kami memotong pajak ini dari pemasok wajib pajak luar negeri dan menerbitkan bukti potong."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_tax_form_ebukti
+msgid "We withhold this from an individual who is not our employee and issue the bukti potong."
+msgstr "Kami memotong pajak ini dari orang pribadi bukan pegawai dan menerbitkan bukti potong."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_tax_form_ebukti
+msgid "We withhold this from the vendor's payment and issue the bukti potong to the vendor."
+msgstr "Kami memotong pajak ini dari pembayaran ke pemasok dan menerbitkan bukti potong untuk pemasok."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__website_message_ids model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan Situs Web"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_ebukti__website_message_ids model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_epayslip__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs web"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pp55_col_withheld
+msgid "Withheld by Customers"
+msgstr "Dipotong Pelanggan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__withholding_status
+msgid "Withholding Status"
+msgstr "Status Pemotongan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_withholding
+msgid "Withholding Tax"
+msgstr "Pemotongan Pajak"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_ebukti__partner_vat
+msgid "You can use '/' to indicate that the customer has no Tax ID."
+msgstr "Anda dapat mengisi '/' untuk menandai bahwa pelanggan tidak memiliki NPWP."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_epayslip__zakat
+msgid "Zakat / Religious Donations"
+msgstr "Zakat / Sumbangan Keagamaan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.act_window,name:l10n_id_coretax_dw.action_ebukti model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_ebukti model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_bank_statement_line__l10n_id_ebukti_ids model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_move__l10n_id_ebukti_ids model:ir.ui.menu,name:l10n_id_coretax_dw.menu_ebukti model:ir.ui.menu,name:l10n_id_coretax_dw.menu_ebukti_entries model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_list model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_ebukti_search model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_move_form_ebukti model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_tax_form_ebukti
+msgid "e-Bukti"
+msgstr "e-Bukti"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_ebukti
+msgid "e-Bukti - Tax Due by Status"
+msgstr "e-Bukti - Pajak Terutang per Status"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_bank_statement_line__l10n_id_ebukti_count model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_move__l10n_id_ebukti_count
+msgid "e-Bukti Count"
+msgstr "Jumlah e-Bukti"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.client,name:l10n_id_coretax_dw.action_ebukti_report model:ir.ui.menu,name:l10n_id_coretax_dw.menu_ebukti_report
+msgid "e-Bukti Report"
+msgstr "Laporan e-Bukti"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_ebukti_report_handler
+msgid "e-Bukti Report Handler"
+msgstr "Pengelola Laporan e-Bukti"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_account_tax__l10n_id_ebukti_type model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__ebukti_type
+msgid "e-Bukti Type"
+msgstr "Jenis e-Bukti"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti_report.py:0
+msgid "e-Bukti of the period"
+msgstr "e-Bukti masa ini"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.act_window,name:l10n_id_coretax_dw.action_epayslip model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_epayslip model:ir.model.fields,field_description:l10n_id_coretax_dw.field_hr_payslip__l10n_id_epayslip_id model:ir.ui.menu,name:l10n_id_coretax_dw.menu_epayslip model:ir.ui.menu,name:l10n_id_coretax_dw.menu_epayslip_payroll model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_list model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_search
+msgid "e-Payslip"
+msgstr "e-Slip Gaji"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti_report.py:0
+msgid "e-Payslip of the period"
+msgstr "e-Slip Gaji masa ini"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/ebukti_report.py:0
+msgid "e-Payslips are not shown: payroll access is needed"
+msgstr "e-Slip Gaji tidak ditampilkan: perlu akses penggajian"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
+msgid "foreign employee (nationality %s) without passport number"
+msgstr "karyawan asing (kewarganegaraan %s) tanpa nomor paspor"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
+msgid "no NIK/NPWP and no passport"
+msgstr "tidak ada NIK/NPWP maupun paspor"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
+msgid "no PTKP code"
+msgstr "tidak ada kode PTKP"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
+msgid "no job title / position"
+msgstr "tidak ada jabatan"

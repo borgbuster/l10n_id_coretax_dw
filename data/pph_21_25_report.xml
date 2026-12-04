@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_pph_21_25" model="account.report">
+        <field name="name">PPh 21 / 25 - Monthly Summary</field>
+        <field name="sequence" eval="0"/>
+        <field name="active" eval="True"/>
+        <field name="use_sections" eval="False"/>
+        <field name="only_tax_exigible" eval="False"/>
+        <field name="availability_condition">always</field>
+        <field name="load_more_limit" eval="0"/>
+        <field name="search_bar" eval="False"/>
+        <field name="prefix_groups_threshold" eval="4000"/>
+        <field name="allow_foreign_vat" eval="False"/>
+        <field name="default_opening_date_filter">previous_month</field>
+        <field name="currency_translation">cta</field>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">never</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_analytic" eval="False"/>
+        <field name="filter_hierarchy">optional</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="filter_aml_ir_filters" eval="False"/>
+        <field name="filter_budgets" eval="False"/>
+        <field name="filter_analytic_groupby" eval="False"/>
+        <field name="custom_handler_model_id" ref="model_l10n_id_pph21_report_handler"/>
+        <field name="column_ids">
+            <record id="report_pph_21_25_col_balance" model="account.report.column">
+                <field name="name">Amount</field>
+                <field name="expression_label">balance</field>
+                <field name="sequence" eval="10"/>
+                <field name="figure_type">monetary</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="report_pph_21_25_line_h21" model="account.report.line">
+                <field name="name">PPh 21 - Employees</field>
+                <field name="sequence" eval="10"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_pph_21_25_line_cost" model="account.report.line">
+                <field name="name">Salary and employee costs booked (5311)</field>
+                <field name="code">P21_COST</field>
+                <field name="sequence" eval="20"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_cost_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=like','5311%'),('account_id.code','!=','531106')]</field>
+                        <field name="subformula">sum</field>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_pph_21_25_line_wh" model="account.report.line">
+                <field name="name">PPh 21 withheld</field>
+                <field name="code">P21_WH</field>
+                <field name="sequence" eval="30"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">company_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_wh_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=','219101'),('credit','&gt;',0)]</field>
+                        <field name="subformula">-sum</field>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_pph_21_25_line_adj" model="account.report.line">
+                <field name="name">Refunds and adjustments</field>
+                <field name="code">P21_ADJ</field>
+                <field name="sequence" eval="40"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">company_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_adj_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=','219101'),('debit','&gt;',0),('journal_id.type','not in',['bank','cash'])]</field>
+                        <field name="subformula">sum</field>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_pph_21_25_line_paid" model="account.report.line">
+                <field name="name">PPh 21 paid to the state</field>
+                <field name="code">P21_PAID</field>
+                <field name="sequence" eval="50"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">company_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_paid_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=','219101'),('debit','&gt;',0),('journal_id.type','in',['bank','cash'])]</field>
+                        <field name="subformula">sum</field>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_pph_21_25_line_bal" model="account.report.line">
+                <field name="name">PPh 21 payable at period end</field>
+                <field name="code">P21_BAL</field>
+                <field name="sequence" eval="60"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">company_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_bal_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=','219101')]</field>
+                        <field name="subformula">-sum</field>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_pph_21_25_line_borne" model="account.report.line">
+                <field name="name">PPh 21 borne by the company (expense)</field>
+                <field name="code">P21_BORNE</field>
+                <field name="sequence" eval="70"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">company_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_borne_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=','531106')]</field>
+                        <field name="subformula">sum</field>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_pph_21_25_line_h25" model="account.report.line">
+                <field name="name">PPh 25 / 29 - Corporate Income Tax</field>
+                <field name="sequence" eval="80"/>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="foldable" eval="False"/>
+            </record>
+            <record id="report_pph_21_25_line_i25" model="account.report.line">
+                <field name="name">PPh 25 instalments paid</field>
+                <field name="code">P25_PAID</field>
+                <field name="sequence" eval="90"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">company_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_i25_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=','142304'),('debit','&gt;',0)]</field>
+                        <field name="subformula">sum</field>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_pph_21_25_line_pre" model="account.report.line">
+                <field name="name">PPh 25 prepaid balance (credit against PPh 29)</field>
+                <field name="code">P25_PRE</field>
+                <field name="sequence" eval="100"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">company_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_pre_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=','142304')]</field>
+                        <field name="subformula">sum</field>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_pph_21_25_line_p25" model="account.report.line">
+                <field name="name">PPh 25 payable at period end</field>
+                <field name="code">P25_BAL</field>
+                <field name="sequence" eval="110"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">company_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_p25_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=','219104')]</field>
+                        <field name="subformula">-sum</field>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_pph_21_25_line_p29" model="account.report.line">
+                <field name="name">PPh 29 payable at period end</field>
+                <field name="code">P29_BAL</field>
+                <field name="sequence" eval="120"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">company_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_p29_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=','219105')]</field>
+                        <field name="subformula">-sum</field>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_pph_21_25_line_c28" model="account.report.line">
+                <field name="name">PPh 28A overpayment claim</field>
+                <field name="code">P28A_BAL</field>
+                <field name="sequence" eval="130"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">company_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_c28_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=','165101')]</field>
+                        <field name="subformula">sum</field>
+                        <field name="date_scope">from_beginning</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+            <record id="report_pph_21_25_line_pp55" model="account.report.line">
+                <field name="name">Memo: final income tax 0.5% (PP 55) expensed</field>
+                <field name="code">P55_EXP</field>
+                <field name="sequence" eval="140"/>
+                <field name="hierarchy_level" eval="1"/>
+                <field name="groupby">company_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="report_pph_21_25_line_pp55_expr_balance" model="account.report.expression">
+                        <field name="label">balance</field>
+                        <field name="engine">domain</field>
+                        <field name="formula">[('account_id.code','=','532218')]</field>
+                        <field name="subformula">sum</field>
+                        <field name="date_scope">strict_range</field>
+                        <field name="green_on_positive" eval="True"/>
+                        <field name="blank_if_zero" eval="False"/>
+                        <field name="auditable" eval="True"/>
+                    </record>
+                </field>
+            </record>
+        </field>
+    </record>
+</odoo>

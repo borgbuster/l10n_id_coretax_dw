@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_epayslip_list" model="ir.ui.view">
+        <field name="name">l10n_id.epayslip.list</field>
+        <field name="model">l10n_id.epayslip</field>
+        <field name="arch" type="xml">
+            <list string="e-Payslip" create="0" delete="0">
+                <header>
+                    <button name="action_export_xml" type="object" string="Export XML"/>
+                    <button name="action_refresh" type="object" string="Refresh from Payslips"/>
+                    <button name="action_reopen" type="object" string="Reopen" groups="hr_payroll.group_hr_payroll_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel e-Payslip"/>
+                </header>
+                <field name="date"/>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="form"/>
+                <field name="tax_status"/>
+                <field name="tax_object" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="gross" sum="Gross"/>
+                <field name="rate" optional="show"/>
+                <field name="amount" sum="PPh 21"/>
+                <field name="dtp_amount" sum="DTP" optional="show"/>
+                <field name="due" sum="Due"/>
+                <field name="slip_tax" sum="On payslips" optional="hide"/>
+                <field name="coretax_number"/>
+                <field name="needs_amendment" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'filed'" decoration-info="state == 'not_filed'" decoration-muted="state == 'cancelled'"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_epayslip_form" model="ir.ui.view">
+        <field name="name">l10n_id.epayslip.form</field>
+        <field name="model">l10n_id.epayslip</field>
+        <field name="arch" type="xml">
+            <form string="e-Payslip" create="0">
+                <header>
+                    <button name="action_file" type="object" string="Mark as Filed" class="btn-primary" invisible="state != 'not_filed'"/>
+                    <button name="action_export_xml" type="object" string="Export XML" invisible="state != 'not_filed'"/>
+                    <button name="action_refresh" type="object" string="Refresh from Payslips" invisible="state != 'not_filed'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'filed'" groups="hr_payroll.group_hr_payroll_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'not_filed'"/>
+                    <button name="action_reset" type="object" string="Reset to Not Filed" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="not_filed,filed"/>
+                </header>
+                <div class="alert alert-warning" role="alert" invisible="not needs_amendment">
+                    A payslip of this period was confirmed after filing. File an amendment in Coretax, or reopen this e-Payslip to rebuild it.
+                </div>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="date"/>
+                            <field name="form"/>
+                            <field name="tax_status"/>
+                            <field name="tax_object" readonly="state != 'not_filed'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="gross"/>
+                            <field name="rate" invisible="form != 'bpmp'"/>
+                            <field name="amount" readonly="state != 'not_filed' or form != 'bpa1'"/>
+                            <field name="tax_certificate" readonly="state != 'not_filed'"/>
+                            <field name="dtp_amount" readonly="state != 'not_filed' or form != 'bpa1'"/>
+                            <field name="due"/>
+                            <field name="slip_tax"/>
+                            <field name="coretax_number" readonly="state != 'not_filed'" required="state == 'filed'" placeholder="Type the number Coretax gave"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="BPA1" name="bpa1" invisible="form != 'bpa1'">
+                            <group>
+                                <group string="Income of the Year">
+                                    <field name="salary" readonly="state != 'not_filed'"/>
+                                    <field name="income_tax_benefit" readonly="state != 'not_filed'"/>
+                                    <field name="other_benefit" readonly="state != 'not_filed'"/>
+                                    <field name="honorarium" readonly="state != 'not_filed'"/>
+                                    <field name="insurance" readonly="state != 'not_filed'"/>
+                                    <field name="natura" readonly="state != 'not_filed'"/>
+                                    <field name="bonus_thr" readonly="state != 'not_filed'"/>
+                                </group>
+                                <group string="Deductions and Earlier Tax">
+                                    <field name="month_start" readonly="state != 'not_filed'"/>
+                                    <field name="withholding_status" readonly="state != 'not_filed'" required="form == 'bpa1'"/>
+                                    <field name="pension" readonly="state != 'not_filed'"/>
+                                    <field name="zakat" readonly="state != 'not_filed'"/>
+                                    <field name="prior_tax" readonly="state != 'not_filed'"/>
+                                </group>
+                            </group>
+                            <div class="alert alert-info" role="alert" invisible="state != 'not_filed'">
+                                Built from the confirmed payslips of the year. Changes you type here are replaced when the payslips of this month change or on Refresh from Payslips.
+                            </div>
+                        </page>
+                        <page string="Payslips" name="payslips">
+                            <field name="slip_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="company_id" optional="show"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_epayslip_search" model="ir.ui.view">
+        <field name="name">l10n_id.epayslip.search</field>
+        <field name="model">l10n_id.epayslip</field>
+        <field name="arch" type="xml">
+            <search string="e-Payslip">
+                <field name="employee_id"/>
+                <field name="name" string="Number" filter_domain="['|', ('name', 'ilike', self), ('coretax_number', 'ilike', self)]"/>
+                <filter name="not_filed" string="Not filed" domain="[('state', '=', 'not_filed')]"/>
+                <filter name="filed" string="Filed" domain="[('state', '=', 'filed')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <filter name="amendment" string="Needs amendment" domain="[('needs_amendment', '=', True)]"/>
+                <separator/>
+                <filter name="bpmp" string="BPMP" domain="[('form', '=', 'bpmp')]"/>
+                <filter name="bpa1" string="BPA1" domain="[('form', '=', 'bpa1')]"/>
+                <separator/>
+                <filter name="date" string="Tax Period" date="date"/>
+                <filter name="gb_period" string="Tax Period" context="{'group_by': 'date:month'}"/>
+                <filter name="gb_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                <filter name="gb_form" string="Coretax Form" context="{'group_by': 'form'}"/>
+                <filter name="gb_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_epayslip" model="ir.actions.act_window">
+        <field name="name">e-Payslip</field>
+        <field name="res_model">l10n_id.epayslip</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_epayslip_search"/>
+        <field name="context">{'search_default_gb_period': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No e-Payslip yet</p>
+            <p>They appear when payslips are confirmed. For earlier payslips use Actions &gt; Generate e-Payslip on the payslip list.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_epayslip_payroll" name="e-Payslip" parent="hr_payroll.menu_hr_payroll_payslips" sequence="90"
+              action="action_epayslip" groups="hr_payroll.group_hr_payroll_user"/>
+    <menuitem id="menu_epayslip" name="e-Payslip" parent="menu_withholding" sequence="4" action="action_epayslip"
+              groups="hr_payroll.group_hr_payroll_user"/>
+
+    <record id="action_generate_epayslip" model="ir.actions.server">
+        <field name="name">Generate e-Payslip</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="binding_model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[Command.link(ref('hr_payroll.group_hr_payroll_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_l10n_id_generate_epayslip()</field>
+    </record>
+
+    <record id="view_hr_payslip_form_epayslip" model="ir.ui.view">
+        <field name="name">l10n_id.epayslip.hr.payslip.button</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_l10n_id_open_epayslip" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        invisible="not l10n_id_epayslip_id" groups="hr_payroll.group_hr_payroll_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">e-Payslip</span>
+                    </div>
+                    <field name="l10n_id_epayslip_id" invisible="1"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

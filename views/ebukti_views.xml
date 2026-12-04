@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ebukti_list" model="ir.ui.view">
+        <field name="name">l10n_id.ebukti.list</field>
+        <field name="model">l10n_id.ebukti</field>
+        <field name="arch" type="xml">
+            <list string="e-Bukti" create="0" delete="0">
+                <header>
+                    <button name="%(action_coretax_import)d" type="action" string="Import Coretax CSV" display="always" class="btn-primary" groups="account.group_account_user"/>
+                    <button name="action_export_bpu" type="object" string="Export XML"/>
+                    <button name="action_reopen" type="object" string="Reopen" groups="account.group_account_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel e-Bukti" groups="account.group_account_user"/>
+                </header>
+                <field name="date"/>
+                <field name="name"/>
+                <field name="move_id"/>
+                <field name="partner_id"/>
+                <field name="partner_vat" optional="show"/>
+                <field name="partner_nik" optional="hide"/>
+                <field name="ebukti_type" optional="hide"/>
+                <field name="object_id"/>
+                <field name="reference" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="base" sum="DPP"/>
+                <field name="rate"/>
+                <field name="amount" sum="PPh"/>
+                <field name="coretax_number"/>
+                <field name="state" widget="badge" decoration-success="state == 'filed'" decoration-info="state == 'not_filed'" decoration-muted="state == 'cancelled'"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ebukti_form" model="ir.ui.view">
+        <field name="name">l10n_id.ebukti.form</field>
+        <field name="model">l10n_id.ebukti</field>
+        <field name="arch" type="xml">
+            <form string="e-Bukti" create="0">
+                <header>
+                    <button name="action_file" type="object" string="Mark as Filed" class="btn-primary" invisible="state != 'not_filed'" groups="account.group_account_user"/>
+                    <button name="action_export_bpu" type="object" string="Export XML" invisible="state != 'not_filed' or ebukti_type != 'bppu'" groups="account.group_account_user"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'filed'" groups="account.group_account_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'not_filed'" groups="account.group_account_user"/>
+                    <button name="action_reset" type="object" string="Reset to Not Filed" invisible="state != 'cancelled'" groups="account.group_account_user"/>
+                    <field name="state" widget="statusbar" statusbar_visible="not_filed,filed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="partner_vat" readonly="state != 'not_filed'"/>
+                            <field name="partner_nik" readonly="state != 'not_filed'"/>
+                            <field name="move_id"/>
+                            <field name="reference"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="ebukti_type"/>
+                            <field name="tax_id"/>
+                            <field name="object_id" readonly="state != 'not_filed'" options="{'no_create': True}"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="base"/>
+                            <field name="rate"/>
+                            <field name="amount"/>
+                            <field name="coretax_number" readonly="state != 'not_filed'" required="state == 'filed'" placeholder="Filled by the Coretax import, or type it"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Bill Lines" name="lines">
+                            <field name="line_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="account_id"/>
+                                    <field name="company_currency_id" column_invisible="True"/>
+                                    <field name="balance" string="Amount"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ebukti_search" model="ir.ui.view">
+        <field name="name">l10n_id.ebukti.search</field>
+        <field name="model">l10n_id.ebukti</field>
+        <field name="arch" type="xml">
+            <search string="e-Bukti">
+                <field name="name" string="Number" filter_domain="['|', '|', ('name', 'ilike', self), ('reference', 'ilike', self), ('coretax_number', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="move_id"/>
+                <field name="object_id"/>
+                <filter name="not_filed" string="Not filed" domain="[('state', '=', 'not_filed')]"/>
+                <filter name="filed" string="Filed" domain="[('state', '=', 'filed')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter name="no_code" string="Missing object code" domain="[('object_id', '=', False)]"/>
+                <filter name="no_id" string="Missing NPWP/NIK" domain="[('partner_id.vat', '=', False), ('partner_id.l10n_id_nik', '=', False)]"/>
+                <separator/>
+                <filter name="date" string="Tax Date" date="date"/>
+                <filter name="gb_period" string="Tax Period" context="{'group_by': 'date:month'}"/>
+                <filter name="gb_payee" string="Payee" context="{'group_by': 'partner_id'}"/>
+                <filter name="gb_type" string="Type" context="{'group_by': 'ebukti_type'}"/>
+                <filter name="gb_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ebukti" model="ir.actions.act_window">
+        <field name="name">e-Bukti</field>
+        <field name="res_model">l10n_id.ebukti</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ebukti_search"/>
+        <field name="context">{'search_default_gb_period': 1}</field>
+    </record>
+
+    <record id="action_pph_unifikasi" model="ir.actions.act_window">
+        <field name="name">PPh Unifikasi</field>
+        <field name="res_model">l10n_id.ebukti</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" eval="False"/>
+        <field name="search_view_id" ref="view_ebukti_search"/>
+        <field name="domain">[('ebukti_type', '=', 'bppu')]</field>
+        <field name="context">{'search_default_gb_period': 1}</field>
+    </record>
+
+    <menuitem id="menu_ebukti" name="e-Bukti" parent="menu_withholding" sequence="-1" action="action_ebukti"/>
+    <menuitem id="menu_pph_unifikasi" name="PPh Unifikasi" parent="menu_withholding" sequence="0" action="action_pph_unifikasi"/>
+
+    <menuitem id="menu_ebukti_entries" name="e-Bukti" parent="account.menu_finance_entries" sequence="90"
+              action="action_ebukti" groups="account.group_account_invoice,account.group_account_readonly"/>
+
+    <record id="action_ebukti_report" model="ir.actions.client">
+        <field name="name">e-Bukti Report</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_ebukti')}"/>
+    </record>
+    <menuitem id="menu_ebukti_report" name="e-Bukti Report" parent="menu_withholding" sequence="1" action="action_ebukti_report"/>
+
+    <record id="action_generate_ebukti" model="ir.actions.server">
+        <field name="name">Generate e-Bukti</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[Command.link(ref('account.group_account_invoice'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_l10n_id_generate_ebukti()</field>
+    </record>
+
+    <record id="view_move_form_ebukti" model="ir.ui.view">
+        <field name="name">l10n_id.ebukti.account.move.button</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_l10n_id_open_ebukti" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        invisible="l10n_id_ebukti_count == 0" groups="account.group_account_invoice,account.group_account_readonly">
+                    <field name="l10n_id_ebukti_count" widget="statinfo" string="e-Bukti"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="access_coretax_object_invoice" model="ir.model.access">
+        <field name="name">l10n_id.coretax.object invoice</field>
+        <field name="model_id" ref="model_l10n_id_coretax_object"/>
+        <field name="group_id" ref="account.group_account_invoice"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="access_coretax_object_user" model="ir.model.access">
+        <field name="name">l10n_id.coretax.object accountant</field>
+        <field name="model_id" ref="model_l10n_id_coretax_object"/>
+        <field name="group_id" ref="account.group_account_user"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="access_coretax_object_manager" model="ir.model.access">
+        <field name="name">l10n_id.coretax.object manager</field>
+        <field name="model_id" ref="model_l10n_id_coretax_object"/>
+        <field name="group_id" ref="account.group_account_manager"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_coretax_object_employee" model="ir.model.access">
+        <field name="name">l10n_id.coretax.object internal user</field>
+        <field name="model_id" ref="model_l10n_id_coretax_object"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="access_coretax_import_accountant" model="ir.model.access">
+        <field name="name">l10n_id.coretax.import accountant</field>
+        <field name="model_id" ref="model_l10n_id_coretax_import"/>
+        <field name="group_id" ref="account.group_account_user"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_ebukti_readonly" model="ir.model.access">
+        <field name="name">l10n_id.ebukti readonly</field>
+        <field name="model_id" ref="model_l10n_id_ebukti"/>
+        <field name="group_id" ref="account.group_account_readonly"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="access_ebukti_invoice" model="ir.model.access">
+        <field name="name">l10n_id.ebukti invoice</field>
+        <field name="model_id" ref="model_l10n_id_ebukti"/>
+        <field name="group_id" ref="account.group_account_invoice"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="access_ebukti_user" model="ir.model.access">
+        <field name="name">l10n_id.ebukti user</field>
+        <field name="model_id" ref="model_l10n_id_ebukti"/>
+        <field name="group_id" ref="account.group_account_user"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="access_ebukti_manager" model="ir.model.access">
+        <field name="name">l10n_id.ebukti manager</field>
+        <field name="model_id" ref="model_l10n_id_ebukti"/>
+        <field name="group_id" ref="account.group_account_manager"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_ebukti_company" model="ir.rule">
+        <field name="name">e-Bukti: allowed companies</field>
+        <field name="model_id" ref="model_l10n_id_ebukti"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="access_epayslip_user" model="ir.model.access">
+        <field name="name">l10n_id.epayslip user</field>
+        <field name="model_id" ref="model_l10n_id_epayslip"/>
+        <field name="group_id" ref="hr_payroll.group_hr_payroll_user"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="access_epayslip_manager" model="ir.model.access">
+        <field name="name">l10n_id.epayslip manager</field>
+        <field name="model_id" ref="model_l10n_id_epayslip"/>
+        <field name="group_id" ref="hr_payroll.group_hr_payroll_manager"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_epayslip_company" model="ir.rule">
+        <field name="name">e-Payslip: allowed companies</field>
+        <field name="model_id" ref="model_l10n_id_epayslip"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="access_bapenda_tax_user" model="ir.model.access">
+        <field name="name">l10n_id.bapenda.tax internal user</field>
+        <field name="model_id" ref="model_l10n_id_bapenda_tax"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="access_bapenda_line_user" model="ir.model.access">
+        <field name="name">l10n_id.bapenda.line user</field>
+        <field name="model_id" ref="model_l10n_id_bapenda_line"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="access_bapenda_line_manager" model="ir.model.access">
+        <field name="name">l10n_id.bapenda.line manager</field>
+        <field name="model_id" ref="model_l10n_id_bapenda_line"/>
+        <field name="group_id" ref="account.group_account_manager"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_bapenda_line_system" model="ir.model.access">
+        <field name="name">l10n_id.bapenda.line system</field>
+        <field name="model_id" ref="model_l10n_id_bapenda_line"/>
+        <field name="group_id" ref="base.group_system"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_bapenda_line_company" model="ir.rule">
+        <field name="name">Bapenda activity: allowed companies</field>
+        <field name="model_id" ref="model_l10n_id_bapenda_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="access_l9_export_user" model="ir.model.access">
+        <field name="name">l10n_id.l9.export accountant</field>
+        <field name="model_id" ref="model_l10n_id_l9_export"/>
+        <field name="group_id" ref="account.group_account_user"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

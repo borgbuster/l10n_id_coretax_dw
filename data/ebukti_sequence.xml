@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_ebukti" model="ir.sequence">
+        <field name="name">e-Bukti</field>
+        <field name="code">l10n_id.ebukti</field>
+        <field name="prefix">EBK/%(year)s/%(month)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_epayslip" model="ir.sequence">
+        <field name="name">e-Payslip</field>
+        <field name="code">l10n_id.epayslip</field>
+        <field name="prefix">EPS/%(year)s/%(month)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

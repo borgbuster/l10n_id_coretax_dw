@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_coretax_import_form" model="ir.ui.view">
+        <field name="name">l10n_id.coretax.import.form</field>
+        <field name="model">l10n_id.coretax.import</field>
+        <field name="arch" type="xml">
+            <form string="Import Coretax export">
+                <group>
+                    <field name="file" filename="filename"/>
+                    <field name="filename" invisible="1"/>
+                </group>
+                <field name="result" nolabel="1" placeholder="Choose the CSV exported from Coretax (Daftar Bukti Potong), then press Preview."/>
+                <footer>
+                    <button string="Preview" type="object" name="action_preview" class="btn-secondary"/>
+                    <button string="Import" type="object" name="action_import" class="btn-primary"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_coretax_import" model="ir.actions.act_window">
+        <field name="name">Import Coretax export</field>
+        <field name="res_model">l10n_id.coretax.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_move_form_coretax" model="ir.ui.view">
+        <field name="name">l10n_id.coretax.bill.line.object</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']/list//field[@name='tax_ids']" position="after">
+                <field name="coretax_needs_object" column_invisible="True"/>
+                <field name="coretax_object_id" optional="show" options="{'no_create': True}" column_invisible="parent.move_type not in ('in_invoice', 'in_refund', 'in_receipt')" invisible="not coretax_needs_object"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form_coretax" model="ir.ui.view">
+        <field name="name">l10n_id.coretax.partner.object.code</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="coretax_object_id" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_form_coretax" model="ir.ui.view">
+        <field name="name">l10n_id.coretax.product.object</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='supplier_taxes_id']" position="after">
+                <field name="coretax_object_id" options="{'no_create': True}" invisible="not purchase_ok"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

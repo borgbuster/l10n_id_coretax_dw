@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_coretax_l1_fs" model="ir.actions.client">
+        <field name="name">Coretax L1 - Financial Statements</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_coretax_l1_fs')}"/>
+    </record>
+    <record id="action_coretax_l1_pl" model="ir.actions.client">
+        <field name="name">Coretax L1 - Income Statement</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_coretax_l1_pl')}"/>
+    </record>
+    <record id="action_coretax_l1_bs" model="ir.actions.client">
+        <field name="name">Coretax L1 - Balance Sheet</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_coretax_l1_bs')}"/>
+    </record>
+    <record id="action_coretax_l5" model="ir.actions.client">
+        <field name="name">Coretax L5 - Turnover &amp; Final Tax</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_coretax_l5')}"/>
+    </record>
+    <record id="action_coretax_l11b" model="ir.actions.client">
+        <field name="name">Coretax L11-B - EBITDA &amp; Debt to Equity</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_coretax_l11b')}"/>
+    </record>
+    <record id="action_pajak_bapenda" model="ir.actions.client">
+        <field name="name">Pajak Bapenda - Restaurant</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_pajak_bapenda')}"/>
+    </record>
+    <record id="action_pajak_bapenda_booked" model="ir.actions.client">
+        <field name="name">Pajak Bapenda - Restaurant (As Booked)</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_pajak_bapenda_booked')}"/>
+    </record>
+    <record id="action_pajak_bapenda_hotel" model="ir.actions.client">
+        <field name="name">Pajak Bapenda - Hotel</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_pajak_bapenda_hotel')}"/>
+    </record>
+    <record id="action_pajak_bapenda_hotel_booked" model="ir.actions.client">
+        <field name="name">Pajak Bapenda - Hotel (As Booked)</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_pajak_bapenda_hotel_booked')}"/>
+    </record>
+    <record id="action_pajak_bapenda_parking" model="ir.actions.client">
+        <field name="name">Pajak Bapenda - Parking</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_pajak_bapenda_parking')}"/>
+    </record>
+    <record id="action_pajak_bapenda_parking_booked" model="ir.actions.client">
+        <field name="name">Pajak Bapenda - Parking (As Booked)</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_pajak_bapenda_parking_booked')}"/>
+    </record>
+    <record id="action_pajak_bapenda_entertainment" model="ir.actions.client">
+        <field name="name">Pajak Bapenda - Entertainment</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_pajak_bapenda_entertainment')}"/>
+    </record>
+    <record id="action_pajak_bapenda_entertainment_booked" model="ir.actions.client">
+        <field name="name">Pajak Bapenda - Entertainment (As Booked)</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_pajak_bapenda_entertainment_booked')}"/>
+    </record>
+    <record id="action_pph_21_25" model="ir.actions.client">
+        <field name="name">PPh 21 / 25</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('report_pph_21_25')}"/>
+    </record>
+    <menuitem id="menu_indonesia" name="Indonesia" parent="accountant.menu_accounting" sequence="19"
+              groups="account.group_account_readonly,account.group_account_invoice"/>
+    <menuitem id="menu_withholding" name="Withholding Tax" parent="menu_indonesia" sequence="0"/>
+    <menuitem id="menu_coretax" name="Coretax Annual Return" parent="menu_indonesia" sequence="10"/>
+    <menuitem id="menu_regional" name="Regional Tax" parent="menu_indonesia" sequence="20"/>
+    <menuitem id="menu_pph_21_25" name="PPh 21 / 25" parent="menu_withholding" sequence="5" action="action_pph_21_25"/>
+    <menuitem id="menu_coretax_l1_fs" name="Coretax L1 - Laporan Keuangan (Laba Rugi dan Neraca)" parent="menu_coretax" sequence="0" action="action_coretax_l1_fs"/>
+    <menuitem id="menu_coretax_l1_pl" name="Coretax L1 - Income Statement" parent="menu_coretax" sequence="1" action="action_coretax_l1_pl"/>
+    <menuitem id="menu_coretax_l1_bs" name="Coretax L1 - Balance Sheet" parent="menu_coretax" sequence="2" action="action_coretax_l1_bs"/>
+    <menuitem id="menu_coretax_l5" name="Coretax L5 - Turnover &amp; Final Tax" parent="menu_coretax" sequence="3" action="action_coretax_l5"/>
+    <menuitem id="menu_coretax_l11b" name="Coretax L11-B - EBITDA &amp; Debt to Equity" parent="menu_coretax" sequence="4" action="action_coretax_l11b"/>
+    <menuitem id="menu_pajak_bapenda" name="Restaurant Tax" parent="menu_regional" sequence="0" action="action_pajak_bapenda"/>
+    <menuitem id="menu_pajak_bapenda_booked" name="Restaurant Tax (As Booked)" parent="menu_regional" sequence="1" action="action_pajak_bapenda_booked"/>
+    <menuitem id="menu_pajak_bapenda_hotel" name="Hotel Tax" parent="menu_regional" sequence="2" action="action_pajak_bapenda_hotel"/>
+    <menuitem id="menu_pajak_bapenda_hotel_booked" name="Hotel Tax (As Booked)" parent="menu_regional" sequence="3" action="action_pajak_bapenda_hotel_booked"/>
+    <menuitem id="menu_pajak_bapenda_parking" name="Parking Tax" parent="menu_regional" sequence="4" action="action_pajak_bapenda_parking"/>
+    <menuitem id="menu_pajak_bapenda_parking_booked" name="Parking Tax (As Booked)" parent="menu_regional" sequence="5" action="action_pajak_bapenda_parking_booked"/>
+    <menuitem id="menu_pajak_bapenda_entertainment" name="Entertainment Tax" parent="menu_regional" sequence="6" action="action_pajak_bapenda_entertainment"/>
+    <menuitem id="menu_pajak_bapenda_entertainment_booked" name="Entertainment Tax (As Booked)" parent="menu_regional" sequence="7" action="action_pajak_bapenda_entertainment_booked"/>
+</odoo>
