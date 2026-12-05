@@ -1,6 +1,6 @@
 {
     "name": "Indonesia - Coretax",
-    "version": "19.0.14.1",
+    "version": "19.0.15.0",
     "summary": "Coretax e-Bukti setup, tax reports and XML exports for Indonesia",
     "description": """
 Accounting > Indonesia:
@@ -11,6 +11,7 @@ Accounting > Indonesia:
 - Monthly PP 55 report, and the year PPh 25 applies from (per company)
 - PPh 21 / 25 report with the monthly payroll (BPMP) XML
 - Coretax L1, L5 and L11-B (account formulas follow the 6-digit chart they were built on)
+- Indonesia reports show whole rupiah, without decimals (ratios keep theirs)
 - XLSX export of accounting reports follows the rounding unit of the report (whole Rp, thousands, millions)
 - Coretax L9: fiscal depreciation XML from the assets (fiscal group and asset code on the asset model)
 - Pajak Bapenda restaurant: daily food and beverage revenue from the Profit and Loss, with the tax on the total

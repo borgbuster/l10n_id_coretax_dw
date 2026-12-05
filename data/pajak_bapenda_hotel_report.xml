@@ -2,6 +2,8 @@
 <odoo>
     <record id="report_hotel_turnover" model="account.report">
         <field name="name">Monthly Hotel Turnover Report</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="custom_handler_model_id" ref="model_l10n_id_hotel_turnover_report_handler"/>
         <field name="availability_condition">always</field>
         <field name="default_opening_date_filter">previous_month</field>

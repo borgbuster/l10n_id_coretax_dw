@@ -2,6 +2,8 @@
 <odoo>
     <record id="report_pajak_bapenda" model="account.report">
         <field name="name">Pajak Bapenda - Restaurant</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="False"/>
@@ -67,6 +69,8 @@
     </record>
     <record id="report_pajak_bapenda_booked" model="account.report">
         <field name="name">Pajak Bapenda - Restaurant (As Booked)</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="False"/>
@@ -132,6 +136,8 @@
     </record>
     <record id="report_pajak_bapenda_parking" model="account.report">
         <field name="name">Pajak Bapenda - Parking</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="False"/>
@@ -181,6 +187,8 @@
     </record>
     <record id="report_pajak_bapenda_parking_booked" model="account.report">
         <field name="name">Pajak Bapenda - Parking (As Booked)</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="False"/>
@@ -230,6 +238,8 @@
     </record>
     <record id="report_pajak_bapenda_entertainment" model="account.report">
         <field name="name">Pajak Bapenda - Entertainment</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="False"/>
@@ -279,6 +289,8 @@
     </record>
     <record id="report_pajak_bapenda_entertainment_booked" model="account.report">
         <field name="name">Pajak Bapenda - Entertainment (As Booked)</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="False"/>

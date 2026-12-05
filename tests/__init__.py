@@ -6,3 +6,4 @@ from . import test_pajak_bapenda_restaurant
 from . import test_pp55
 from . import test_l9
 from . import test_xlsx_rounding
+from . import test_whole_rupiah

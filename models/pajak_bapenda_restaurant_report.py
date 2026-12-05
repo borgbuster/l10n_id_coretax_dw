@@ -14,6 +14,7 @@ from odoo.exceptions import ValidationError
 from odoo.fields import Domain
 
 from . import pajak_bapenda_split as split
+from .coretax_tools import whole
 
 RESTAURANT = "restaurant"
 COLUMNS = ("food", "beverage")
@@ -158,12 +159,14 @@ class PajakBapendaRestaurantReportHandler(models.AbstractModel):
                 if not date_from <= day <= date_to:
                     continue
                 row = daily.setdefault(day, dict.fromkeys((*COLUMNS, "total", split.PB1_COLUMN), 0.0))
-                total = sum(values.values())
-                shares = self._coretax_restaurant_share(company, values, overall)
-                for column, share in zip(COLUMNS, shares, strict=True):
-                    row[column] += values.get(column, 0.0) + share
+                total = whole(sum(values.values()))
+                food_share = self._coretax_restaurant_share(company, values, overall)[0]
+                food = whole(values.get(COLUMNS[0], 0.0) + food_share)
+                # Beverage takes the rounding, so food and beverage give the total.
+                for column, amount in zip(COLUMNS, (food, total - food), strict=True):
+                    row[column] += amount
                 row["total"] += total
-                row[split.PB1_COLUMN] += company.currency_id.round(total * rate / 100)
+                row[split.PB1_COLUMN] += whole(total * rate / 100)
         return daily, []
 
     def _coretax_restaurant_share(self, company, values, overall):

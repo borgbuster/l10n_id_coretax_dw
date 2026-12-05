@@ -2,6 +2,8 @@
 
 from odoo import fields, models
 
+from .coretax_tools import whole
+
 
 class EbuktiReportHandler(models.AbstractModel):
     _name = "l10n_id.ebukti.report.handler"
@@ -36,7 +38,7 @@ class EbuktiReportHandler(models.AbstractModel):
             values = {
                 "date": doc.date, "bill": doc.reference, "object": doc.object_id.code or "",
                 "status": states[doc.state], "coretax_id": doc.coretax_number or "",
-                "base": doc.base, "amount": doc.amount,
+                "base": whole(doc.base), "amount": whole(doc.amount),
             }
             lines.append({
                 "id": report._get_generic_line_id("l10n_id.ebukti", doc.id),
@@ -52,7 +54,7 @@ class EbuktiReportHandler(models.AbstractModel):
             values = {
                 "date": doc.date, "bill": forms[doc.form], "object": doc.tax_object,
                 "status": states[doc.state], "coretax_id": doc.coretax_number or "",
-                "base": doc.gross, "amount": doc.due,
+                "base": whole(doc.gross), "amount": whole(doc.due),
             }
             lines.append({
                 "id": report._get_generic_line_id("l10n_id.epayslip", doc.id),
@@ -65,8 +67,8 @@ class EbuktiReportHandler(models.AbstractModel):
             lines.append(self._header_line(
                 report, options, "hidden", self.env._("e-Payslips are not shown: payroll access is needed")))
         lines.append(self._header_line(report, options, "due", self.env._("Tax Due")))
-        amounts = [(doc.state, doc.base, doc.amount) for doc in live]
-        amounts += [(doc.state, doc.gross, doc.due) for doc in live_payslips]
+        amounts = [(doc.state, whole(doc.base), whole(doc.amount)) for doc in live]
+        amounts += [(doc.state, whole(doc.gross), whole(doc.due)) for doc in live_payslips]
         for state in ("not_filed", "filed"):
             lines.append(self._total_line(
                 report, options, state, states[state], [row for row in amounts if row[0] == state]))

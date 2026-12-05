@@ -2,6 +2,8 @@
 <odoo>
     <record id="report_coretax_l1_pl" model="account.report">
         <field name="name">Coretax L1 - Income Statement</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="False"/>
@@ -939,6 +941,8 @@
     </record>
     <record id="report_coretax_l1_bs" model="account.report">
         <field name="name">Coretax L1 - Balance Sheet</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="False"/>
@@ -2221,6 +2225,8 @@
     </record>
     <record id="report_coretax_l5" model="account.report">
         <field name="name">Coretax L5 - Turnover &amp; Final Tax</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="False"/>
@@ -2440,6 +2446,7 @@
     </record>
     <record id="report_coretax_l11b" model="account.report">
         <field name="name">Coretax L11-B - EBITDA &amp; Debt to Equity</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="False"/>
@@ -2661,6 +2668,7 @@
                         <field name="label">balance</field>
                         <field name="engine">aggregation</field>
                         <field name="formula">XDB.balance / XEQ.balance</field>
+                        <field name="figure_type">float</field>
                         <field name="subformula">ignore_zero_division</field>
                         <field name="date_scope">from_beginning</field>
                         <field name="green_on_positive" eval="True"/>
@@ -2673,6 +2681,8 @@
     </record>
     <record id="report_coretax_l1_fs" model="account.report">
         <field name="name">Coretax L1 - Laporan Keuangan (Laba Rugi dan Neraca)</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="True"/>

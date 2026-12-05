@@ -78,10 +78,10 @@ class TestRestaurantRevenueReport(CoretaxCommon):
         self._sell("2026-10-11", self.food, 100.0)
         for xmlid in ("report_pajak_bapenda", "report_pajak_bapenda_booked"):
             rows = self._rows(xmlid)
-            self.assertEqual(rows["Total"], [1116.67, 203.33, 1320.0, 132.0], xmlid)
+            self.assertEqual(rows["Total"], [1117.0, 203.0, 1320.0, 132.0], xmlid)
             self.assertEqual(list(rows)[-1], "Total", xmlid)
-        # 20 of other revenue, shared 1000 to 200.
-        self.assertEqual(self._rows()[self._day(10)], [1016.67, 203.33, 1220.0, 122.0])
+        # 20 of other revenue, shared 1000 to 200, in whole rupiah: beverage takes the rounding.
+        self.assertEqual(self._rows()[self._day(10)], [1017.0, 203.0, 1220.0, 122.0])
 
     def test_reclass_between_revenue_accounts_is_spread(self):
         self._sell("2026-10-05", self.food, 300.0)

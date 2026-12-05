@@ -5,6 +5,8 @@ from odoo.exceptions import UserError
 from odoo.fields import Domain
 from odoo.tools import date_utils, format_date
 
+from .coretax_tools import whole
+
 RATE = 0.005
 TURNOVER_LIMIT = 4800000000
 
@@ -149,7 +151,7 @@ class Pp55ReportHandler(models.AbstractModel):
 
         date_from = fields.Date.to_date(options["date"]["date_from"])
         date_to = fields.Date.to_date(options["date"]["date_to"])
-        months = self._monthly(report, options, companies, date_from, date_to)
+        months = self._whole_months(self._monthly(report, options, companies, date_from, date_to))
         bills = self._bills(companies.root_id, [date_utils.end_of(month, "month") for month in months])
         today = fields.Date.context_today(self)
         lines, totals = [], dict.fromkeys(("turnover", "withheld", "booked", "due"), 0)
@@ -173,7 +175,8 @@ class Pp55ReportHandler(models.AbstractModel):
             lines.append(line)
         lines.append(self._amount_line(report, options, "total", self.env._("Total"), totals, 1))
 
-        year = self._monthly(report, options, companies, date_to.replace(month=1, day=1), date_to)
+        year = self._whole_months(
+            self._monthly(report, options, companies, date_to.replace(month=1, day=1), date_to))
         turnover = sum(values["turnover"] for values in year.values())
         lines.append(self._amount_line(
             report, options, "year", self.env._("Turnover of %s so far (limit 4.8 billion)", date_to.year),
@@ -196,6 +199,10 @@ class Pp55ReportHandler(models.AbstractModel):
             },
         }
         return report._get_options_domain(period, "strict_range") & Domain("company_id", "in", companies.ids)
+
+    def _whole_months(self, months):
+        """The months as listed on the report; a bill is still computed from the booked amounts."""
+        return {month: {key: whole(amount) for key, amount in values.items()} for month, values in months.items()}
 
     def _monthly(self, report, options, companies, date_from, date_to):
         """``{first day of month: amounts}`` for every month of the period."""

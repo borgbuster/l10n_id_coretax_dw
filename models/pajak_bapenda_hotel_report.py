@@ -10,6 +10,8 @@ report also lists those credit notes.
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
+from .coretax_tools import whole
+
 HOTEL = "hotel"
 INVOICE_TYPES = ("out_invoice", "out_receipt")
 
@@ -150,16 +152,16 @@ class HotelTurnoverReportHandler(models.AbstractModel):
                 turnovers[refund.reversed_entry_id] += refund.amount_untaxed_signed
             else:
                 commissions |= refund
-        commission = -sum(commissions.mapped("amount_untaxed_signed"))
+        commission = whole(-sum(commissions.mapped("amount_untaxed_signed")))
         rows, undated = [], 0
         for move in invoices:
             stays = move._l10n_id_hotel_stays()
             undated += not stays
             # An invoice for several rooms is divided over them by the amount of each room.
             weights = [stay.get("amount") or 0 for stay in stays]
-            parts = self._split(company, turnovers[move], weights if sum(weights) else [1] * len(stays or [None]))
+            parts = self._split(whole(turnovers[move]), weights if sum(weights) else [1] * len(stays or [None]))
             rows += [(move, stay, part) for stay, part in zip(stays or [None], parts, strict=True)]
-        shares = self._split(company, commission, [1] * len(rows))
+        shares = self._split(commission, [1] * len(rows))
 
         totals = dict.fromkeys(("guests", "turnover", "commission", "net", "tax"), 0)
         for number, ((move, stay, turnover), share) in enumerate(zip(rows, shares, strict=True), start=1):
@@ -171,7 +173,7 @@ class HotelTurnoverReportHandler(models.AbstractModel):
                 "check_out": stay["check_out"] if stay else None,
                 "guests": stay["guests"] if stay else None,
                 "turnover": turnover, "commission": share, "net": net,
-                "tax": self._tax_on(company, net, self._tax_of(move, taxes, activity)),
+                "tax": self._tax_on(net, self._tax_of(move, taxes, activity)),
             }
             for name in totals:
                 totals[name] += values[name] or 0
@@ -180,7 +182,7 @@ class HotelTurnoverReportHandler(models.AbstractModel):
             lines.append(line)
         if not invoices and commissions:
             values = {"turnover": 0, "commission": commission, "net": -commission,
-                      "tax": self._tax_on(company, -commission, activity.tax_id or taxes[:1])}
+                      "tax": self._tax_on(-commission, activity.tax_id or taxes[:1])}
             totals.update(values)
             lines.append(self._line(report, options, f"{key}_only", self.env._("Credit notes"), values, 3))
         lines.append(self._line(report, options, f"{key}_total", self.env._("Total"), totals, 1))
@@ -207,14 +209,14 @@ class HotelTurnoverReportHandler(models.AbstractModel):
         """The hotel tax used on the invoice, which may be an earlier rate."""
         return (move.line_ids.tax_line_id & taxes)[:1] or activity.tax_id or taxes[:1]
 
-    def _tax_on(self, company, net, tax):
-        return company.currency_id.round(net * tax.amount / 100)
+    def _tax_on(self, net, tax):
+        return whole(net * tax.amount / 100)
 
-    def _split(self, company, total, weights):
-        """``total`` in proportion to ``weights``; the last part takes the rounding."""
+    def _split(self, total, weights):
+        """``total`` in proportion to ``weights``, in whole rupiah; the last part takes the rounding."""
         if not weights:
             return []
-        parts = [company.currency_id.round(total * weight / sum(weights)) for weight in weights[:-1]]
+        parts = [whole(total * weight / sum(weights)) for weight in weights[:-1]]
         return [*parts, total - sum(parts)]
 
     def _item(self, move):

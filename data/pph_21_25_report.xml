@@ -2,6 +2,8 @@
 <odoo>
     <record id="report_pph_21_25" model="account.report">
         <field name="name">PPh 21 / 25 - Monthly Summary</field>
+        <field name="l10n_id_whole_rupiah" eval="True"/>
+        <field name="integer_rounding">HALF-UP</field>
         <field name="sequence" eval="0"/>
         <field name="active" eval="True"/>
         <field name="use_sections" eval="False"/>

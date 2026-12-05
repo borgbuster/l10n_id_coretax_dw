@@ -75,7 +75,8 @@ Exports are files for separate upload; this addon does not submit returns
 directly to Coretax. Review calculations, account mappings, exported files
 and current tax requirements with a qualified tax professional before filing.
 The accounting-report XLSX rounding override applies to accounting reports
-generally, not just Indonesian reports.
+generally, not just Indonesian reports. The Indonesian reports of this module
+show whole rupiah, without decimals; ratios keep their decimals.
 
 ## License
 
@@ -184,7 +185,8 @@ Hasil ekspor diunggah secara terpisah; modul ini tidak mengirimkan laporan
 langsung ke Coretax. Tinjau perhitungan, pemetaan akun, berkas ekspor, dan
 peraturan pajak terkini bersama tenaga pajak yang kompeten sebelum pelaporan.
 Penyesuaian pembulatan XLSX berlaku untuk laporan akuntansi secara umum, tidak
-hanya laporan Indonesia.
+hanya laporan Indonesia. Laporan Indonesia dari modul ini ditampilkan dalam
+rupiah bulat, tanpa desimal; rasio tetap memakai desimal.
 
 ## Lisensi
 

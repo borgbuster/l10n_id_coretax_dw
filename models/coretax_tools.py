@@ -2,6 +2,13 @@
 
 from base64 import b64encode
 
+from odoo.tools.float_utils import float_round
+
+
+def whole(amount):
+    """``amount`` in whole rupiah, halves away from zero."""
+    return float_round(amount, precision_digits=0, rounding_method="HALF-UP")
+
 
 def digits(value):
     return "".join(char for char in (value or "") if char.isdigit())

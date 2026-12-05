@@ -13,6 +13,7 @@ from odoo.fields import Domain
 from odoo.tools import date_utils, format_date
 
 from . import pajak_bapenda_split as split
+from .coretax_tools import whole
 
 TAX_COLUMN = split.PB1_COLUMN
 
@@ -109,9 +110,9 @@ class PajakBapendaReportHandler(models.AbstractModel):
         keys = {column: f"column_{index}" for index, column in enumerate(ordered)}
         daily = {}
         for day, values in allocated.items():
-            daily[day] = {keys[column]: values[column] for column in ordered if column in values}
+            daily[day] = {keys[column]: whole(values[column]) for column in ordered if column in values}
             daily[day]["total"] = sum(daily[day].values())
-            daily[day][TAX_COLUMN] = values.get(TAX_COLUMN, 0.0)
+            daily[day][TAX_COLUMN] = whole(values.get(TAX_COLUMN, 0.0))
         return daily, [(keys[column], names[column]) for column in ordered]
 
     def _coretax_bapenda_period(self, options):
