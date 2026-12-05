@@ -18,6 +18,8 @@ class TestXlsxRounding(CoretaxCommon):
         """The ``(value, number format)`` of the numeric cells of the exported Profit and Loss."""
         report = self.env.ref("account_reports.profit_and_loss")
         options = report.get_options({
+            # Demo data can add a country variant, which would otherwise be opened instead of this report.
+            "selected_variant_id": report.id,
             "rounding_unit": rounding_unit,
             "date": {"date_from": "2026-03-01", "date_to": "2026-03-31", "mode": "range", "filter": "custom"},
         })
