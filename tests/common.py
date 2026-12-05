@@ -11,6 +11,12 @@ class CoretaxCommon(AccountTestInvoicingCommon):
         cls.company = cls.env.company
         cls.company.vat = "0012345678901234"
 
+    def assertHeadings(self, report, options):
+        """The screen takes the column headings from the cells of the first line."""
+        first = report._get_lines(options)[0]
+        self.assertEqual([cell.get("expression_label") for cell in first["columns"]],
+                         [column["expression_label"] for column in options["columns"]])
+
     @classmethod
     def _account(cls, code, account_type, name=None):
         account = cls.env["account.account"].search(

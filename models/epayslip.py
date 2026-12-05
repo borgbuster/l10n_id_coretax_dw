@@ -7,7 +7,7 @@ from calendar import monthrange
 from math import floor
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tools import format_date
 
 from . import coretax_pph21_ter as ter
@@ -102,6 +102,12 @@ class L10nIdEpayslip(models.Model):
             elif any(name in vals for name in FILED_FIELDS):
                 raise UserError(self.env._("%s is filed. Reopen it before changing it.", filed[0].name))
         return super().write(vals)
+
+    @api.constrains("state", "coretax_number")
+    def _check_filed_has_coretax_number(self):
+        missing = self.filtered(lambda doc: doc.state == "filed" and not doc.coretax_number)
+        if missing:
+            raise ValidationError(self.env._("Enter the Coretax ID first: %s", ", ".join(missing.mapped("name"))))
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_filed(self):

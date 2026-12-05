@@ -139,6 +139,7 @@ class TestBapendaReport(CoretaxCommon):
     def test_company_name_heads_the_report(self):
         for xmlid in ("report_pajak_bapenda", "report_pajak_bapenda_booked"):
             self.assertIn(f"{self.company.name}: turnover by date", self._lines(xmlid))
+            self.assertHeadings(*self._report(xmlid)[:2])
 
     def test_company_without_the_activity_is_not_reported(self):
         self.line.unlink()
@@ -258,23 +259,13 @@ class TestBapendaReport(CoretaxCommon):
         self.assertEqual(hotel_tax.l10n_id_bapenda_tax_id, self.hotel)
         self.assertEqual(self.pb1.l10n_id_bapenda_tax_id, self.restaurant)
 
-    def test_hotel_report_covers_its_own_tax_only(self):
-        hotel_tax = self._tax("PBJT hotel test", 10, "sale", self.payable)
-        self._activity(self.hotel, hotel_tax)
-        room = self._account("400301", "income", "Rooms")
-        self._move("out_invoice", "2026-10-10", self.partner_a, 700.0, hotel_tax, room)
-        for xmlid in ("report_pajak_bapenda_hotel", "report_pajak_bapenda_hotel_booked"):
-            self.assertEqual(self._columns(xmlid), [f"400301 {room.name}", "Total Turnover", "PBJT"])
-            days = self._days(self._lines(xmlid))
-            self.assertEqual([list(values.values()) for values in days.values()], [[700.0, 700.0, 70.0]])
-        self.assertAlmostEqual(self._total("report_pajak_bapenda_booked"), 2000.0)
-
     def test_every_activity_has_reports_and_menus(self):
         activities = self.env["l10n_id.bapenda.tax"].search([])
         self.assertEqual(activities.mapped("code"), ["restaurant", "hotel", "parking", "entertainment"])
         for activity in activities:
-            self.assertEqual(len(activity.report_ids), 2)
-            self.assertEqual(len(activity.with_context(active_test=False).menu_ids), 2)
+            count = 1 if activity == self.hotel else 2
+            self.assertEqual(len(activity.report_ids), count)
+            self.assertEqual(len(activity.with_context(active_test=False).menu_ids), count)
             for report in activity.report_ids:
                 report.get_report_information(report.get_options({}))
 

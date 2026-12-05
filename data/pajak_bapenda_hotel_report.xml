@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_hotel_turnover" model="account.report">
+        <field name="name">Monthly Hotel Turnover Report</field>
+        <field name="custom_handler_model_id" ref="model_l10n_id_hotel_turnover_report_handler"/>
+        <field name="availability_condition">always</field>
+        <field name="default_opening_date_filter">previous_month</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="search_bar" eval="False"/>
+        <field name="column_ids">
+            <record id="report_hotel_turnover_col_invoice" model="account.report.column">
+                <field name="name">Invoice</field>
+                <field name="expression_label">invoice</field>
+                <field name="sequence" eval="10"/>
+                <field name="figure_type">string</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+            <record id="report_hotel_turnover_col_room" model="account.report.column">
+                <field name="name">Room Type</field>
+                <field name="expression_label">room</field>
+                <field name="sequence" eval="20"/>
+                <field name="figure_type">string</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+            <record id="report_hotel_turnover_col_check_in" model="account.report.column">
+                <field name="name">Check-in</field>
+                <field name="expression_label">check_in</field>
+                <field name="sequence" eval="30"/>
+                <field name="figure_type">date</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+            <record id="report_hotel_turnover_col_check_out" model="account.report.column">
+                <field name="name">Check-out</field>
+                <field name="expression_label">check_out</field>
+                <field name="sequence" eval="40"/>
+                <field name="figure_type">date</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+            <record id="report_hotel_turnover_col_guests" model="account.report.column">
+                <field name="name">Guests</field>
+                <field name="expression_label">guests</field>
+                <field name="sequence" eval="50"/>
+                <field name="figure_type">integer</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+            <record id="report_hotel_turnover_col_turnover" model="account.report.column">
+                <field name="name">Turnover</field>
+                <field name="expression_label">turnover</field>
+                <field name="sequence" eval="60"/>
+                <field name="figure_type">monetary</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+            <record id="report_hotel_turnover_col_commission" model="account.report.column">
+                <field name="name">Commission</field>
+                <field name="expression_label">commission</field>
+                <field name="sequence" eval="70"/>
+                <field name="figure_type">monetary</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+            <record id="report_hotel_turnover_col_net" model="account.report.column">
+                <field name="name">Net Turnover</field>
+                <field name="expression_label">net</field>
+                <field name="sequence" eval="80"/>
+                <field name="figure_type">monetary</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+            <record id="report_hotel_turnover_col_tax" model="account.report.column">
+                <field name="name">Tax</field>
+                <field name="expression_label">tax</field>
+                <field name="sequence" eval="90"/>
+                <field name="figure_type">monetary</field>
+                <field name="sortable" eval="False"/>
+                <field name="blank_if_zero" eval="False"/>
+            </record>
+        </field>
+    </record>
+</odoo>

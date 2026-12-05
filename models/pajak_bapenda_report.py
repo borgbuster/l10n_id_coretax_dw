@@ -82,8 +82,7 @@ class PajakBapendaReportHandler(models.AbstractModel):
         return {
             "id": report._get_generic_line_id(None, None, markup=f"bapenda_{key}"), "name": name, "level": level,
             "columns": [
-                report._build_column_dict(None, None) if values is None
-                else report._build_column_dict(values[column["expression_label"]], column, options=options)
+                report._build_column_dict(None if values is None else values[column["expression_label"]], column, options=options)
                 for column in options["columns"]
             ],
         }

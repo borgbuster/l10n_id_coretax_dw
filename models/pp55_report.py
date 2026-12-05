@@ -68,14 +68,18 @@ class Pp55ReportHandler(models.AbstractModel):
         companies = self._pp55_companies(report, options)
         root = companies.root_id
         if len(root) != 1:
-            raise UserError(self.env._("Select the companies of one NPWP that uses PP 55."))
+            raise UserError(self.env._("Select the companies of one NPWP."))
         selected = self.env["res.company"].browse(report.get_report_company_ids(options))
         if self.env["res.company"].search([("id", "child_of", root.id)]) - selected:
             raise UserError(self.env._("Select %s with all its branches: PP 55 is paid per NPWP.", root.name))
         end = date_utils.end_of(month, "month")
+        if root._l10n_id_pph25_applies(end):
+            raise UserError(self.env._(
+                "No PP 55 bill for %(month)s: PPh 25 applies to %(company)s from %(year)s.",
+                month=f"{month:%m/%Y}", company=root.name, year=root.l10n_id_pph25_year))
         if end >= fields.Date.context_today(self):
             raise UserError(self.env._("Wait until the month is over."))
-        account = root.l10n_id_pp55_expense_account_id
+        account = root._l10n_id_pp55_expense_account()
         if not account:
             raise UserError(self.env._("Set the PP 55 Tax Expense Account of %s.", root.name))
         bills = self._bills(root, [end])
@@ -135,13 +139,13 @@ class Pp55ReportHandler(models.AbstractModel):
 
     def _pp55_companies(self, report, options):
         companies = self.env["res.company"].browse(report.get_report_company_ids(options))
-        return companies.filtered(lambda company: company.root_id.l10n_id_income_tax_regime == "pp55")
+        return companies.filtered(lambda company: company.root_id.country_id.code == "ID")
 
     def _dynamic_lines_generator(self, report, options, all_column_groups_expression_totals, warnings=None):
         companies = self._pp55_companies(report, options)
         if not companies:
             return [(0, self._text_line(report, options, "none", self.env._(
-                "No selected company uses PP 55: set Income Tax Regime in the Accounting settings.")))]
+                "No Indonesian company is selected.")))]
 
         date_from = fields.Date.to_date(options["date"]["date_from"])
         date_to = fields.Date.to_date(options["date"]["date_to"])
@@ -155,11 +159,13 @@ class Pp55ReportHandler(models.AbstractModel):
             end = date_utils.end_of(month, "month")
             own = bills.filtered(lambda bill, end=end: bill.l10n_id_pp55_month == end)
             remaining = values["due"] - values["withheld"] - values["booked"]
-            can_create = end < today and remaining > 0 and not any(bill.state == "draft" for bill in own)
+            pph25 = all(root._l10n_id_pph25_applies(end) for root in companies.root_id)
+            can_create = not pph25 and end < today and remaining > 0 and not any(bill.state == "draft" for bill in own)
             line = self._amount_line(report, options, f"{month:%Y-%m}", f"{month:%m/%Y}", {
                 **values, "bill": ", ".join(bill.name if bill.name and bill.name != "/" else self.env._("Draft")
                                             for bill in own),
-                "payment": self._payment_label(own, values) if end < today else "",
+                "payment": self.env._("PPh 25 applies") if pph25 and not own else (
+                    self._payment_label(own, values) if end < today else ""),
             }, 3)
             if own or can_create:
                 line["caret_options"] = "l10n_id_pp55_both" if own and can_create else (
@@ -175,6 +181,10 @@ class Pp55ReportHandler(models.AbstractModel):
         if turnover > TURNOVER_LIMIT:
             lines.append(self._text_line(report, options, "over", self.env._(
                 "Turnover is above 4.8 billion: check from which year PP 55 no longer applies.")))
+        for root in companies.root_id.filtered("l10n_id_pph25"):
+            if root.l10n_id_pph25_year and int(root.l10n_id_pph25_year) <= date_to.year:
+                lines.append(self._text_line(report, options, f"pph25_{root.id}", self.env._(
+                    "%(company)s: PPh 25 applies from %(year)s, no PP 55 bills from then.", company=root.name, year=root.l10n_id_pph25_year)))
         return [(0, line) for line in lines]
 
     def _domain(self, report, options, companies, date_from, date_to):
@@ -200,7 +210,7 @@ class Pp55ReportHandler(models.AbstractModel):
                                 date_from, date_to)
             # The same accounts as the Revenue line of the Profit and Loss.
             sources = [("turnover", Domain("account_id.account_type", "=", "income"), "balance:sum", -1)]
-            expense = root.l10n_id_pp55_expense_account_id
+            expense = root._l10n_id_pp55_expense_account()
             if expense:
                 # PP 55 bills count in the month they pay (below), whatever their accounting date.
                 sources.append(("booked", Domain("account_id", "=", expense.id)
@@ -241,5 +251,5 @@ class Pp55ReportHandler(models.AbstractModel):
     def _text_line(self, report, options, key, name):
         return {
             "id": report._get_generic_line_id(None, None, markup=f"pp55_{key}"), "name": name, "level": 2,
-            "columns": [report._build_column_dict(None, None) for _column in options["columns"]],
+            "columns": [report._build_column_dict(None, column, options=options) for column in options["columns"]],
         }

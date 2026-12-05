@@ -37,7 +37,7 @@
             <form string="Coretax L9 Export">
                 <group>
                     <group>
-                        <field name="year" options="{'format': false}"/>
+                        <field name="year"/>
                     </group>
                 </group>
                 <field name="asset_ids">

@@ -30,7 +30,7 @@ class TestCoretaxL9(CoretaxCommon):
 
     def _export(self, year, assets=None):
         wizard = self.env["l10n_id.l9.export"].create(
-            {"year": year, "asset_ids": assets.ids if assets else []})
+            {"year": str(year), "asset_ids": assets.ids if assets else []})
         action = wizard.action_export()
         attachment = self.env["ir.attachment"].browse(int(action["url"].split("/")[3].split("?")[0]))
         root = etree.fromstring(b64decode(attachment.datas))

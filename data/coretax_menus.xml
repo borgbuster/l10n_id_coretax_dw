@@ -38,12 +38,7 @@
     <record id="action_pajak_bapenda_hotel" model="ir.actions.client">
         <field name="name">Pajak Bapenda - Hotel</field>
         <field name="tag">account_report</field>
-        <field name="context" eval="{'report_id': ref('report_pajak_bapenda_hotel')}"/>
-    </record>
-    <record id="action_pajak_bapenda_hotel_booked" model="ir.actions.client">
-        <field name="name">Pajak Bapenda - Hotel (As Booked)</field>
-        <field name="tag">account_report</field>
-        <field name="context" eval="{'report_id': ref('report_pajak_bapenda_hotel_booked')}"/>
+        <field name="context" eval="{'report_id': ref('report_hotel_turnover')}"/>
     </record>
     <record id="action_pajak_bapenda_parking" model="ir.actions.client">
         <field name="name">Pajak Bapenda - Parking</field>
@@ -84,7 +79,6 @@
     <menuitem id="menu_pajak_bapenda" name="Restaurant Tax" parent="menu_regional" sequence="0" action="action_pajak_bapenda"/>
     <menuitem id="menu_pajak_bapenda_booked" name="Restaurant Tax (As Booked)" parent="menu_regional" sequence="1" action="action_pajak_bapenda_booked"/>
     <menuitem id="menu_pajak_bapenda_hotel" name="Hotel Tax" parent="menu_regional" sequence="2" action="action_pajak_bapenda_hotel"/>
-    <menuitem id="menu_pajak_bapenda_hotel_booked" name="Hotel Tax (As Booked)" parent="menu_regional" sequence="3" action="action_pajak_bapenda_hotel_booked"/>
     <menuitem id="menu_pajak_bapenda_parking" name="Parking Tax" parent="menu_regional" sequence="4" action="action_pajak_bapenda_parking"/>
     <menuitem id="menu_pajak_bapenda_parking_booked" name="Parking Tax (As Booked)" parent="menu_regional" sequence="5" action="action_pajak_bapenda_parking_booked"/>
     <menuitem id="menu_pajak_bapenda_entertainment" name="Entertainment Tax" parent="menu_regional" sequence="6" action="action_pajak_bapenda_entertainment"/>

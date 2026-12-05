@@ -11,8 +11,8 @@
         <field name="name">Hotel</field>
         <field name="code">hotel</field>
         <field name="sequence" eval="20"/>
-        <field name="report_ids" eval="[Command.set([ref('report_pajak_bapenda_hotel'), ref('report_pajak_bapenda_hotel_booked')])]"/>
-        <field name="menu_ids" eval="[Command.set([ref('menu_pajak_bapenda_hotel'), ref('menu_pajak_bapenda_hotel_booked')])]"/>
+        <field name="report_ids" eval="[Command.set([ref('report_hotel_turnover')])]"/>
+        <field name="menu_ids" eval="[Command.set([ref('menu_pajak_bapenda_hotel')])]"/>
     </record>
     <record id="bapenda_tax_parking" model="l10n_id.bapenda.tax">
         <field name="name">Parking</field>

@@ -1,7 +1,7 @@
 from base64 import b64decode, b64encode
 
 from odoo import Command
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import new_test_user, tagged
 
 from .common import CoretaxCommon
@@ -105,6 +105,17 @@ class TestEbukti(CoretaxCommon):
             bill.invoice_line_ids.coretax_object_id = self.other
         with self.assertRaisesRegex(UserError, "filed"):
             doc.unlink()
+
+    def test_filed_needs_a_coretax_id(self):
+        doc = self._bill().l10n_id_ebukti_ids
+        # assertRaises, unlike assertRaisesRegex, rolls the refused write back.
+        with self.assertRaises(ValidationError):
+            doc.write({"state": "filed"})
+        self.assertEqual(doc.state, "not_filed")
+        doc.write({"coretax_number": "SLIP9", "state": "filed"})
+        with self.assertRaises(ValidationError):
+            doc.sudo().coretax_number = False
+        self.assertEqual((doc.state, doc.coretax_number), ("filed", "SLIP9"))
 
     def test_only_manager_reopens(self):
         bill = self._bill()

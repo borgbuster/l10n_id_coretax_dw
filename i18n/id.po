@@ -1441,16 +1441,6 @@ msgid "Hotel Tax"
 msgstr "Pajak Hotel"
 
 #. module: l10n_id_coretax_dw
-#: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pajak_bapenda_hotel_booked
-msgid "Hotel Tax (As Booked)"
-msgstr "Pajak Hotel (Sesuai Pembukuan)"
-
-#. module: l10n_id_coretax_dw
-#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
-msgid "How this NPWP pays corporate income tax."
-msgstr "Cara NPWP ini membayar Pajak Penghasilan badan."
-
-#. module: l10n_id_coretax_dw
 #: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l11b_line_xh1
 msgid "I. EBITDA"
 msgstr "I. PERHITUNGAN EBITDA"
@@ -1506,11 +1496,6 @@ msgstr "Dalam pembayaran, belum muncul di bank"
 #: model:ir.ui.menu,name:l10n_id_coretax_dw.menu_income_tax
 msgid "Income Tax"
 msgstr "Pajak Penghasilan"
-
-#. module: l10n_id_coretax_dw
-#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__l10n_id_income_tax_regime model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_income_tax_regime model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
-msgid "Income Tax Regime"
-msgstr "Skema Pajak Penghasilan"
 
 #. module: l10n_id_coretax_dw
 #: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_epayslip_form
@@ -1714,12 +1699,6 @@ msgid "No selected company files %s: choose it under Pajak Bapenda in the Accoun
 msgstr "Tidak ada perusahaan terpilih yang melaporkan %s: pilih di bagian Pajak Bapenda pada pengaturan Akuntansi"
 
 #. module: l10n_id_coretax_dw
-#. odoo-python
-#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
-msgid "No selected company uses PP 55: set Income Tax Regime in the Accounting settings."
-msgstr "Tidak ada perusahaan terpilih yang memakai PP 55: atur Skema Pajak Penghasilan di pengaturan Akuntansi."
-
-#. module: l10n_id_coretax_dw
 #: model:account.report.line,name:l10n_id_coretax_dw.report_coretax_l1_pl_line_n168
 msgid "Non-Operating Expenses"
 msgstr "Beban Non Usaha"
@@ -1822,11 +1801,6 @@ msgid "On payslips"
 msgstr "Pada slip gaji"
 
 #. module: l10n_id_coretax_dw
-#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
-msgid "One sales tax per activity. The report's columns follow the accounts booked with that tax."
-msgstr "Satu pajak penjualan per kegiatan. Kolom laporan mengikuti akun yang dibukukan dengan pajak tersebut."
-
-#. module: l10n_id_coretax_dw
 #. odoo-python
 #: code:addons/l10n_id_coretax_dw/models/epayslip.py:0
 msgid "Only a Payroll manager can reopen a filed e-Payslip."
@@ -1898,7 +1872,7 @@ msgid "PB1"
 msgstr "Pajak PB1"
 
 #. module: l10n_id_coretax_dw
-#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_booked_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel_booked_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_booked_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_col_pb1
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_booked_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_booked_col_pb1 model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_col_pb1
 msgid "PBJT"
 msgstr "PBJT"
 
@@ -1963,11 +1937,6 @@ msgstr "Akun PP 55 Dipotong Pelanggan"
 #: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
 msgid "PP 55 final income tax %(month)s (0.5%% of %(turnover)s)"
 msgstr "PPh final PP 55 %(month)s (0,5%% dari %(turnover)s)"
-
-#. module: l10n_id_coretax_dw
-#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__res_company__l10n_id_income_tax_regime__pp55
-msgid "PP 55: 0.5% final tax on turnover"
-msgstr "PP 55: PPh final 0,5% dari peredaran bruto"
 
 #. module: l10n_id_coretax_dw
 #: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.view_tax_form_ebukti
@@ -2096,11 +2065,6 @@ msgid "PPh 4(2)"
 msgstr "PPh 4(2)"
 
 #. module: l10n_id_coretax_dw
-#: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__res_company__l10n_id_income_tax_regime__pph25
-msgid "PPh Badan with PPh 25 instalments"
-msgstr "PPh Badan dengan angsuran PPh 25"
-
-#. module: l10n_id_coretax_dw
 #: model:ir.actions.act_window,name:l10n_id_coretax_dw.action_pph_unifikasi model:ir.ui.menu,name:l10n_id_coretax_dw.menu_pph_unifikasi
 msgid "PPh Unifikasi"
 msgstr "PPh Unifikasi"
@@ -2136,16 +2100,6 @@ msgstr "Pajak Bapenda - Hiburan"
 #: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_booked model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_entertainment_booked
 msgid "Pajak Bapenda - Entertainment (As Booked)"
 msgstr "Pajak Bapenda - Hiburan (Sesuai Pembukuan)"
-
-#. module: l10n_id_coretax_dw
-#: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_hotel
-msgid "Pajak Bapenda - Hotel"
-msgstr "Pajak Bapenda - Perhotelan"
-
-#. module: l10n_id_coretax_dw
-#: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel_booked model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_hotel_booked
-msgid "Pajak Bapenda - Hotel (As Booked)"
-msgstr "Pajak Bapenda - Perhotelan (Sesuai Pembukuan)"
 
 #. module: l10n_id_coretax_dw
 #: model:account.report,name:l10n_id_coretax_dw.report_pajak_bapenda_parking model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_parking
@@ -2415,12 +2369,6 @@ msgid "Select e-Payslips that are not filed and have income."
 msgstr "Pilih e-Slip Gaji yang belum dilaporkan dan memiliki penghasilan."
 
 #. module: l10n_id_coretax_dw
-#. odoo-python
-#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
-msgid "Select the companies of one NPWP that uses PP 55."
-msgstr "Pilih perusahaan dari satu NPWP yang memakai PP 55."
-
-#. module: l10n_id_coretax_dw
 #: model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__account_tax__l10n_id_ebukti_type__self_paid model:ir.model.fields.selection,name:l10n_id_coretax_dw.selection__l10n_id_ebukti__ebukti_type__self_paid
 msgid "Self-paid PPh (we pay it ourselves)"
 msgstr "PPh disetor sendiri (kami bayar sendiri)"
@@ -2467,7 +2415,7 @@ msgstr ""
 
 #. module: l10n_id_coretax_dw
 #. odoo-python
-#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0 code:addons/l10n_id_coretax_dw/models/res_company.py:0
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
 msgid "Set the PP 55 Tax Expense Account of %s."
 msgstr "Atur Akun Beban Pajak PP 55 untuk %s."
 
@@ -2500,6 +2448,7 @@ msgstr "THR, Bonus, dan Tantiem"
 
 #. module: l10n_id_coretax_dw
 #: model:ir.model,name:l10n_id_coretax_dw.model_account_tax model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_coretax_object__tax model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_ebukti__tax_id
+#: model:account.report.column,name:l10n_id_coretax_dw.report_hotel_turnover_col_tax
 msgid "Tax"
 msgstr "Pajak"
 
@@ -2630,6 +2579,7 @@ msgstr "Disetor Sendiri"
 #. module: l10n_id_coretax_dw
 #. odoo-python
 #: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_report.py:0 code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
 msgid "Total"
 msgstr "Total"
 
@@ -2645,7 +2595,7 @@ msgid "Total Tax Due"
 msgstr "Total Pajak Terutang"
 
 #. module: l10n_id_coretax_dw
-#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_booked_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_booked_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel_booked_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_hotel_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_booked_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_col_total
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_booked_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_booked_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_entertainment_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_booked_col_total model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_parking_col_total
 msgid "Total Turnover"
 msgstr "Jumlah Omset"
 
@@ -2818,3 +2768,226 @@ msgstr "tidak ada kode PTKP"
 #: code:addons/l10n_id_coretax_dw/models/coretax_pph21.py:0
 msgid "no job title / position"
 msgstr "tidak ada jabatan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__l10n_id_pph25 model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_pph25 model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "PPh 25"
+msgstr "PPh 25"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__l10n_id_pph25_year model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_pph25_year
+msgid "PPh 25 From Year"
+msgstr "PPh 25 Mulai Tahun"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "From Year"
+msgstr "Mulai Tahun"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "Monthly corporate income tax instalments, from the year chosen."
+msgstr "Angsuran bulanan Pajak Penghasilan badan, mulai tahun yang dipilih."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "No Indonesian company is selected."
+msgstr "Tidak ada perusahaan Indonesia yang dipilih."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "Select the companies of one NPWP."
+msgstr "Pilih perusahaan dari satu NPWP."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "%(company)s: PPh 25 applies from %(year)s, no PP 55 bills from then."
+msgstr "%(company)s: PPh 25 berlaku mulai %(year)s, tidak ada tagihan PP 55 sejak itu."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/res_company.py:0
+msgid "Set the year PPh 25 applies from for %s."
+msgstr "Atur tahun mulai berlakunya PPh 25 untuk %s."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "PPh 25 applies"
+msgstr "PPh 25 berlaku"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pp55_report.py:0
+msgid "No PP 55 bill for %(month)s: PPh 25 applies to %(company)s from %(year)s."
+msgstr "Tidak ada tagihan PP 55 untuk %(month)s: PPh 25 berlaku untuk %(company)s mulai %(year)s."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report,name:l10n_id_coretax_dw.report_hotel_turnover model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_hotel
+msgid "Monthly Hotel Turnover Report"
+msgstr "Laporan Omset Bulanan Hotel"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_hotel_turnover_col_invoice
+msgid "Invoice"
+msgstr "Faktur"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_hotel_turnover_col_room
+msgid "Room Type"
+msgstr "Tipe Kamar"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_hotel_turnover_col_check_in
+msgid "Check-in"
+msgstr "Check-in"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_hotel_turnover_col_check_out
+msgid "Check-out"
+msgstr "Check-out"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_hotel_turnover_col_guests
+msgid "Guests"
+msgstr "Tamu"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_hotel_turnover_col_turnover
+msgid "Turnover"
+msgstr "Jumlah Omset"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_hotel_turnover_col_commission
+msgid "Commission"
+msgstr "Komisi"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_hotel_turnover_col_net
+msgid "Net Turnover"
+msgstr "Omset Bersih"
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "One sales tax per activity. The daily reports have a column per account booked with that tax. The hotel report lists the invoices of its journal."
+msgstr "Satu pajak penjualan per kegiatan. Laporan harian memiliki satu kolom per akun yang dibukukan dengan pajak tersebut. Laporan hotel mendaftar faktur dari jurnalnya."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__journal_id
+msgid "Invoice Journal"
+msgstr "Jurnal Faktur"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__stay_dates_status
+msgid "Stay Dates"
+msgstr "Tanggal Menginap"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "No posted invoice in this journal yet"
+msgstr "Belum ada faktur yang diposting di jurnal ini"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "No check-in / check-out dates: contact the developer for a hotel module for Odoo"
+msgstr "Tidak ada tanggal check-in / check-out: hubungi pengembang untuk modul hotel Odoo"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "%(dated)s of the last %(total)s invoices have check-in and check-out dates"
+msgstr "%(dated)s dari %(total)s faktur terakhir memiliki tanggal check-in dan check-out"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "%(journal)s is not a sales journal of %(company)s."
+msgstr "%(journal)s bukan jurnal penjualan %(company)s."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "Open Invoice"
+msgstr "Buka Faktur"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "No selected company files Hotel: choose it under Pajak Bapenda in the Accounting settings"
+msgstr "Tidak ada perusahaan terpilih yang melaporkan Perhotelan: pilih di Pajak Bapenda pada pengaturan Akuntansi"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "Tax Object: %s"
+msgstr "Nama Objek Pajak: %s"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "Taxpayer: %s"
+msgstr "Nama Wajib Pajak: %s"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "NPWPD: %s"
+msgstr "NPWPD: %s"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "Phone / WhatsApp: %s"
+msgstr "No. Tlp/WA: %s"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "Select the sales tax and the invoice journal of Hotel under Pajak Bapenda in the Accounting settings"
+msgstr "Pilih pajak penjualan dan jurnal faktur Perhotelan di Pajak Bapenda pada pengaturan Akuntansi"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "Credit notes"
+msgstr "Nota kredit"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "Not in this report: tax booked outside the invoice journal"
+msgstr "Tidak ada dalam laporan ini: pajak yang dibukukan di luar jurnal faktur"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "%s invoices have no check-in / check-out dates: contact the developer for a hotel module for Odoo"
+msgstr "%s faktur tidak memiliki tanggal check-in / check-out: hubungi pengembang untuk modul hotel Odoo"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_company__l10n_id_npwpd model:ir.model.fields,field_description:l10n_id_coretax_dw.field_res_config_settings__l10n_id_npwpd
+msgid "NPWPD"
+msgstr "NPWPD"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "Credit note %(name)s, %(partner)s"
+msgstr "Nota kredit %(name)s, %(partner)s"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "Check: tax booked on these invoices and credit notes"
+msgstr "Cek: pajak yang dibukukan pada faktur dan nota kredit ini"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
+msgid "Check: booked minus reported tax"
+msgstr "Cek: pajak dibukukan dikurangi pajak dilaporkan"

@@ -11,6 +11,10 @@
                     <setting string="Pajak Bapenda" company_dependent="1" class="col-lg-12" help="This company files its turnover with the regional revenue office.">
                         <field name="l10n_id_pajak_bapenda"/>
                         <div class="content-group" invisible="not l10n_id_pajak_bapenda">
+                            <div class="row mt16">
+                                <label for="l10n_id_npwpd" class="col-lg-2 o_light_label"/>
+                                <field name="l10n_id_npwpd" class="oe_inline"/>
+                            </div>
                             <field name="l10n_id_bapenda_line_ids" class="mt16">
                                 <list editable="bottom">
                                     <field name="bapenda_tax_id" options="{'no_create': True, 'no_open': True}"/>
@@ -18,25 +22,36 @@
                                            domain="[('type_tax_use', '=', 'sale'), ('company_id', 'parent_of', parent.company_id)]"/>
                                     <field name="old_tax_ids" widget="many2many_tags" options="{'no_create': True}"
                                            domain="[('type_tax_use', '=', 'sale'), ('company_id', 'parent_of', parent.company_id)]"/>
+                                    <field name="activity_code" column_invisible="True"/>
+                                    <field name="journal_id" options="{'no_create': True}"
+                                           domain="[('type', '=', 'sale'), ('company_id', 'parent_of', parent.company_id)]"
+                                           invisible="activity_code != 'hotel'" required="activity_code == 'hotel'"/>
+                                    <field name="stay_dates_status"/>
                                 </list>
                             </field>
                             <div class="text-muted">
-                                One sales tax per activity. The report's columns follow the accounts booked with that tax.
+                                One sales tax per activity. The daily reports have a column per account booked with that tax. The hotel report lists the invoices of its journal.
                             </div>
                         </div>
                     </setting>
-                    <setting string="Income Tax Regime" company_dependent="1" help="How this NPWP pays corporate income tax.">
+                    <setting string="PPh 25" company_dependent="1" help="Monthly corporate income tax instalments, from the year chosen.">
                         <div class="text-muted" invisible="not l10n_id_is_branch">
                             Set on the main company; branches follow it.
                         </div>
-                        <field name="l10n_id_income_tax_regime" widget="radio" invisible="l10n_id_is_branch"/>
+                        <field name="l10n_id_pph25" invisible="l10n_id_is_branch"/>
+                        <div class="content-group" invisible="l10n_id_is_branch or not l10n_id_pph25">
+                            <div class="row mt16">
+                                <label for="l10n_id_pph25_year" string="From Year" class="col-lg-5 o_light_label"/>
+                                <field name="l10n_id_pph25_year" required="l10n_id_pph25 and not l10n_id_is_branch"/>
+                            </div>
+                        </div>
                     </setting>
                     <setting string="PP 55 Accounts and Bill" company_dependent="1" help="Turnover is the Revenue of the Profit and Loss: every account of type Income."
-                             invisible="l10n_id_is_branch or l10n_id_income_tax_regime != 'pp55'">
+                             invisible="l10n_id_is_branch">
                         <div class="content-group">
                             <div class="row mt16">
                                 <label for="l10n_id_pp55_expense_account_id" string="Tax Expense" class="col-lg-5 o_light_label"/>
-                                <field name="l10n_id_pp55_expense_account_id" options="{'no_create': True}" required="l10n_id_income_tax_regime == 'pp55' and not l10n_id_is_branch"/>
+                                <field name="l10n_id_pp55_expense_account_id" options="{'no_create': True}"/>
                             </div>
                             <div class="row">
                                 <label for="l10n_id_pp55_withheld_account_id" string="Customer Withholding" class="col-lg-5 o_light_label"/>

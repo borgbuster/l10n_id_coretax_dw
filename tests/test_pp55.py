@@ -1,8 +1,8 @@
 from lxml import etree
 
-from odoo import Command
+from odoo import Command, fields
 from odoo.exceptions import UserError, ValidationError
-from odoo.tests import Form, tagged
+from odoo.tests import tagged
 
 from .common import CoretaxCommon
 
@@ -41,13 +41,34 @@ class TestPp55(CoretaxCommon):
             for line in report._get_lines(options)
         }
 
-    def test_regime_needed(self):
-        self.company.l10n_id_income_tax_regime = "pph25"
-        self.assertIn("No selected company uses PP 55", next(iter(self._rows())))
+    def test_no_pp55_bill_from_the_pph25_year(self):
+        self.company.l10n_id_pp55_expense_account_id = self.expense
+        self._entry("2026-01-10", self.clearing, self.sales, 100000000)
+        report = self.env.ref("l10n_id_coretax_dw.report_pp55")
+        options = report.get_options(
+            {"date": {"mode": "range", "filter": "custom", "date_from": "2026-01-01", "date_to": "2026-01-31"}})
+        note = f"{self.company.name}: PPh 25 applies from {{}}, no PP 55 bills from then."
+
+        # A later first year leaves 2026 as it was.
+        self.company.write({"l10n_id_pph25": True, "l10n_id_pph25_year": "2027"})
+        self.assertNotIn(note.format(2027), self._rows())
+        self.assertEqual(report._get_lines(options)[0]["caret_options"], "l10n_id_pp55_create")
+
+        self.company.l10n_id_pph25_year = "2026"
+        rows = self._rows()
+        self.assertIn(note.format(2026), rows)
+        self.assertEqual((rows["01/2026"]["due"], rows["01/2026"]["payment"]), (500000, "PPh 25 applies"))
+        line = report._get_lines(options)[0]
+        self.assertFalse(line.get("caret_options"))
+        for call in (("action_create_pp55_bill",), ("caret_option_create_pp55_bill", {"line_id": line["id"]})):
+            with self.assertRaisesRegex(UserError, "PPh 25 applies"):
+                report.dispatch_report_action(options, *call)
+
+        self.company.l10n_id_pph25 = False
+        self.assertEqual(report._get_lines(options)[0]["caret_options"], "l10n_id_pp55_create")
 
     def test_monthly_amounts(self):
         self.company.write({
-            "l10n_id_income_tax_regime": "pp55",
             "l10n_id_pp55_expense_account_id": self.expense.id,
             "l10n_id_pp55_withheld_account_id": self.withheld.id,
         })
@@ -70,13 +91,18 @@ class TestPp55(CoretaxCommon):
         self.assertEqual(block.getprevious().get("name"), "fiscal_localization_setting_container")
         self.assertEqual(block.get("invisible"), "country_code != 'ID'")
 
-    def test_expense_account_required(self):
-        settings = self.env["res.config.settings"].create({"l10n_id_income_tax_regime": "pp55"})
-        with self.assertRaisesRegex(ValidationError, "Expense Account"):
+    def test_pph25_needs_a_year(self):
+        settings = self.env["res.config.settings"].create({"l10n_id_pph25": True})
+        with self.assertRaisesRegex(ValidationError, "year PPh 25 applies from"):
             settings.execute()
 
+    def test_pph25_year_may_be_in_the_future(self):
+        future = str(fields.Date.today().year + 2)
+        self.env["res.config.settings"].create({"l10n_id_pph25": True, "l10n_id_pph25_year": future}).execute()
+        self.assertEqual(self.company.l10n_id_pph25_year, future)
+
     def test_bill_from_report_and_payment_status(self):
-        self.company.write({"l10n_id_income_tax_regime": "pp55", "l10n_id_pp55_expense_account_id": self.expense.id})
+        self.company.write({"l10n_id_pp55_expense_account_id": self.expense.id})
         self._entry("2026-01-10", self.clearing, self.sales, 100000000)
         report = self.env.ref("l10n_id_coretax_dw.report_pp55")
         previous = {"date": {"mode": "range", "filter": "custom", "date_from": "2026-01-01", "date_to": "2026-01-31"}}
@@ -109,7 +135,7 @@ class TestPp55(CoretaxCommon):
         self.assertEqual(opened["res_id"], bill.id)
 
     def test_reversed_bill_frees_the_month(self):
-        self.company.write({"l10n_id_income_tax_regime": "pp55", "l10n_id_pp55_expense_account_id": self.expense.id})
+        self.company.write({"l10n_id_pp55_expense_account_id": self.expense.id})
         self._entry("2026-01-10", self.clearing, self.sales, 100000000)
         report = self.env.ref("l10n_id_coretax_dw.report_pp55")
         options = report.get_options(
@@ -123,13 +149,8 @@ class TestPp55(CoretaxCommon):
         self.assertEqual((row["booked"], row["payment"]), (0, "Not billed"))
         self.assertEqual(self._rows()["02/2026"]["booked"], 0)
 
-    def test_localisation_accounts_are_proposed(self):
+    def test_localisation_expense_account_is_the_default(self):
         company = self.env["res.company"].create({"name": "PT Chart", "country_id": self.env.ref("base.id").id})
         self.env.user.company_ids |= company
         self.env["account.chart.template"].try_loading("id", company, install_demo=False)
-        settings = Form(self.env["res.config.settings"].with_company(company))
-        settings.l10n_id_income_tax_regime = "pp55"
-        saved = settings.save()
-        saved.execute()
-        self.assertEqual(company.l10n_id_income_tax_regime, "pp55")
-        self.assertEqual(company.l10n_id_pp55_expense_account_id.with_company(company).code, "61100120")
+        self.assertEqual(company._l10n_id_pp55_expense_account().with_company(company).code, "61100120")

@@ -1,27 +1,145 @@
-<section>
-    <h1>Indonesia - Coretax</h1>
-    <p>Prepare Indonesian withholding-tax records, payroll XML exports,
-       tax reports and fiscal depreciation information in Odoo 19.</p>
+<section class="container py-5">
+    <div class="text-center mb-5">
+        <p class="text-muted">ODOO 19 ENTERPRISE | INDONESIA</p>
+        <h1>Indonesia - Coretax</h1>
+        <p class="lead">
+            Bring withholding, payroll tax and annual reporting workflows
+            together in Odoo.
+        </p>
+        <p>Prepare records, review your figures and export files for Coretax.</p>
+    </div>
 
-    <h2>Features</h2>
-    <ul>
-        <li>e-Bukti records and PPh Unifikasi BPPU XML export.</li>
-        <li>Coretax withholding CSV preview and import.</li>
-        <li>BPMP and BPA1 payroll XML exports.</li>
-        <li>PP 55, PPh 21 / 25, L1, L5, L11-B and regional tax reports.</li>
-        <li>L9 fiscal depreciation XML export.</li>
-    </ul>
+    <div class="row g-3 mb-5">
+        <div class="col-md-4">
+            <div class="border rounded p-4 h-100">
+                <h3>Withholding</h3>
+                <p>Generate e-Bukti from bills, export PPh Unifikasi BPPU
+                   XML and import Coretax withholding results.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded p-4 h-100">
+                <h3>Payroll</h3>
+                <p>Review employee e-Payslips and prepare BPMP and BPA1
+                   XML exports from confirmed payslips.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded p-4 h-100">
+                <h3>Reports &amp; assets</h3>
+                <p>Explore income and regional tax reports and prepare
+                   L9 fiscal depreciation XML.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <h2>From bill to e-Bukti</h2>
+            <ol>
+                <li>Enable e-Bukti on the relevant taxes and configure object codes.</li>
+                <li>Post bills and review the generated withholding records.</li>
+                <li>Export BPPU XML and upload it to Coretax separately.</li>
+                <li>Record the Coretax number or preview and import the CSV result.</li>
+            </ol>
+        </div>
+        <div class="col-md-6">
+            <h2>Payroll filing workflow</h2>
+            <ol>
+                <li>Confirm Indonesian payslips and review the e-Payslips.</li>
+                <li>Export BPMP or BPA1 XML and upload it to Coretax.</li>
+                <li>Enter the Coretax number and mark the record filed.</li>
+            </ol>
+            <p>Managers can reopen filed records when corrections are needed.</p>
+        </div>
+    </div>
+
+    <div class="bg-light rounded p-4 mb-5">
+        <h2>Reports at a glance</h2>
+        <p><strong>Income tax:</strong> PP 55 and PPh 21 / 25.</p>
+        <p><strong>Annual return:</strong> L1, L5, L11-B and L9 depreciation export.</p>
+        <p class="mb-0"><strong>Regional tax:</strong> restaurant, hotel,
+           parking and entertainment turnover, with as-booked alternatives.</p>
+    </div>
 
     <h2>Requirements</h2>
-    <p>Odoo 19 Enterprise, Indonesian localization and payroll,
-       Accounting, Assets, Accounting Reports, Coretax e-Faktur and
-       Point of Sale are required.</p>
+    <p>Odoo 19 Enterprise with Accounting, Assets, Accounting Reports,
+       Indonesian localization and payroll, Coretax e-Faktur and Point of Sale.</p>
 
-    <h2>Before filing</h2>
-    <p>Review tax settings, account mappings and exported files with a
-       qualified tax professional. Files are uploaded to Coretax separately;
-       this addon does not submit returns directly.</p>
-    <p>Annual report formulas use a specific chart of accounts. The L9
-       export has fiscal-depreciation assumptions and excludes intangible
-       assets. See the README for setup instructions and limitations.</p>
+    <h2>Important before filing</h2>
+    <ul>
+        <li>Files are uploaded to Coretax separately; this addon does not submit returns.</li>
+        <li>Annual report formulas use a specific chart of accounts; review the mapping.</li>
+        <li>L9 uses straight-line fiscal depreciation and excludes intangible assets.
+            Review disposals and other assumptions before filing.</li>
+        <li>Have a qualified tax professional review your setup and results.</li>
+    </ul>
+    <p>See the module README for installation, configuration and detailed instructions.</p>
+
+    <h2>Frequently asked questions</h2>
+    <p><strong>Does this work with Odoo Community?</strong><br/>
+       No. Odoo Enterprise modules are required.</p>
+    <p><strong>Does it submit returns to Coretax?</strong><br/>
+       No. Upload the exported files separately.</p>
+    <p><strong>Can I use my own chart of accounts?</strong><br/>
+       Yes. Review and adapt the report formulas before relying on the results.</p>
+    <p><strong>Can filed records be corrected?</strong><br/>
+       Accounting and Payroll Managers can reopen their respective records.
+       Review any Coretax amendment separately.</p>
+    <p><strong>Support:</strong>
+       <a href="mailto:vasu@trvmglobal.com">vasu@trvmglobal.com</a></p>
+
+    <hr class="my-5"/>
+    <div lang="id">
+        <h2>Indonesia - Coretax</h2>
+        <p>Kelola bukti potong, pajak penggajian, laporan pajak, dan ekspor
+           penyusutan fiskal di Odoo 19 Enterprise.</p>
+
+        <h3>Fitur</h3>
+        <ul>
+            <li>e-Bukti dari tagihan, ekspor XML BPPU, dan impor hasil Coretax.</li>
+            <li>e-Payslip serta ekspor XML BPMP dan BPA1 dari slip yang dikonfirmasi.</li>
+            <li>Laporan PP 55, PPh 21 / 25, L1, L5, L11-B, dan ekspor L9.</li>
+            <li>Laporan omzet restoran, hotel, parkir, dan hiburan, termasuk
+                pilihan sesuai pembukuan.</li>
+        </ul>
+
+        <h3>Alur e-Bukti</h3>
+        <ol>
+            <li>Aktifkan e-Bukti pada pajak terkait dan atur kode objek.</li>
+            <li>Posting tagihan dan tinjau bukti potong yang dibuat.</li>
+            <li>Ekspor XML BPPU dan unggah ke Coretax secara terpisah.</li>
+            <li>Isi nomor Coretax atau pratinjau dan impor hasil CSV.</li>
+        </ol>
+        <h3>Alur penggajian</h3>
+        <ol>
+            <li>Konfirmasi slip gaji Indonesia dan tinjau e-Payslip.</li>
+            <li>Ekspor XML BPMP atau BPA1 dan unggah ke Coretax.</li>
+            <li>Isi nomor Coretax dan tandai dokumen sebagai filed.</li>
+        </ol>
+        <p>Manajer dapat membuka kembali dokumen yang sudah filed untuk koreksi.</p>
+
+        <h3>Persyaratan dan batasan</h3>
+        <p>Memerlukan Odoo 19 Enterprise dengan Accounting, Assets, Accounting
+           Reports, lokalisasi dan payroll Indonesia, Coretax e-Faktur, serta
+           Point of Sale.</p>
+        <p>Modul ini tidak mengirim laporan langsung ke Coretax. Tinjau pemetaan
+           bagan akun dan hasilnya bersama tenaga pajak yang kompeten. L9
+           menggunakan penyusutan garis lurus dan tidak mencakup aset tidak
+           berwujud; tinjau pelepasan aset dan asumsi lainnya sebelum pelaporan.
+           Petunjuk lengkap tersedia di README modul.</p>
+
+        <h3>Pertanyaan umum</h3>
+        <p><strong>Apakah modul ini dapat digunakan dengan Odoo Community?</strong><br/>
+           Tidak. Modul Odoo Enterprise diperlukan.</p>
+        <p><strong>Apakah modul ini mengirim laporan ke Coretax?</strong><br/>
+           Tidak. Unggah berkas hasil ekspor secara terpisah.</p>
+        <p><strong>Apakah saya dapat menggunakan bagan akun sendiri?</strong><br/>
+           Ya. Tinjau dan sesuaikan rumus laporan sebelum mengandalkan hasilnya.</p>
+        <p><strong>Apakah dokumen yang sudah dilaporkan dapat dikoreksi?</strong><br/>
+           Accounting Manager dan Payroll Manager dapat membuka kembali dokumen
+           masing-masing. Tinjau pembetulan di Coretax secara terpisah.</p>
+        <p><strong>Dukungan:</strong>
+           <a href="mailto:vasu@trvmglobal.com">vasu@trvmglobal.com</a></p>
+    </div>
 </section>

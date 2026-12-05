@@ -107,8 +107,19 @@ class L10nIdL9Export(models.TransientModel):
     _name = "l10n_id.l9.export"
     _description = "Coretax L9 Export"
 
-    year = fields.Integer("Tax Year", required=True, default=lambda self: fields.Date.context_today(self).year - 1)
+    year = fields.Selection(
+        "_selection_year", "Tax Year", required=True,
+        default=lambda self: str(fields.Date.context_today(self).year - 1))
     asset_ids = fields.Many2many("account.asset", string="Assets", default=lambda self: self._default_asset_ids())
+
+    @api.model
+    def _selection_year(self):
+        """From the year of the oldest asset to next year, newest first."""
+        current = fields.Date.context_today(self).year
+        oldest = self.env["account.asset"].search(
+            [("acquisition_date", "!=", False)], order="acquisition_date", limit=1).acquisition_date
+        first = min(oldest.year, current - 1) if oldest else current - 1
+        return [(str(year), str(year)) for year in range(current + 1, first - 1, -1)]
 
     @api.model
     def _default_asset_ids(self):
@@ -119,7 +130,8 @@ class L10nIdL9Export(models.TransientModel):
     def _l9_assets(self):
         """The selected assets, else all of the selected companies, that were owned during the tax year."""
         assets = self.asset_ids or self.env["account.asset"].search([("company_id", "in", self.env.companies.ids)])
-        first, last = date(self.year, 1, 1), date(self.year, 12, 31)
+        year = int(self.year)
+        first, last = date(year, 1, 1), date(year, 12, 31)
         return assets.filtered(
             lambda asset: asset.state in EXPORT_STATES
             and asset.acquisition_date and asset.acquisition_date <= last
@@ -146,7 +158,7 @@ class L10nIdL9Export(models.TransientModel):
     def _l9_row(self, asset):
         acquired = asset.acquisition_date
         opening, depreciation = fiscal_depreciation(
-            asset.original_value, acquired, FISCAL_LIFE[asset.l10n_id_fiscal_group], self.year)
+            asset.original_value, acquired, FISCAL_LIFE[asset.l10n_id_fiscal_group], int(self.year))
         return [
             ("CodeOfAsset", asset.l10n_id_coretax_asset_code), ("GroupOfAsset", asset.l10n_id_fiscal_group),
             ("MonthOfAcquisition", acquired.month), ("YearOfAcquisition", acquired.year),

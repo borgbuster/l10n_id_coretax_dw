@@ -1,7 +1,7 @@
 """e-Bukti: the tax document of one tax and object code on a bill. It has no journal entry and no payment link."""
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 from .account_tax import EBUKTI_TYPES
 from .coretax_tools import digits, download_action, escape
@@ -63,6 +63,12 @@ class L10nIdEbukti(models.Model):
             self.filtered(lambda doc: not doc.move_id._coretax_filed_ebukti()).sudo().line_ids.write(
                 {"coretax_object_id": vals["object_id"]})
         return result
+
+    @api.constrains("state", "coretax_number")
+    def _check_filed_has_coretax_number(self):
+        missing = self.filtered(lambda doc: doc.state == "filed" and not doc.coretax_number)
+        if missing:
+            raise ValidationError(self.env._("Enter the Coretax ID first: %s", ", ".join(missing.mapped("name"))))
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_filed(self):
