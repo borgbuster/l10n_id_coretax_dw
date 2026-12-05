@@ -49,7 +49,7 @@ class BapendaLine(models.Model):
     activity_code = fields.Char(related="bapenda_tax_id.code")
     journal_id = fields.Many2one(
         "account.journal", "Invoice Journal", ondelete="restrict", check_company=False,
-        help="Hotel only: the report lists the invoices of this journal.")
+        help="Required for Hotel: the report lists the invoices of this journal. For other activities it is for reference.")
     stay_dates_status = fields.Char("Stay Dates", compute="_compute_stay_dates_status")
 
     @api.constrains("company_id", "journal_id")

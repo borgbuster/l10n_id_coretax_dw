@@ -23,7 +23,8 @@ payroll tax records, accounting reports and regional turnover reporting.
    each applicable activity. Include previous taxes when needed. For Hotel,
    also choose the invoice journal and fill in the NPWPD. The hotel report
    lists that journal's invoices; check-in and check-out dates come from a
-   hotel module. For Restaurant, check the Food Accounts and Beverage
+   hotel module. For other activities the invoice journal is optional and for
+   reference only. For Restaurant, check the Food Accounts and Beverage
    Accounts (picked from the revenue accounts, or created when missing). The
    restaurant reports show all revenue of type Income as food and beverage
    (other revenue accounts are shared between them by the day's sales) and
@@ -129,7 +130,8 @@ laporan akuntansi, dan laporan omzet pajak daerah.
    untuk setiap kegiatan yang berlaku. Sertakan pajak sebelumnya jika perlu.
    Untuk Perhotelan, pilih juga jurnal faktur dan isi NPWPD. Laporan hotel
    mendaftar faktur jurnal tersebut; tanggal check-in dan check-out berasal
-   dari modul hotel. Untuk Restoran, periksa Akun Makanan dan Akun Minuman
+   dari modul hotel. Untuk kegiatan lain, jurnal faktur bersifat opsional dan
+   hanya sebagai referensi. Untuk Restoran, periksa Akun Makanan dan Akun Minuman
    (dipilih dari akun pendapatan, atau dibuat jika belum ada). Laporan
    restoran menampilkan semua pendapatan bertipe Pendapatan sebagai makanan
    dan minuman (akun pendapatan lain dibagi menurut penjualan hari itu), lalu

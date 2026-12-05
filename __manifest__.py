@@ -1,6 +1,6 @@
 {
     "name": "Indonesia - Coretax",
-    "version": "19.0.13.0",
+    "version": "19.0.14.0",
     "summary": "Coretax e-Bukti setup, tax reports and XML exports for Indonesia",
     "description": """
 Accounting > Indonesia:

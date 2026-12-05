@@ -98,23 +98,7 @@ class PajakBapendaRestaurantReportHandler(models.AbstractModel):
             return [(0, self._coretax_bapenda_line(report, options, "setup", self.env._(
                 "Select the sales tax of %(activity)s under Pajak Bapenda in the Accounting settings of %(companies)s",
                 activity=bapenda_tax.name, companies=", ".join(missing.mapped("name"))), None, 1))]
-        lines = super()._dynamic_lines_generator(report, options, all_column_groups_expression_totals, warnings=warnings)
-        # For the accountant: it stays out of the file sent to the regional office.
-        names = not options.get("export_mode") and self._coretax_restaurant_other_accounts(report, options)
-        if names:
-            lines.append((0, self._coretax_bapenda_line(report, options, "other_accounts", self.env._(
-                "Also in Food and Beverage, shared by their sales: %s", ", ".join(names)), None, 3)))
-        return lines
-
-    def _coretax_restaurant_other_accounts(self, report, options):
-        """The names of the revenue accounts shared between food and beverage, in the order of the chart."""
-        _date_from, _date_to, period = self._coretax_bapenda_period(options)
-        lines, _taxes = self._coretax_bapenda_lines(report, period)
-        accounts = self.env["account.account"]
-        for company, items in lines.grouped("company_id").items():
-            activity = self._coretax_restaurant_activity(company).sudo()
-            accounts |= items.account_id - activity.food_account_ids - activity.beverage_account_ids
-        return list(dict.fromkeys(accounts.sorted("code").mapped("name")))
+        return super()._dynamic_lines_generator(report, options, all_column_groups_expression_totals, warnings=warnings)
 
     def _coretax_restaurant_activity(self, company):
         return company.l10n_id_bapenda_line_ids.filtered(lambda line: line.activity_code == RESTAURANT)

@@ -2,7 +2,7 @@ from datetime import date
 from unittest.mock import patch
 
 from odoo.exceptions import ValidationError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from .common import CoretaxCommon
 
@@ -114,6 +114,16 @@ class TestHotelTurnoverReport(CoretaxCommon):
         line = next(line for line in lines if line.get("caret_options") == "l10n_id_hotel_invoice")
         action = report.dispatch_report_action(options, "caret_option_open_invoice", {"line_id": line["id"]})
         self.assertEqual(action["res_id"], invoice.id)
+
+    def test_settings_save_a_change_on_an_existing_line(self):
+        """Choosing the journal of a listed activity on the settings page."""
+        self.activity.journal_id = False
+        self.company.account_fiscal_country_id = self.env.ref("base.id")
+        with Form(self.env["res.config.settings"].sudo().with_company(self.company)) as settings:
+            with settings.l10n_id_bapenda_line_ids.edit(0) as line:
+                line.journal_id = self.journal
+        settings.record.execute()
+        self.assertEqual(self.activity.journal_id, self.journal)
 
     def test_setup_needed(self):
         self.activity.journal_id = False

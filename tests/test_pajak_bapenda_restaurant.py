@@ -68,6 +68,8 @@ class TestRestaurantRevenueReport(CoretaxCommon):
         self.assertFalse(line.food_account_ids | line.beverage_account_ids)
 
     def test_revenue_of_the_profit_and_loss_with_the_tax_on_top(self):
+        # A journal on the restaurant is a reference only: it changes no figure.
+        self.activity.journal_id = self.company_data["default_journal_sale"]
         self._sell("2026-10-10", self.food, 1000.0, self.tax)
         self._sell("2026-10-10", self.beverage, 200.0)
         self._sell("2026-10-10", self.other, 50.0)
@@ -77,13 +79,9 @@ class TestRestaurantRevenueReport(CoretaxCommon):
         for xmlid in ("report_pajak_bapenda", "report_pajak_bapenda_booked"):
             rows = self._rows(xmlid)
             self.assertEqual(rows["Total"], [1116.67, 203.33, 1320.0, 132.0], xmlid)
-            self.assertEqual(list(rows)[-1], "Also in Food and Beverage, shared by their sales: Merchandise, Discounts", xmlid)
+            self.assertEqual(list(rows)[-1], "Total", xmlid)
         # 20 of other revenue, shared 1000 to 200.
         self.assertEqual(self._rows()[self._day(10)], [1016.67, 203.33, 1220.0, 122.0])
-        report = self.env.ref("l10n_id_coretax_dw.report_pajak_bapenda")
-        options = report.get_options(
-            {"date": {"mode": "range", "filter": "custom", "date_from": "2026-10-01", "date_to": "2026-10-31"}})
-        self.assertEqual(report._get_lines({**options, "export_mode": "file"})[-1]["name"], "Total")
 
     def test_reclass_between_revenue_accounts_is_spread(self):
         self._sell("2026-10-05", self.food, 300.0)
