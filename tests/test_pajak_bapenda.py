@@ -62,17 +62,19 @@ class TestBapendaSplit(TransactionCase):
 
 @tagged("post_install", "-at_install")
 class TestBapendaReport(CoretaxCommon):
+    """The daily reports built from the sales tax, shown with parking."""
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.restaurant = cls.env.ref("l10n_id_coretax_dw.bapenda_tax_restaurant")
+        cls.parking = cls.env.ref("l10n_id_coretax_dw.bapenda_tax_parking")
         cls.hotel = cls.env.ref("l10n_id_coretax_dw.bapenda_tax_hotel")
         cls.company.l10n_id_pajak_bapenda = True
         cls.food = cls._account("400201", "income")
         cls.service = cls._account("419901", "income")
         cls.payable = cls._account("219106", "liability_current")
         cls.pb1 = cls._tax("PB1 10% test", 10, "sale", cls.payable)
-        cls.line = cls._activity(cls.restaurant, cls.pb1)
+        cls.line = cls._activity(cls.parking, cls.pb1)
         for day in (1, 2, 3, 4):
             cls._move("out_invoice", f"2026-10-0{day}", cls.partner_a, 1000.0, cls.pb1, cls.food)
         cls._move("out_refund", "2026-10-05", cls.partner_a, 2000.0, cls.pb1, cls.food)
@@ -99,26 +101,26 @@ class TestBapendaReport(CoretaxCommon):
     def _days(self, lines):
         return {name: values for name, values in lines.items() if name[:1].isdigit()}
 
-    def _columns(self, xmlid="report_pajak_bapenda"):
+    def _columns(self, xmlid="report_pajak_bapenda_parking"):
         _report, options, _lines = self._report(xmlid)
         return [column["name"] for column in options["columns"]]
 
     def test_split_report_moves_refund_and_keeps_totals(self):
-        split_days = self._days(self._lines("report_pajak_bapenda"))
-        booked_days = self._days(self._lines("report_pajak_bapenda_booked"))
+        split_days = self._days(self._lines("report_pajak_bapenda_parking"))
+        booked_days = self._days(self._lines("report_pajak_bapenda_parking_booked"))
         self.assertEqual(len(split_days), 4)
         self.assertEqual(len(booked_days), 5)
         for values in split_days.values():
             self.assertAlmostEqual(values["400201 400201"], 500.0)
             self.assertAlmostEqual(values["Total Turnover"], 500.0)
-            self.assertAlmostEqual(values["PB1"], 50.0)
+            self.assertAlmostEqual(values["PBJT"], 50.0)
         self.assertAlmostEqual(min(v["Total Turnover"] for v in booked_days.values()), -2000.0)
-        for column in ("400201 400201", "Total Turnover", "PB1"):
+        for column in ("400201 400201", "Total Turnover", "PBJT"):
             self.assertAlmostEqual(
                 sum(v[column] for v in split_days.values()), sum(v[column] for v in booked_days.values()))
 
     def test_shorter_period_still_sees_later_refund(self):
-        days = self._days(self._lines("report_pajak_bapenda", "2026-10-01", "2026-10-02"))
+        days = self._days(self._lines("report_pajak_bapenda_parking", "2026-10-01", "2026-10-02"))
         self.assertEqual(len(days), 2)
         self.assertTrue(all(abs(values["Total Turnover"] - 500.0) < 1e-6 for values in days.values()))
 
@@ -132,28 +134,28 @@ class TestBapendaReport(CoretaxCommon):
             ],
         })
         move.action_post()
-        days = self._days(self._lines("report_pajak_bapenda"))
+        days = self._days(self._lines("report_pajak_bapenda_parking"))
         self.assertTrue(all(values["Total Turnover"] > 0 for values in days.values()), days)
         self.assertAlmostEqual(sum(values["Total Turnover"] for values in days.values()), 1600.0)
 
     def test_company_name_heads_the_report(self):
-        for xmlid in ("report_pajak_bapenda", "report_pajak_bapenda_booked"):
+        for xmlid in ("report_pajak_bapenda_parking", "report_pajak_bapenda_parking_booked"):
             self.assertIn(f"{self.company.name}: turnover by date", self._lines(xmlid))
             self.assertHeadings(*self._report(xmlid)[:2])
 
     def test_company_without_the_activity_is_not_reported(self):
         self.line.unlink()
         self._activity(self.hotel)
-        self.assertFalse(self._days(self._lines("report_pajak_bapenda")))
+        self.assertFalse(self._days(self._lines("report_pajak_bapenda_parking")))
 
     def test_only_ticked_companies_are_reported(self):
         self.company.l10n_id_pajak_bapenda = False
-        for xmlid in ("report_pajak_bapenda", "report_pajak_bapenda_booked"):
+        for xmlid in ("report_pajak_bapenda_parking", "report_pajak_bapenda_parking_booked"):
             lines = self._lines(xmlid)
             self.assertFalse(self._days(lines), xmlid)
             self.assertTrue(any("choose it" in name for name in lines), xmlid)
 
-    def _total(self, xmlid="report_pajak_bapenda"):
+    def _total(self, xmlid="report_pajak_bapenda_parking"):
         return sum(values["Total Turnover"] for values in self._days(self._lines(xmlid)).values())
 
     def _service_charge(self, rate, name):
@@ -197,22 +199,22 @@ class TestBapendaReport(CoretaxCommon):
         surcharge = self._tax("Surcharge after PB1", 25, "sale", self._account("400204", "income"))
         surcharge.write({"sequence": 9, "is_base_affected": True})
         self._sell("2026-10-10", self.food, 100.0, self.pb1 | surcharge)
-        for xmlid in ("report_pajak_bapenda", "report_pajak_bapenda_booked"):
+        for xmlid in ("report_pajak_bapenda_parking", "report_pajak_bapenda_parking_booked"):
             self.assertEqual(self._columns(xmlid), [
-                f"400201 {self.food.name}", f"400202 {beverage.name}", "Service Charge", "Total Turnover", "PB1"])
-        day = self._lines("report_pajak_bapenda_booked")[format_date(self.env, date(2026, 10, 10))]
+                f"400201 {self.food.name}", f"400202 {beverage.name}", "Service Charge", "Total Turnover", "PBJT"])
+        day = self._lines("report_pajak_bapenda_parking_booked")[format_date(self.env, date(2026, 10, 10))]
         self.assertEqual([round(amount, 2) for amount in day.values()], [1100.0, 200.0, 100.0, 1400.0, 140.0])
 
     def test_several_invoices_of_a_day_are_one_row(self):
         for price in (10.0, 20.0, 30.0):
             self._sell("2026-10-10", self.food, price, self.pb1)
-        days = self._days(self._lines("report_pajak_bapenda_booked"))
+        days = self._days(self._lines("report_pajak_bapenda_parking_booked"))
         name = format_date(self.env, date(2026, 10, 10))
         self.assertEqual(sum(line == name for line in days), 1)
         self.assertAlmostEqual(days[name]["Total Turnover"], 60.0)
 
     def test_day_opens_its_journal_items(self):
-        report, options, lines = self._report("report_pajak_bapenda")
+        report, options, lines = self._report("report_pajak_bapenda_parking")
         line = next(line for line in lines if line.get("caret_options") == "l10n_id_bapenda_day")
         action = report.dispatch_report_action(options, "caret_option_open_bapenda_day", {"line_id": line["id"]})
         items = self.env["account.move.line"].search(action["domain"])
@@ -222,7 +224,7 @@ class TestBapendaReport(CoretaxCommon):
     def test_one_tax_per_activity_and_one_activity_per_tax(self):
         second = self._tax("PB1 second", 10, "sale", self.payable)
         with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"), self.cr.savepoint():
-            self._activity(self.restaurant, second)
+            self._activity(self.parking, second)
         with self.assertRaisesRegex(ValidationError, "its own tax"), self.cr.savepoint():
             self._activity(self.hotel, self.pb1)
         self.assertFalse(second.l10n_id_bapenda_tax_id)
@@ -231,13 +233,13 @@ class TestBapendaReport(CoretaxCommon):
         second = self._tax("PB1 new rate", 11, "sale", self.payable)
         self.line.tax_id = second
         self.assertEqual(self.line.old_tax_ids, self.pb1)
-        self.assertEqual(self.pb1.l10n_id_bapenda_tax_id, self.restaurant)
-        self.assertEqual(second.l10n_id_bapenda_tax_id, self.restaurant)
+        self.assertEqual(self.pb1.l10n_id_bapenda_tax_id, self.parking)
+        self.assertEqual(second.l10n_id_bapenda_tax_id, self.parking)
         self.assertAlmostEqual(self._total(), 2000.0)
         # Chosen by mistake: removing it takes its sales out.
         self.line.old_tax_ids = [Command.clear()]
         self.assertFalse(self.pb1.l10n_id_bapenda_tax_id)
-        self.assertAlmostEqual(self._total("report_pajak_bapenda_booked"), 0.0)
+        self.assertAlmostEqual(self._total("report_pajak_bapenda_parking_booked"), 0.0)
 
     def test_replaced_tax_without_sales_is_dropped(self):
         unused = self._tax("PB1 unused", 10, "sale", self.payable)
@@ -255,9 +257,9 @@ class TestBapendaReport(CoretaxCommon):
                 Command.create({"bapenda_tax_id": self.hotel.id, "tax_id": hotel_tax.id}),
             ],
         }).execute()
-        self.assertEqual(self.company.l10n_id_bapenda_line_ids.bapenda_tax_id, self.restaurant | self.hotel)
+        self.assertEqual(self.company.l10n_id_bapenda_line_ids.bapenda_tax_id, self.parking | self.hotel)
         self.assertEqual(hotel_tax.l10n_id_bapenda_tax_id, self.hotel)
-        self.assertEqual(self.pb1.l10n_id_bapenda_tax_id, self.restaurant)
+        self.assertEqual(self.pb1.l10n_id_bapenda_tax_id, self.parking)
 
     def test_every_activity_has_reports_and_menus(self):
         activities = self.env["l10n_id.bapenda.tax"].search([])
@@ -271,13 +273,13 @@ class TestBapendaReport(CoretaxCommon):
 
     def test_menus_show_for_the_chosen_activities_only(self):
         self.env["l10n_id.bapenda.line"].search([]).unlink()
-        menus = (self.restaurant | self.hotel).with_context(active_test=False).menu_ids
+        menus = (self.parking | self.hotel).with_context(active_test=False).menu_ids
         self.assertFalse(any(menus.mapped("active")))
         # As in a new request: nothing about the hidden menus is cached.
         self.env.invalidate_all()
         self._activity(self.hotel)
         self.assertTrue(all(self.hotel.with_context(active_test=False).menu_ids.mapped("active")))
-        self.assertFalse(any(self.restaurant.with_context(active_test=False).menu_ids.mapped("active")))
+        self.assertFalse(any(self.parking.with_context(active_test=False).menu_ids.mapped("active")))
         self.company.l10n_id_pajak_bapenda = False
         self.assertFalse(any(menus.mapped("active")))
 

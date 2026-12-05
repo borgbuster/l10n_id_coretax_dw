@@ -26,11 +26,17 @@
                                     <field name="journal_id" options="{'no_create': True}"
                                            domain="[('type', '=', 'sale'), ('company_id', 'parent_of', parent.company_id)]"
                                            invisible="activity_code != 'hotel'" required="activity_code == 'hotel'"/>
+                                    <field name="food_account_ids" widget="many2many_tags" options="{'no_create': True}"
+                                           domain="[('account_type', '=', 'income'), ('company_ids', 'parent_of', parent.company_id)]"
+                                           invisible="activity_code != 'restaurant'"/>
+                                    <field name="beverage_account_ids" widget="many2many_tags" options="{'no_create': True}"
+                                           domain="[('account_type', '=', 'income'), ('company_ids', 'parent_of', parent.company_id)]"
+                                           invisible="activity_code != 'restaurant'"/>
                                     <field name="stay_dates_status"/>
                                 </list>
                             </field>
                             <div class="text-muted">
-                                One sales tax per activity. The daily reports have a column per account booked with that tax. The hotel report lists the invoices of its journal.
+                                One sales tax per activity. The restaurant reports show the revenue of the Profit and Loss, as food, beverage and other, and apply the tax rate to the total. The parking and entertainment reports follow the entries booked with their tax. The hotel report lists the invoices of its journal.
                             </div>
                         </div>
                     </setting>

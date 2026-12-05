@@ -15,12 +15,16 @@
       choice is gone. Earlier years work as before; from the PPh 25 year no PP 55 bill can be created.
 - [ ] PP 55 report: show the payment date for tax booked on ordinary vendor bills (now "Booked without a bill").
 
-## Pajak Bapenda hotel report (built, 19.0.11.0)
+## Pajak Bapenda reports
 
-- [x] Restaurant, parking and entertainment keep the daily reports from the sales tax.
+- [x] Parking and entertainment keep the daily reports from the sales tax.
+- [x] Restaurant (19.0.12.0): daily food, beverage and other revenue from the accounts of type Income, tax at the PB1
+      rate on the total. The owner decided on Profit and Loss revenue only: service charge booked outside it is not
+      in the base.
+- [ ] Get the tax office's view in writing on service charge in the restaurant tax base.
 - [x] Hotel: monthly report from the chosen invoice journal, one row per booked room (per invoice without stay data). Method confirmed by the owner with the local
       tax office: invoice figures before taxes, then credit notes off (commission shared equally); tax is the rate on
-      the net. Credit notes and the tax booked are shown on screen only, not in exports.
+      the net. Credit notes are shown on screen only, not in exports.
 - [ ] Get the tax office's method in writing (UU 1/2022 Pasal 57 speaks of the amount paid by the consumer).
 
 ## Switching from PP 55 to PPh 25

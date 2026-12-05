@@ -4,7 +4,7 @@ hotel's journal, or per invoice when the stays are not recorded.
 As agreed with the regional office, the figures are those of the invoices (amount before taxes), then the credit
 notes are taken off: a credit note of a listed invoice lowers its row, any other credit note of the journal is a
 commission, shared equally over the rows. The tax is the hotel tax rate on the net turnover. On screen only, the
-report also lists those credit notes and compares the tax with the one booked.
+report also lists those credit notes.
 """
 
 from odoo import api, fields, models
@@ -184,14 +184,12 @@ class HotelTurnoverReportHandler(models.AbstractModel):
             totals.update(values)
             lines.append(self._line(report, options, f"{key}_only", self.env._("Credit notes"), values, 3))
         lines.append(self._line(report, options, f"{key}_total", self.env._("Total"), totals, 1))
-        # The checks are for the accountant: they stay out of the file sent to the regional office.
+        # The credit notes and the hint are for the accountant: they stay out of the file sent to the regional office.
         if not options.get("export_mode"):
-            lines += self._check_lines(report, options, key, period, activity.journal_id, taxes, moves,
-                                       commissions, totals["tax"], undated)
+            lines += self._check_lines(report, options, key, commissions, undated)
         return lines
 
-    def _check_lines(self, report, options, key, period, journal, taxes, moves, commissions, tax, undated):
-        company = journal.company_id
+    def _check_lines(self, report, options, key, commissions, undated):
         lines = []
         for refund in commissions:
             line = self._line(report, options, f"{key}_credit_{refund.id}", self.env._(
@@ -199,16 +197,6 @@ class HotelTurnoverReportHandler(models.AbstractModel):
                 {"invoice": refund.name, "commission": -refund.amount_untaxed_signed}, 3)
             line["caret_options"] = "l10n_id_hotel_invoice"
             lines.append(line)
-        booked = -sum(moves.line_ids.filtered(lambda line: line.tax_line_id in taxes).mapped("balance"))
-        if not company.currency_id.is_zero(booked - tax):
-            lines.append(self._line(report, options, f"{key}_booked", self.env._(
-                "Check: tax booked on these invoices and credit notes"), {"tax": booked}, 2))
-            lines.append(self._line(report, options, f"{key}_difference", self.env._(
-                "Check: booked minus reported tax"), {"tax": booked - tax}, 2))
-        outside = self._booked_outside(period, journal, taxes)
-        if not company.currency_id.is_zero(outside):
-            lines.append(self._line(report, options, f"{key}_outside", self.env._(
-                "Not in this report: tax booked outside the invoice journal"), {"tax": outside}, 2))
         if undated:
             lines.append(self._text(report, options, f"{key}_undated", self.env._(
                 "%s invoices have no check-in / check-out dates: contact the developer for a hotel module for Odoo",
@@ -234,16 +222,6 @@ class HotelTurnoverReportHandler(models.AbstractModel):
         line = move.invoice_line_ids.filtered(
             lambda line: line.display_type == "product" and line.price_subtotal > 0)[:1]
         return line.product_id.display_name or (line.name or "").split("\n")[0]
-
-    def _booked_outside(self, period, journal, taxes):
-        """Tax generated in the period by entries that are not in the invoice journal, for example Point of Sale."""
-        lines = self.env["account.move.line"].search(
-            [*period, ("journal_id", "!=", journal.id), ("tax_line_id", "in", taxes.ids),
-             ("parent_state", "=", "posted")])
-        moves = lines.move_id
-        # A late-invoiced Point of Sale order and its reversal cancel out.
-        twice = self.env["l10n_id.pajak.bapenda.report.handler"]._coretax_bapenda_late_invoices(moves)
-        return -sum(lines.filtered(lambda line: line.move_id not in twice).mapped("balance"))
 
     def _line(self, report, options, key, name, values, level):
         return {

@@ -1,4 +1,6 @@
-"""The daily Pajak Bapenda report, built from the journal items of each activity's sales tax.
+"""The daily Pajak Bapenda reports of parking and entertainment, built from the journal items of each activity's sales
+tax. The restaurant reports, in ``pajak_bapenda_restaurant_report``, reuse the daily rows but read the revenue
+accounts.
 
 Every line carrying the tax is part of its base. A line booked by a sale gets a column per account; a line booked
 by another tax included in that base (a service charge, usually split over several accounts) is combined into one
@@ -30,7 +32,10 @@ class PajakBapendaReportHandler(models.AbstractModel):
             ("company_id.l10n_id_pajak_bapenda", "=", True),
             ("company_id.l10n_id_bapenda_line_ids.bapenda_tax_id.code", "=", code),
         ]
-        # The report defines the total and tax columns; the ones before them follow what was booked.
+        self._coretax_bapenda_columns(report, options)
+
+    def _coretax_bapenda_columns(self, report, options):
+        """The report defines the total and tax columns; the ones before them follow what was booked."""
         fixed = {column["expression_label"]: column for column in options["columns"]}
         _daily, columns = self._coretax_bapenda_daily(report, options)
         options["columns"] = [
@@ -93,25 +98,9 @@ class PajakBapendaReportHandler(models.AbstractModel):
 
     def _coretax_bapenda_daily(self, report, options):
         """``({date: {column: amount}}, [(column, name)])`` for the days of the selected period."""
-        date_from = fields.Date.to_date(options["date"]["date_from"])
-        date_to = fields.Date.to_date(options["date"]["date_to"])
-        if self._coretax_bapenda_spread:
-            # A refund can only move within its month, so whole months are needed even for a shorter period.
-            start, end = date_utils.start_of(date_from, "month"), date_utils.end_of(date_to, "month")
-        else:
-            start, end = date_from, date_to
-        period = {**options, "date": {
-            **options["date"], "mode": "range",
-            "date_from": fields.Date.to_string(start), "date_to": fields.Date.to_string(end),
-        }}
+        date_from, date_to, period = self._coretax_bapenda_period(options)
         entries, names = self._coretax_bapenda_entries(report, period)
-        if self._coretax_bapenda_spread:
-            allocated = split.allocate(entries)
-        else:
-            allocated = {}
-            for _company, day, column, amount, _kind, _move in entries:
-                values = allocated.setdefault(day, {})
-                values[column] = values.get(column, 0.0) + amount
+        allocated = self._coretax_bapenda_allocate(entries)
         allocated = {day: values for day, values in allocated.items() if date_from <= day <= date_to}
 
         used = {column for values in allocated.values() for column, amount in values.items() if amount}
@@ -124,6 +113,30 @@ class PajakBapendaReportHandler(models.AbstractModel):
             daily[day]["total"] = sum(daily[day].values())
             daily[day][TAX_COLUMN] = values.get(TAX_COLUMN, 0.0)
         return daily, [(keys[column], names[column]) for column in ordered]
+
+    def _coretax_bapenda_period(self, options):
+        """``(first day, last day, options to read the entries with)``"""
+        date_from = fields.Date.to_date(options["date"]["date_from"])
+        date_to = fields.Date.to_date(options["date"]["date_to"])
+        if self._coretax_bapenda_spread:
+            # A refund can only move within its month, so whole months are needed even for a shorter period.
+            start, end = date_utils.start_of(date_from, "month"), date_utils.end_of(date_to, "month")
+        else:
+            start, end = date_from, date_to
+        return date_from, date_to, {**options, "date": {
+            **options["date"], "mode": "range",
+            "date_from": fields.Date.to_string(start), "date_to": fields.Date.to_string(end),
+        }}
+
+    def _coretax_bapenda_allocate(self, entries):
+        """``{date: {column: amount}}``, with refunds and adjustments moved when the report spreads them."""
+        if self._coretax_bapenda_spread:
+            return split.allocate(entries)
+        allocated = {}
+        for _company, day, column, amount, _kind, _move in entries:
+            values = allocated.setdefault(day, {})
+            values[column] = values.get(column, 0.0) + amount
+        return allocated
 
     def _coretax_bapenda_lines(self, report, options):
         """The journal items of the activity's taxes in the period: the base lines and the tax lines."""
@@ -155,7 +168,7 @@ class PajakBapendaReportHandler(models.AbstractModel):
     def _coretax_bapenda_entries(self, report, options):
         """The entries for ``split.allocate`` and ``{column: name}`` of the turnover columns."""
         lines, taxes = self._coretax_bapenda_lines(report, options)
-        adjustments = self._coretax_bapenda_adjustment_moves(lines, taxes)
+        adjustments = self._coretax_bapenda_adjustment_moves(lines.filtered(lambda line: line.tax_ids & taxes))
         entries, names = [], {}
         for line in lines:
             move = line.move_id
@@ -183,17 +196,24 @@ class PajakBapendaReportHandler(models.AbstractModel):
             entries.extend((line.company_id.id, line.date, column, -line.balance, kind, move.id) for column in targets)
         return entries, names
 
-    def _coretax_bapenda_adjustment_moves(self, lines, taxes):
-        """Miscellaneous journal entries (not Point of Sale ones) that take turnover out of the tax base."""
+    def _coretax_bapenda_adjustment_moves(self, lines, neutral=False):
+        """Miscellaneous journal entries (not Point of Sale ones) that take turnover out of the tax base.
+
+        :param lines: the journal items making up the turnover
+        :param neutral: also those that only move turnover between its columns
+        """
         pos_journals = self.env["pos.config"].sudo().with_context(active_test=False).search([]).journal_id
         entries = lines.move_id.filtered(
             lambda move: move.move_type == "entry"
             and move.journal_id.type == "general"
             and move.journal_id.id not in pos_journals.ids,
         )
-        return entries.filtered(
-            lambda move: sum(move.line_ids.filtered(lambda line: line.tax_ids & taxes).mapped("balance")) > 0,
-        )
+
+        def takes_out(move):
+            sign = move.company_currency_id.compare_amounts(sum((move.line_ids & lines).mapped("balance")), 0)
+            return sign > 0 or (neutral and not sign)
+
+        return entries.filtered(takes_out)
 
 
 class PajakBapendaBookedReportHandler(models.AbstractModel):

@@ -2871,11 +2871,6 @@ msgid "Net Turnover"
 msgstr "Omset Bersih"
 
 #. module: l10n_id_coretax_dw
-#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
-msgid "One sales tax per activity. The daily reports have a column per account booked with that tax. The hotel report lists the invoices of its journal."
-msgstr "Satu pajak penjualan per kegiatan. Laporan harian memiliki satu kolom per akun yang dibukukan dengan pajak tersebut. Laporan hotel mendaftar faktur dari jurnalnya."
-
-#. module: l10n_id_coretax_dw
 #: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__journal_id
 msgid "Invoice Journal"
 msgstr "Jurnal Faktur"
@@ -2960,12 +2955,6 @@ msgstr "Nota kredit"
 #. module: l10n_id_coretax_dw
 #. odoo-python
 #: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
-msgid "Not in this report: tax booked outside the invoice journal"
-msgstr "Tidak ada dalam laporan ini: pajak yang dibukukan di luar jurnal faktur"
-
-#. module: l10n_id_coretax_dw
-#. odoo-python
-#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
 msgid "%s invoices have no check-in / check-out dates: contact the developer for a hotel module for Odoo"
 msgstr "%s faktur tidak memiliki tanggal check-in / check-out: hubungi pengembang untuk modul hotel Odoo"
 
@@ -2982,12 +2971,98 @@ msgstr "Nota kredit %(name)s, %(partner)s"
 
 #. module: l10n_id_coretax_dw
 #. odoo-python
-#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
-msgid "Check: tax booked on these invoices and credit notes"
-msgstr "Cek: pajak yang dibukukan pada faktur dan nota kredit ini"
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_restaurant_report.py:0
+msgid "An account is either food or beverage."
+msgstr "Satu akun hanya untuk makanan atau minuman."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_booked_col_beverage
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_col_beverage
+msgid "Beverage"
+msgstr "Minuman"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__beverage_account_ids
+msgid "Beverage Accounts"
+msgstr "Akun Minuman"
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_booked_col_food
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_col_food
+msgid "Food"
+msgstr "Makanan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,field_description:l10n_id_coretax_dw.field_l10n_id_bapenda_line__food_account_ids
+msgid "Food Accounts"
+msgstr "Akun Makanan"
 
 #. module: l10n_id_coretax_dw
 #. odoo-python
-#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_hotel_report.py:0
-msgid "Check: booked minus reported tax"
-msgstr "Cek: pajak dibukukan dikurangi pajak dilaporkan"
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_restaurant_report.py:0
+msgid "Food and beverage accounts must be of type Income."
+msgstr "Akun makanan dan minuman harus bertipe Pendapatan."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_hotel_turnover_report_handler
+msgid "Hotel Turnover Report Handler"
+msgstr "Pengolah Laporan Omset Hotel"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_bapenda_line__journal_id
+msgid "Hotel only: the report lists the invoices of this journal."
+msgstr "Khusus hotel: laporan memuat faktur dari jurnal ini."
+
+#. module: l10n_id_coretax_dw
+#: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
+msgid "One sales tax per activity. The restaurant reports show the revenue of the Profit and Loss, as food, beverage and other, and apply the tax rate to the total. The parking and entertainment reports follow the entries booked with their tax. The hotel report lists the invoices of its journal."
+msgstr "Satu pajak penjualan untuk setiap kegiatan. Laporan restoran menampilkan pendapatan dari Laba Rugi sebagai makanan, minuman, dan lainnya, lalu tarif pajak dikenakan atas jumlahnya. Laporan parkir dan hiburan mengikuti entri yang dibukukan dengan pajaknya. Laporan hotel memuat faktur dari jurnalnya."
+
+#. module: l10n_id_coretax_dw
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_booked_col_other
+#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_col_other
+msgid "Other"
+msgstr "Lainnya"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_hotel
+msgid "Pajak Bapenda - Hotel"
+msgstr "Pajak Bapenda - Hotel"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_pajak_bapenda_restaurant_booked_report_handler
+msgid "Pajak Bapenda Restaurant As Booked Report Handler"
+msgstr "Pengolah Laporan Restoran Pajak Bapenda Sesuai Pembukuan"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model,name:l10n_id_coretax_dw.model_l10n_id_pajak_bapenda_restaurant_report_handler
+msgid "Pajak Bapenda Restaurant Report Handler"
+msgstr "Pengolah Laporan Restoran Pajak Bapenda"
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_res_company__l10n_id_npwpd
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_res_config_settings__l10n_id_npwpd
+msgid "Regional taxpayer number, printed on the regional returns."
+msgstr "Nomor Pokok Wajib Pajak Daerah, dicetak pada laporan pajak daerah."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_bapenda_line__beverage_account_ids
+msgid "Restaurant only: revenue accounts shown as beverage."
+msgstr "Khusus restoran: akun pendapatan yang ditampilkan sebagai minuman."
+
+#. module: l10n_id_coretax_dw
+#: model:ir.model.fields,help:l10n_id_coretax_dw.field_l10n_id_bapenda_line__food_account_ids
+msgid "Restaurant only: revenue accounts shown as food."
+msgstr "Khusus restoran: akun pendapatan yang ditampilkan sebagai makanan."
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_restaurant_report.py:0
+msgid "Select the sales tax of %(activity)s under Pajak Bapenda in the Accounting settings of %(companies)s"
+msgstr "Pilih pajak penjualan %(activity)s pada Pajak Bapenda di pengaturan Akuntansi %(companies)s"
+
+#. module: l10n_id_coretax_dw
+#. odoo-python
+#: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_restaurant_report.py:0
+msgid "Other: %s"
+msgstr "Lainnya: %s"

@@ -29,4 +29,5 @@
         <field name="menu_ids" eval="[Command.set([ref('menu_pajak_bapenda_entertainment'), ref('menu_pajak_bapenda_entertainment_booked')])]"/>
     </record>
     <function model="l10n_id.bapenda.tax" name="_sync_menus"/>
+    <function model="l10n_id.bapenda.line" name="_fill_all_revenue_accounts"/>
 </odoo>

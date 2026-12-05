@@ -1,7 +1,6 @@
 from datetime import date
 from unittest.mock import patch
 
-from odoo import Command
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 
@@ -53,13 +52,12 @@ class TestHotelTurnoverReport(CoretaxCommon):
             [lines["Total"][name] for name in ("turnover", "commission", "net", "tax")], [4000.0, 600.0, 3400.0, 340.0])
         note = f"Credit note {commission.name}, {self.partner_a.name}"
         self.assertEqual(lines[note]["commission"], 600.0)
-        self.assertNotIn("Check: booked minus reported tax", lines)
         self.assertIn(f"Tax Object: {self.company.name}", lines)
         self.assertIn("NPWPD: P2.TEST", lines)
         self.assertIn("2 invoices have no check-in / check-out dates: contact the developer for a hotel module for Odoo",
                       lines)
 
-    def test_figures_are_those_of_the_invoice_and_checked_against_the_books(self):
+    def test_figures_are_those_of_the_invoice(self):
         """A service charge in the tax base is booked as tax base but is not part of the invoice's untaxed amount."""
         service = self._tax("Service 10% hotel test", 10, "sale", self._account("219502", "liability_current"))
         service.write({"price_include_override": "tax_included", "include_base_amount": True, "sequence": 1})
@@ -68,8 +66,6 @@ class TestHotelTurnoverReport(CoretaxCommon):
         self.assertEqual(move.amount_untaxed, 1000.0)
         lines = self._lines()
         self.assertEqual((lines["1"]["turnover"], lines["1"]["tax"]), (1000.0, 100.0))
-        self.assertEqual(lines["Check: tax booked on these invoices and credit notes"]["tax"], 110.0)
-        self.assertEqual(lines["Check: booked minus reported tax"]["tax"], 10.0)
 
     def test_checks_stay_out_of_the_exported_file(self):
         self._invoice("2026-10-02", 1000.0)
@@ -111,21 +107,6 @@ class TestHotelTurnoverReport(CoretaxCommon):
         self._invoice("2026-10-02", 1000.0)
         self.activity.invalidate_recordset(["stay_dates_status"])
         self.assertIn("contact the developer", self.activity.stay_dates_status)
-
-    def test_tax_booked_outside_the_journal_is_shown(self):
-        self._invoice("2026-10-02", 1000.0)
-        other = self.journal.copy({"code": "HOT2"})
-        move = self.env["account.move"].create({
-            "move_type": "out_invoice", "invoice_date": "2026-10-04", "date": "2026-10-04",
-            "journal_id": other.id, "partner_id": self.partner_a.id,
-            "invoice_line_ids": [Command.create(
-                {"name": "walk in", "price_unit": 500.0, "account_id": self.room.id,
-                 "tax_ids": [Command.set(self.tax.ids)]})],
-        })
-        move.action_post()
-        lines = self._lines()
-        self.assertEqual(lines["Total"]["tax"], 100.0)
-        self.assertEqual(lines["Not in this report: tax booked outside the invoice journal"]["tax"], 50.0)
 
     def test_open_invoice_from_a_row(self):
         invoice = self._invoice("2026-10-02", 1000.0)

@@ -1,6 +1,6 @@
 {
     "name": "Indonesia - Coretax",
-    "version": "19.0.11.0",
+    "version": "19.0.12.0",
     "summary": "Coretax e-Bukti setup, tax reports and XML exports for Indonesia",
     "description": """
 Accounting > Indonesia:
@@ -13,7 +13,8 @@ Accounting > Indonesia:
 - Coretax L1, L5 and L11-B (account formulas follow the 6-digit chart they were built on)
 - XLSX export of accounting reports follows the rounding unit of the report (whole Rp, thousands, millions)
 - Coretax L9: fiscal depreciation XML from the assets (fiscal group and asset code on the asset model)
-- Pajak Bapenda: daily turnover per activity (restaurant, parking, entertainment), chosen per company
+- Pajak Bapenda restaurant: daily food, beverage and other revenue from the Profit and Loss, with the tax on the total
+- Pajak Bapenda parking and entertainment: daily turnover from the sales tax
 - Pajak Bapenda hotel: monthly turnover report per invoice of the hotel journal, with check-in and check-out
     """,
     "category": "Accounting/Localizations",
