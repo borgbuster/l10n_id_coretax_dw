@@ -18,7 +18,8 @@
 ## Pajak Bapenda reports
 
 - [x] Parking and entertainment keep the daily reports from the sales tax.
-- [x] Restaurant (19.0.12.0): daily food, beverage and other revenue from the accounts of type Income, tax at the PB1
+- [x] Restaurant (19.0.13.0): daily food and beverage revenue from the accounts of type Income (other revenue shared
+      between them by the day's sales; the tax office takes no further column), tax at the PB1
       rate on the total. The owner decided on Profit and Loss revenue only: service charge booked outside it is not
       in the base.
 - [ ] Get the tax office's view in writing on service charge in the restaurant tax base.

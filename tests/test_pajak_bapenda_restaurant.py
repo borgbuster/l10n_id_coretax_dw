@@ -37,12 +37,12 @@ class TestRestaurantRevenueReport(CoretaxCommon):
         self._move("out_invoice", day, self.partner_a, price, tax or self.env["account.tax"], account)
 
     def _rows(self, xmlid="report_pajak_bapenda_booked"):
-        """``{line name: [food, beverage, other, total, tax]}``"""
+        """``{line name: [food, beverage, total, tax]}``"""
         report = self.env.ref(f"l10n_id_coretax_dw.{xmlid}")
         options = report.get_options(
             {"date": {"mode": "range", "filter": "custom", "date_from": "2026-10-01", "date_to": "2026-10-31"}})
         self.assertEqual([column["expression_label"] for column in options["columns"]],
-                         ["food", "beverage", "other", "total", "pb1"])
+                         ["food", "beverage", "total", "pb1"])
         return {
             line["name"]: [value if value is None else round(value, 2)
                            for value in (column.get("no_format") for column in line["columns"])]
@@ -76,19 +76,25 @@ class TestRestaurantRevenueReport(CoretaxCommon):
         self._sell("2026-10-11", self.food, 100.0)
         for xmlid in ("report_pajak_bapenda", "report_pajak_bapenda_booked"):
             rows = self._rows(xmlid)
-            self.assertEqual(rows["Total"], [1100.0, 200.0, 20.0, 1320.0, 132.0], xmlid)
-            self.assertEqual(list(rows)[-1], "Other: Merchandise, Discounts", xmlid)
-        self.assertEqual(self._rows()[self._day(10)], [1000.0, 200.0, 20.0, 1220.0, 122.0])
+            self.assertEqual(rows["Total"], [1116.67, 203.33, 1320.0, 132.0], xmlid)
+            self.assertEqual(list(rows)[-1], "Also in Food and Beverage, shared by their sales: Merchandise, Discounts", xmlid)
+        # 20 of other revenue, shared 1000 to 200.
+        self.assertEqual(self._rows()[self._day(10)], [1016.67, 203.33, 1220.0, 122.0])
+        report = self.env.ref("l10n_id_coretax_dw.report_pajak_bapenda")
+        options = report.get_options(
+            {"date": {"mode": "range", "filter": "custom", "date_from": "2026-10-01", "date_to": "2026-10-31"}})
+        self.assertEqual(report._get_lines({**options, "export_mode": "file"})[-1]["name"], "Total")
 
     def test_reclass_between_revenue_accounts_is_spread(self):
         self._sell("2026-10-05", self.food, 300.0)
         self._sell("2026-10-06", self.other, 700.0)
         self._entry("2026-10-31", self.other, self.food, 100.0)
-        self.assertEqual(self._rows()[self._day(31)], [100.0, 0.0, -100.0, 0.0, 0.0])
+        self.assertEqual(self._rows()[self._day(31)], [0.0, 0.0, 0.0, 0.0])
         rows = self._rows("report_pajak_bapenda")
         self.assertNotIn(self._day(31), rows)
-        self.assertEqual(rows[self._day(5)], [400.0, 0.0, 0.0, 400.0, 40.0])
-        self.assertEqual(rows[self._day(6)], [0.0, 0.0, 600.0, 600.0, 60.0])
+        self.assertEqual(rows[self._day(5)], [400.0, 0.0, 400.0, 40.0])
+        # No food or beverage that day: shared as over the whole period.
+        self.assertEqual(rows[self._day(6)], [600.0, 0.0, 600.0, 60.0])
 
     def test_hotel_invoices_stay_out(self):
         self._sell("2026-10-05", self.food, 300.0)
@@ -103,7 +109,7 @@ class TestRestaurantRevenueReport(CoretaxCommon):
             "invoice_line_ids": [Command.create(
                 {"name": "room", "price_unit": 500.0, "account_id": self.other.id, "tax_ids": [Command.clear()]})],
         }).action_post()
-        self.assertEqual(self._rows()["Total"][3], 300.0)
+        self.assertEqual(self._rows()["Total"][2], 300.0)
 
     def test_sales_tax_needed(self):
         self.activity.tax_id = False

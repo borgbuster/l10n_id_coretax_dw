@@ -1,9 +1,10 @@
-"""The daily restaurant reports for the regional revenue office: food, beverage and other revenue of each day, their
-total and the restaurant tax on it.
+"""The daily restaurant reports for the regional revenue office: food and beverage revenue of each day, their total
+and the restaurant tax on it.
 
 The turnover is the Revenue of the Profit and Loss, every account of type Income, whatever tax the entries carry. The
-accounts chosen as food and beverage have their own column; all other revenue accounts are added up in the third.
-The tax is the rate of the activity's sales tax on the total of the day.
+regional office takes no further column, so the accounts chosen neither as food nor as beverage (discounts, refunds,
+other sales) are shared between the two in proportion to the food and beverage sales of the day. The tax is the rate
+of the activity's sales tax on the total of the day.
 """
 
 from collections import defaultdict
@@ -15,7 +16,7 @@ from odoo.fields import Domain
 from . import pajak_bapenda_split as split
 
 RESTAURANT = "restaurant"
-COLUMNS = ("food", "beverage", "other")
+COLUMNS = ("food", "beverage")
 
 
 class BapendaLine(models.Model):
@@ -98,14 +99,15 @@ class PajakBapendaRestaurantReportHandler(models.AbstractModel):
                 "Select the sales tax of %(activity)s under Pajak Bapenda in the Accounting settings of %(companies)s",
                 activity=bapenda_tax.name, companies=", ".join(missing.mapped("name"))), None, 1))]
         lines = super()._dynamic_lines_generator(report, options, all_column_groups_expression_totals, warnings=warnings)
-        names = self._coretax_restaurant_other_accounts(report, options)
+        # For the accountant: it stays out of the file sent to the regional office.
+        names = not options.get("export_mode") and self._coretax_restaurant_other_accounts(report, options)
         if names:
-            lines.append((0, self._coretax_bapenda_line(
-                report, options, "other_accounts", self.env._("Other: %s", ", ".join(names)), None, 3)))
+            lines.append((0, self._coretax_bapenda_line(report, options, "other_accounts", self.env._(
+                "Also in Food and Beverage, shared by their sales: %s", ", ".join(names)), None, 3)))
         return lines
 
     def _coretax_restaurant_other_accounts(self, report, options):
-        """The names of the revenue accounts added up under Other, in the order of the chart."""
+        """The names of the revenue accounts shared between food and beverage, in the order of the chart."""
         _date_from, _date_to, period = self._coretax_bapenda_period(options)
         lines, _taxes = self._coretax_bapenda_lines(report, period)
         accounts = self.env["account.account"]
@@ -165,16 +167,30 @@ class PajakBapendaRestaurantReportHandler(models.AbstractModel):
         for company_id, items in by_company.items():
             company = self.env["res.company"].browse(company_id)
             rate = self._coretax_restaurant_activity(company).tax_id.sudo().amount
-            for day, values in self._coretax_bapenda_allocate(items).items():
+            allocated = self._coretax_bapenda_allocate(items)
+            # For a day that sold neither food nor beverage.
+            overall = [sum(values.get(column, 0.0) for values in allocated.values()) for column in COLUMNS]
+            for day, values in allocated.items():
                 if not date_from <= day <= date_to:
                     continue
                 row = daily.setdefault(day, dict.fromkeys((*COLUMNS, "total", split.PB1_COLUMN), 0.0))
                 total = sum(values.values())
-                for column in COLUMNS:
-                    row[column] += values.get(column, 0.0)
+                shares = self._coretax_restaurant_share(company, values, overall)
+                for column, share in zip(COLUMNS, shares, strict=True):
+                    row[column] += values.get(column, 0.0) + share
                 row["total"] += total
                 row[split.PB1_COLUMN] += company.currency_id.round(total * rate / 100)
         return daily, []
+
+    def _coretax_restaurant_share(self, company, values, overall):
+        """The day's other revenue as ``(food part, beverage part)``."""
+        other = values.get("other", 0.0)
+        for weights in ([values.get(column, 0.0) for column in COLUMNS], overall):
+            weights = [max(weight, 0.0) for weight in weights]
+            if sum(weights):
+                food = company.currency_id.round(other * weights[0] / sum(weights))
+                return food, other - food
+        return other, 0.0
 
 
 class PajakBapendaRestaurantBookedReportHandler(models.AbstractModel):

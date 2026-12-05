@@ -47,14 +47,6 @@
                 <field name="sortable" eval="False"/>
                 <field name="blank_if_zero" eval="False"/>
             </record>
-            <record id="report_pajak_bapenda_col_other" model="account.report.column">
-                <field name="name">Other</field>
-                <field name="expression_label">other</field>
-                <field name="sequence" eval="30"/>
-                <field name="figure_type">monetary</field>
-                <field name="sortable" eval="False"/>
-                <field name="blank_if_zero" eval="False"/>
-            </record>
             <record id="report_pajak_bapenda_col_total" model="account.report.column">
                 <field name="name">Total Turnover</field>
                 <field name="expression_label">total</field>
@@ -116,14 +108,6 @@
                 <field name="name">Beverage</field>
                 <field name="expression_label">beverage</field>
                 <field name="sequence" eval="20"/>
-                <field name="figure_type">monetary</field>
-                <field name="sortable" eval="False"/>
-                <field name="blank_if_zero" eval="False"/>
-            </record>
-            <record id="report_pajak_bapenda_booked_col_other" model="account.report.column">
-                <field name="name">Other</field>
-                <field name="expression_label">other</field>
-                <field name="sequence" eval="30"/>
                 <field name="figure_type">monetary</field>
                 <field name="sortable" eval="False"/>
                 <field name="blank_if_zero" eval="False"/>

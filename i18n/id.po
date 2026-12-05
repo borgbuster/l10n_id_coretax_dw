@@ -3015,14 +3015,8 @@ msgstr "Khusus hotel: laporan memuat faktur dari jurnal ini."
 
 #. module: l10n_id_coretax_dw
 #: model_terms:ir.ui.view,arch_db:l10n_id_coretax_dw.res_config_settings_view_form
-msgid "One sales tax per activity. The restaurant reports show the revenue of the Profit and Loss, as food, beverage and other, and apply the tax rate to the total. The parking and entertainment reports follow the entries booked with their tax. The hotel report lists the invoices of its journal."
-msgstr "Satu pajak penjualan untuk setiap kegiatan. Laporan restoran menampilkan pendapatan dari Laba Rugi sebagai makanan, minuman, dan lainnya, lalu tarif pajak dikenakan atas jumlahnya. Laporan parkir dan hiburan mengikuti entri yang dibukukan dengan pajaknya. Laporan hotel memuat faktur dari jurnalnya."
-
-#. module: l10n_id_coretax_dw
-#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_booked_col_other
-#: model:account.report.column,name:l10n_id_coretax_dw.report_pajak_bapenda_col_other
-msgid "Other"
-msgstr "Lainnya"
+msgid "One sales tax per activity. The restaurant reports show the revenue of the Profit and Loss as food and beverage, and apply the tax rate to the total. The parking and entertainment reports follow the entries booked with their tax. The hotel report lists the invoices of its journal."
+msgstr "Satu pajak penjualan untuk setiap kegiatan. Laporan restoran menampilkan pendapatan dari Laba Rugi sebagai makanan dan minuman, lalu tarif pajak dikenakan atas jumlahnya. Laporan parkir dan hiburan mengikuti entri yang dibukukan dengan pajaknya. Laporan hotel memuat faktur dari jurnalnya."
 
 #. module: l10n_id_coretax_dw
 #: model:ir.actions.client,name:l10n_id_coretax_dw.action_pajak_bapenda_hotel
@@ -3064,5 +3058,5 @@ msgstr "Pilih pajak penjualan %(activity)s pada Pajak Bapenda di pengaturan Akun
 #. module: l10n_id_coretax_dw
 #. odoo-python
 #: code:addons/l10n_id_coretax_dw/models/pajak_bapenda_restaurant_report.py:0
-msgid "Other: %s"
-msgstr "Lainnya: %s"
+msgid "Also in Food and Beverage, shared by their sales: %s"
+msgstr "Juga termasuk dalam Makanan dan Minuman, dibagi menurut penjualannya: %s"

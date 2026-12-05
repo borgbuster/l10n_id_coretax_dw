@@ -25,8 +25,9 @@ payroll tax records, accounting reports and regional turnover reporting.
    lists that journal's invoices; check-in and check-out dates come from a
    hotel module. For Restaurant, check the Food Accounts and Beverage
    Accounts (picked from the revenue accounts, or created when missing). The
-   restaurant reports show all revenue of type Income as food, beverage and
-   other, and apply the tax rate to the total; Other Income is left out.
+   restaurant reports show all revenue of type Income as food and beverage
+   (other revenue accounts are shared between them by the day's sales) and
+   apply the tax rate to the total; Other Income is left out.
 3. On relevant taxes, open the e-Bukti tab, enable e-Bukti and select its type.
    Set a default object code where applicable. Bill lines use the existing
    line code, then the product, vendor or tax default.
@@ -130,9 +131,10 @@ laporan akuntansi, dan laporan omzet pajak daerah.
    mendaftar faktur jurnal tersebut; tanggal check-in dan check-out berasal
    dari modul hotel. Untuk Restoran, periksa Akun Makanan dan Akun Minuman
    (dipilih dari akun pendapatan, atau dibuat jika belum ada). Laporan
-   restoran menampilkan semua pendapatan bertipe Pendapatan sebagai makanan,
-   minuman, dan lainnya, lalu mengenakan tarif pajak atas jumlahnya;
-   Pendapatan Lain-lain tidak disertakan.
+   restoran menampilkan semua pendapatan bertipe Pendapatan sebagai makanan
+   dan minuman (akun pendapatan lain dibagi menurut penjualan hari itu), lalu
+   mengenakan tarif pajak atas jumlahnya; Pendapatan Lain-lain tidak
+   disertakan.
 3. Pada pajak terkait, buka tab e-Bukti, aktifkan e-Bukti, dan pilih jenisnya.
    Atur kode objek default jika diperlukan. Baris tagihan menggunakan kode
    yang sudah ada, lalu kode produk, vendor, atau pajak.
